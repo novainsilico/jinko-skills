@@ -16,7 +16,7 @@ compatibility: >-
   numpy, scipy, pandas, and matplotlib.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.23,<2.0"
+  requires_sdk: ">=1.24,<2.0"
 license: MIT
 ---
 
@@ -57,7 +57,11 @@ Jinkō object mechanics.
 2. Use `jinko-calibration-cmaes` and its bundled creation script. Review its
    dry-run output before applying it. The script owns parameter encoding,
    fitness-table eligibility, bound scaling, creation, and post-creation sanity;
-   stop on an error and surface warnings.
+   stop on an error and surface warnings. By default, scale every plain
+   `obsId` (Scale bounds). Ask the user before you scale a log-scale or
+   zero-target observable (`jinko-calibration-cmaes`,
+   `references/creating-a-calibration.md`); to exempt one, build the data
+   table designs in Python.
 3. Return the created calibration SID, revision, snapshot, URL, and effective
    options for confirmation.
 4. Use the lower-level run script to perform pre-launch sanity, launch, and wait

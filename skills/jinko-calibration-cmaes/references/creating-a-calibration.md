@@ -13,7 +13,7 @@
 | `coreVersion` | no | engine version pin — **no typed kwarg, use raw creation** |
 | `calibrationOptions` | no (practically required) | `CalibrationOptions` |
 | `calibrationOptionsOverride` | no | `CalibrationOptionsOverride`, all-nullable — **no typed kwarg, use raw creation** |
-| `solvingOptions` | no | `SolvingOptions` |
+| `solvingOptions` | no | `SolvingOptions` — **no typed kwarg, use `calibration.edit_solving_options({...})` after creation** |
 | `solvingOptionsOverride` | no | `SolvingOptions` — **no typed kwarg, use raw creation** |
 
 ## `CalibrationParameter`
@@ -62,12 +62,28 @@ between the physical bounds and that calibration sanity has no
 | `options.timeTolerance` | ISO 8601 duration string, such as `PT2H` |
 
 `logTransformWideBounds` is the API field behind the UI's **Scale bounds**
-option. For a fitness data table, populate it with every distinct `obsId` in
-the table by default. In typed SDK calls, use the Pythonic key
-`log_transform_wide_bounds`:
+option. Each entry is a model id; a row is scaled when its `obsId` references
+exactly that one id: the `obsId` itself for a plain id, `X` for `log10(X)`,
+and nothing for `A + B`. It acts on a row that lacks either wide bound. The
+narrow range is the target, or `narrowRangeLowBound` to `narrowRangeHighBound`
+when the row gives them.
+
+Without Scale bounds, the wide range is the narrow range ± 1 in the observable's
+unit. With it, about half to twice the narrow range; a target of 0 gives almost
+no width.
+
+Scale bounds misbehaves in two cases:
+
+- An observable already on a log scale, such as a `log10` concentration: half
+  to twice a log value is not a relative tolerance on the physical value.
+- A target of 0: the wide range has almost no width, so any deviation gives a huge
+  negative row score that swamps the other objectives.
+
+In typed SDK calls, use the Pythonic key `log_transform_wide_bounds`:
 
 ```python
-observed_ids = sorted({row["obsId"] for row in data_table.export()})
+exempt = {"log10_viral_load"}  # observables not to scale
+observed_ids = sorted({row["obsId"] for row in data_table.export()} - exempt)
 data_table_design = {
     "data_table": data_table,
     "include": True,
@@ -79,8 +95,11 @@ data_table_design = {
 ```
 
 After creation, read `calibration.content()["dataTableDesigns"]` and verify the
-stored `options.logTransformWideBounds` contains the complete set. Omit an
-observable only when the user explicitly requests linear bound scaling for it.
+stored `options.logTransformWideBounds` holds the intended set. The
+`jinko.cli.create_cmaes_calibration` script lists every `obsId` string as
+written, or none with `--no-scale-data-table-bounds`. That suits plain
+`obsId`s. For a table with a formula `obsId`, or to choose the list, build the
+data table designs in Python as above, with the bare model ids.
 
 ## `CalibrationOptions`
 
@@ -101,16 +120,22 @@ also declaring defaults. The typed SDK therefore requires values when constructi
 server will fill them. `populationSize` and `numberOfIterations` have no declared
 defaults.
 
-`optimizationWeightedScore` is the per-patient averaged sum of scores.
-Calibration maximizes it; its mathematical maximum is `1`, so the default
-`thresholdWeightedScore=1` is the full-score target. Calibration stops when a
-patient exceeds the configured threshold. Objective weights determine each
-objective's relative contribution. See the Advanced output set reference in
-the `jinko-output-set` skill.
+`optimizationWeightedScore` is the score of one patient, that is one candidate
+parameter set. Each `obsId` of a fitness data table is one objective at the
+table `options.weight`, and each objective of the advanced output set has its
+own weight (see `references/advanced-output-set.md` in the `jinko-output-set`
+skill). So at equal weights, a table with many `obsId`s outweighs an output set
+with one objective. A weight of 0 adds nothing.
 
-## `solving_*` kwargs
+Calibration maximizes the score. Its mathematical maximum is `1`, so the
+default `thresholdWeightedScore=1` is the full-score target. Calibration stops
+when a patient exceeds the configured threshold.
 
-Flattened onto `create()`/`create_calibration()`: `solving_allow_varying_stoichiometry`, `solving_discontinuity_events`, `solving_evaluator`, `solving_extent_units`, `solving_inline_limit`, `solving_max_events`, `solving_mute_phenomena`, `solving_mute_variables`, `solving_ode_solver_absolute_tolerance`, `solving_ode_solver_initial_step`, `solving_ode_solver_maximum_step`, `solving_ode_solver_relative_tolerance`, `solving_output_compartments`, `solving_output_parameters`, `solving_output_rates`, `solving_output_variables`, `solving_scoring_mode`, `solving_solver`, `solving_solving_times`, `solving_unit_check`. Source of truth: `Model.create_calibration` docstring in the SDK.
+## Solving options
+
+A new calibration uses the model's solving options. To override some of them,
+call `calibration.edit_solving_options({...})` after creation, with only the
+options to change.
 
 ## Creation patterns
 

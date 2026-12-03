@@ -6,7 +6,7 @@ compatibility: >-
   Check set-up with the `jinko-sdk-setup` skill. Model creation/editing requires write access to the Jinkō project.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.23,<2.0"
+  requires_sdk: ">=1.24,<2.0"
 license: MIT
 ---
 
@@ -45,21 +45,10 @@ Use this skill for technical model construction and editing through the SDK. Kee
    `python -m jinko.cli.validate_model_readiness --model-sid cm-...` runs these
    three checks by default.
 6. Attach a traceability link to every value-bearing input tagged `s::knowledge`. Prefer, in this order: the Extract that holds the value, the Reference that holds the Extract, then any other project item that produced the value. Use an external DOI or URL only when the project holds no such item, and report every external link for review. Use the `jinko-reference` skill to upload a missing source PDF as a Reference and to create its Extracts before you link. Put them in the folder that the project's folder convention gives for References.
-7. Optionally attach scientific scoped tags for model navigation and visualization:
-   - `granularity::*` for biological or spatial scale; tag color `#0cd95e`.
-   - `phenomenon::*` for the represented physical or biological process; tag color `#f87171`.
-   - `module::*` for an implemented mechanism or submodel; tag color `#66c09c`.
-   - `readout::*` for observation level; tag color `#da1d1d`.
+7. Use high-level SDK methods and `model.components.batch(version="...")` for related component changes. When the model is generated from code or a specification, keep a declarative target and apply it with `scripts/sync_model_to_target.py`: it diffs the target against the latest model version and commits only real changes. The platform tags above already exist; do not recreate them. Create declarations only for other, custom tags.
+8. Re-fetch the model, require no error diagnostics, and run `simple_solve()` for representative `output` components. For events, verify the expected pre-/post-event change.
 
-   Use confirmed component definitions and source evidence. Preserve existing
-   tags; leave unsupported classifications unassigned. These custom tags are
-   not readiness requirements. Read [scientific scoped tags](references/scientific-scoped-tags.md)
-   for selection rules and the QSP, PBPK, and PK/PD example catalog.
-   Pass the family color to `model.create_tag(..., color=...)`; use
-   `tag.set_color(...)` when aligning an existing declaration. Tag-family colors
-   are separate from graph component-type colors.
-8. Use high-level SDK methods and `model.components.batch(version="...")` for related component changes. When the model is generated from code or a specification, keep a declarative target and apply it with `scripts/sync_model_to_target.py`: it diffs the target against the latest model version and commits only real changes. The platform tags above already exist; do not recreate them. Create declarations only for other, custom tags.
-9. Re-fetch the model, require no error diagnostics, and run `simple_solve()` for representative `output` components. For events, verify the expected pre-/post-event change.
+After modeling, you may suggest `jinko-task-annotate-model` to group components by scientific tags. Start it only if the modeler asks.
 
 To read a method signature, call `help()` on the object the client returns, for example `help(type(model))` or `help(model.simple_solve)`. The SDK has no `jinko.model` module.
 
@@ -75,7 +64,6 @@ For transparent ISO 8601 duration conversions, use `from jinko.iso8601 import Du
 - Use `scripts/sync_model_to_target.py --model-sid cm-... --target target.json` to plan (dry run) and then `--apply --base-snapshot <id>` to sync an existing model to a JSON target. Its docstring gives the target format.
 - Read `references/model-validation.md` for diagnostics and readiness checks.
 - Read `references/model-combination.md` before `combine_with`, and to read or resolve `model.conflicts`.
-- Read `references/scientific-scoped-tags.md` when selecting optional scale, phenomenon, module, or readout tags. It includes a broad, extensible catalog of QSP, PBPK, and PK/PD examples.
 
 ## Slow solves and solver failures
 

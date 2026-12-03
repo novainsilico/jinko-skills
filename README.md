@@ -138,6 +138,7 @@ trials and analyzing results.
 | [`jinko-sdk-setup`](./skills/jinko-sdk-setup/SKILL.md) | Authenticate and configure access to a Jinkō project. |
 | [`jinko-solution-and-product-guide`](./skills/jinko-solution-and-product-guide/SKILL.md) | Guidance on Jinkō solutions and product features. |
 | [`jinko-task-cmaes`](./skills/jinko-task-cmaes/SKILL.md) | Execute a confirmed CMA-ES calibration from prepared Jinkō inputs, and optionally qualify the uncertainty of its parameters. |
+| [`jinko-task-annotate-model`](./skills/jinko-task-annotate-model/SKILL.md) | Group model components by scientific tags using project evidence you select. |
 | [`jinko-task-debug-solving-errors`](./skills/jinko-task-debug-solving-errors/SKILL.md) | Investigate slow solves, timeouts, and patient- or arm-specific solving failures. |
 | [`jinko-task-define-param-to-calibrate`](./skills/jinko-task-define-param-to-calibrate/SKILL.md) | Classify model inputs and assign them to calibration steps. |
 | [`jinko-task-export-model`](./skills/jinko-task-export-model/SKILL.md) | Export a Jinkō model to SBML, SimBiology, Julia, or nlmixr2, and check it against Jinkō. |

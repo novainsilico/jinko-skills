@@ -100,6 +100,7 @@ contains the expected value before and after the trigger.
 ## Event Safety
 
 - Write the dosing schedule as model parameters tagged `i::protocol`: the dose amount, the first dose time, the dose interval, and the number of doses. Do not write them as literals in the event. A protocol design overrides parameters, so a literal schedule cannot be compared across arms and forces a model edit for each new regimen. A trigger field accepts a parameter name as well as a number.
+- `time_trigger_count` is the total number of occurrences, the first one at `time_trigger_first_time` included. Six weekly doses use a count of `6`, not `5`.
 - In the default unit mode, a species inside a formula, event updates included, is an amount in the extent unit (`mol`), whatever its declared unit. The species `molar_mass` converts a species in `mg` to `mol`, but it does not convert the dose: `Drug + dose_amount` with `dose_amount` in `mg` fails the unit check. Divide the dose by the parameter that the species uses as `molar_mass`, as in the weekly dose example.
 - An event may update a parameter, compartment, or species. A parameter targeted by an event must be created or edited with `constant=False`; a constant parameter cannot be altered by an event.
 - Express a numeric time trigger with an explicit time dimension, for example `7 * u(h)` and `24 * u(h)`. Do not rely on a bare number being interpreted in the intended time unit. A parameter used in a trigger carries its own declared unit.

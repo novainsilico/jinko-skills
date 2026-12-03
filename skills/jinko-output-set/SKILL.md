@@ -19,7 +19,7 @@ compatibility: >-
   plain text without them.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.23,<2.0"
+  requires_sdk: ">=1.24,<2.0"
 license: MIT
 ---
 
@@ -64,13 +64,18 @@ Read `references/formula-language.md` before writing any non-trivial constraint/
 
 ```python
 model = client.get_model("cm-...")
-output_set = client.create_simple_output_set(model, model.time_dependent_ids())
+folder = client.get_folder_by_name("2026-07-07-output-sets", exact_match_only=True)
+output_set = client.create_simple_output_set(
+    model, model.time_dependent_ids(), folder=folder
+)
 # Equivalently: model.create_simple_output_set([...])
+output_set.add_measure("Drug", across_time="Auc", name="Drug_auc")
 ```
 
-Measures accept output-id strings (shorthand for `{"timeseriesId": id}`) or dicts for custom names, origins, and point-in-time/across-time functions.
-Edit with `.content()`, `.measures`, `.replace_all_measures()`, `.add_measures()`, `.remove_measures()`, `.update_measure()`.
-See `references/simple-output-set.md` for the full schema.
+Add one measure with `.add_measure(output, name=..., at=..., across_time=..., from_time=..., until_time=..., origin="OnEachArm")`: its keywords set the kind.
+The measure dicts of `create_simple_output_set`, `.add_measures()`, and `.replace_all_measures()` are the raw path: use them for several measures in one save.
+Edit with `.content()`, `.measures`, `.remove_measures()`, `.update_measure()`.
+See `references/simple-output-set.md` for the keywords and the dict schema.
 
 ## Advanced Output Set Workflow
 
@@ -146,6 +151,6 @@ python -m jinko.cli.edit_advanced_output_set --sid sc-... --add-objective "obj_a
 
 ## Reference Routing
 
-- Read `references/simple-output-set.md` for measure dict shapes and editing methods.
+- Read `references/simple-output-set.md` for `add_measure`, measure dict shapes, and editing methods.
 - Read `references/advanced-output-set.md` for constraint/scalar/objective shapes, validation, diagnostics, and tags.
 - Read `references/formula-language.md` for the constraint/scalar/objective formula grammar (functions, time indexing, arm references) and its pitfalls.

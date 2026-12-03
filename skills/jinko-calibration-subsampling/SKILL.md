@@ -9,7 +9,7 @@ compatibility: >-
   Creating designs or generated Vpops requires write and run permissions in the Jinkō project.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.23,<2.0"
+  requires_sdk: ">=1.24,<2.0"
 license: MIT
 ---
 
@@ -41,7 +41,7 @@ Scientific choices belong to a workflow or domain expert, not this skill.
    Use `design.diagnostics.errors().explain()` to relate an error to its target or filter and its source-Trial descriptor.
 4. Call `design.generate_vpop(...)` with all simulated-annealing options.
    The returned Vpop is immutable.
-5. Inspect generated artifacts through `design.generated_vpops.list_with_details()`.
+5. Inspect generated artifacts through `design.generated_vpops.list_with_details()`; it lists the current revision only (see `references/inspection.md`).
    Reuse a compatible design with `design.set_trial(other_trial)` before it is used, or edit its typed components such as `design.marginals`.
 
 ## Scalar Discovery and Candidate Estimates

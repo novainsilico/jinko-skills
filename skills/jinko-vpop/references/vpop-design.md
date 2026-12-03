@@ -38,6 +38,26 @@ design = client.create_vpop_design_from_design(
 
 `create_vpop_design_from_design()` also accepts `correlations` (a `{(x, y): coefficient}` mapping) and `marginal_categoricals`. For a raw JSON payload instead of the structured design, use `client.create_vpop_design_from_json()`.
 
+## Design From a Model
+
+`model.create_vpop_design_from_model()` asks Jinkō to build a design from the
+model inputs tagged `i::vpop`:
+
+- Each numeric parameter, compartment, or species gets a placeholder
+  marginal.
+- Each categorical parameter gets equal weights on all its levels.
+- Inputs without the tag get no marginal, and the design has no correlations.
+
+```python
+design = model.create_vpop_design_from_model(folder=folder, name="Vpop design")
+design.descriptors  # edit the placeholder marginals here
+```
+
+Equivalently, use `client.create_vpop_design_from_model(model, ...)`.
+
+These marginals are placeholders, not evidence. Replace each one with a
+distribution from the source data before you generate a vpop.
+
 ## Distribution Shapes
 
 Read `assets/distrib.json` before adding or changing distribution payloads.
@@ -80,7 +100,7 @@ report which descriptor IDs were already applied. Fetch and print fresh design
 diagnostics after the final edit, and only report success when they contain no
 errors.
 
-`design.get_model()`, `design.set_model(model)`, and `design.clear_model()` link or unlink the design's computational model. `design.generated_vpops` lists vpops previously generated from this design.
+`design.get_model()`, `design.set_model(model)`, and `design.clear_model()` link or unlink the design's computational model. `design.generated_vpops.list_with_details()` lists the vpops generated from the current revision of this design only: it is empty after an edit. Use `design.generated_vpops.list_with_details_at(revision)` for an earlier revision. `design.generated_vpops.list_all_with_details()` lists every revision, with one request per revision and one per vpop. Every list holds at most ten vpops per revision.
 
 ## Generation
 

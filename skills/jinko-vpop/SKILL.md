@@ -6,7 +6,7 @@ compatibility: >-
    Check set-up with the `jinko-sdk-setup` skill. Creating vpops or vpop designs requires write access to the Jinkō project. DataFrame creation requires pandas.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.23,<2.0"
+  requires_sdk: ">=1.24,<2.0"
 license: MIT
 ---
 
@@ -26,6 +26,7 @@ Use this skill for technical vpop and vpop-design workflows through the SDK. Use
 
 - Use `client.create_vpop_from_csv()` or `client.create_vpop_from_dataframe()` for direct vpop upload.
 - Use `client.create_vpop_design_from_design()` for marginal-distribution vpop designs.
+- Use `model.create_vpop_design_from_model()` (or `client.create_vpop_design_from_model(model)`) for a design pre-filled from the `i::vpop` inputs of a model. Its marginals are placeholders: replace them before generating (`references/vpop-design.md`).
 - Use `design.generate_vpop()` to generate an immutable Vpop from a `VpopDesign`.
 - Check `design.diagnostics` (or `design.get_sanity()`) before generating, and fix reported errors first.
 - Edit an existing design's descriptors/correlations with `design.descriptors` (`create*`/`set_distribution*`) and `design.correlations`, not by replacing the raw payload.

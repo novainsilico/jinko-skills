@@ -6,7 +6,7 @@ compatibility: >-
   Check set-up with the `jinko-sdk-setup` skill. Creating/running trials requires write and run permissions in the Jinkō project. Result DataFrame conversion requires pandas; raw ZIP/CSV download works without pandas. Drawing plots requires matplotlib and pandas in the active Python environment.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.23,<2.0"
+  requires_sdk: ">=1.24,<2.0"
 license: MIT
 ---
 
@@ -57,8 +57,8 @@ If sanity errors are reported, show them and ask whether the user wants help fix
 - Create simple output set: `client.create_simple_output_set(model, model.time_dependent_ids())` unless explicit output ids were requested. See `jinko-output-set` for measure shapes and advanced output sets (constraints/scalars/objectives).
 - Create trial: `client.create_trial(model, data_tables=..., vpop=..., protocol=..., simple_output_set=..., advanced_output_set=...)`.
 - Point an existing trial to edited components with `trial.set_components(model=..., protocol=..., vpop=..., simple_output_set=..., advanced_output_set=..., data_tables=..., version="...")`. A trial keeps the exact Snapshot of each component, so an edit of the model or protocol does not reach the trial until you call this method. It saves a new trial version on the same SID. Components that you do not give stay unchanged; `data_tables` replaces the complete list. Run `trial.sanity()` and `trial.run()` again after the update.
-- Edit solving options after creation with `trial.edit_solving_options({...})`, passing only the options to change. Partial `solving_*` arguments at creation raise `ValueError`. Use `trial.get_solving_options()` to inspect raw ISO 8601 duration strings, or `trial.get_solving_options(duration_format="timedelta")` for `timedelta` values. For focused edits, use `trial.set_solving_times(t_max=timedelta(days=28), t_step="P1D")` with either representation.
-- Pre-launch sanity check (required before `run()`): `trial.sanity()` — returns a raw `dict` (the JSON response, not a typed object) with one component report per key (`model`, `protocol`, `vpop`, `outputSet` for the simple output set, `scorings` for the advanced output set, `dataTables`, `solvingTimes`), each with `["sanity"]["errors"]`/`["sanity"]["warnings"]` and `["sanity"]["componentsSanity"]` for per-component detail.
+- A new trial uses the model's solving options. To override some of them, call `trial.edit_solving_options({...})` after creation, with only the options to change. Use `trial.get_solving_options()` to inspect raw ISO 8601 duration strings, or `trial.get_solving_options(duration_format="timedelta")` for `timedelta` values. For focused edits, use `trial.set_solving_times(t_max=timedelta(days=28), t_step="P1D")` with either representation.
+- Pre-launch sanity check (required before `run()`): `trial.sanity()` — returns a raw `dict` (the JSON response, not a typed object) with one component report per key (`model`, `protocol`, `vpop`, `outputSet` for the simple output set, `scorings` for the advanced output set, `dataTables`, `solvingTimes`), each with `["sanity"]["errors"]`/`["sanity"]["warnings"]` and `["sanity"]["componentsSanity"]` for per-component detail. `dataTables` is a list of `{"coreItemId": ..., "sanity": {...}}` entries, one per data table with an issue; it is empty when all are clean, and `coreItemId` can be missing.
 - Run trial: `trial.run()`.
 - Poll: `trial.wait_until_completed(timeout=1800, raise_on_error=True)` before you read results. See `references/trial-setup.md`.
 - Discover time series: `trial.output_ids()`.

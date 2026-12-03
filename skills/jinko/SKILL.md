@@ -33,6 +33,7 @@ orchestration; resource skills own reusable Jinkō SDK/API mechanics.
 - Data-table mechanics: `jinko-data-table`.
 - Model mechanics: `jinko-model`.
 - Slow solves, timeouts, and patient/arm solving failures: `jinko-task-debug-solving-errors`.
+- Scientific annotation of an existing model, on request: `jinko-task-annotate-model`.
 - Calibration-input classification: `jinko-task-define-param-to-calibrate`.
 - Confirmed CMA-ES execution, and the optional post-calibration uncertainty qualification: `jinko-task-cmaes`; SDK mechanics: `jinko-calibration-cmaes`.
 - Protocol mechanics: `jinko-protocol`.

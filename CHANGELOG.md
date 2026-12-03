@@ -1,5 +1,52 @@
 # Changelog
 
+## 1.24.0 (2026-12-03)
+
+### Highlights
+
+- Simple output sets gain `add_measure`: add one measure with keyword arguments instead of building a measure dict.
+- Breaking: `create_trial` and `create_calibration` no longer take `solving_*` arguments. Create the item, then call `edit_solving_options({...})` with only the options to change.
+- Breaking: the population-calibration problem file renames its keys: `priors` to `initial_values`, `pdu` to `random_effect_parameters`, and `pdk` to `covariates`.
+- New `jinko-task-annotate-model` skill and `jinko-annotate-model` command: group model components by scientific tags from evidence you select in the project.
+
+### Skills
+
+#### Added
+
+- `jinko-task-annotate-model`: new skill that annotates a model with scientific scoped tags from References, Documents, and Extracts you select, through the `jinko-annotate-model` command.
+- `jinko-output-set`: documents `add_measure` as the first way to add a measure, and the measure dicts of `create_simple_output_set`, `add_measures`, and `replace_all_measures` as the raw path for several measures in one save.
+- `jinko-vpop`: documents `create_vpop_design_from_model` (and its new client form) for a design pre-filled from the `i::vpop` inputs of a model, whose marginals are placeholders to replace before generating.
+
+#### Changed
+
+- `jinko-trial`, `jinko-calibration-cmaes`: a new trial or calibration uses the model's solving options; override some of them with `edit_solving_options({...})` after creation.
+- `jinko-calibration-subsampling`, `jinko-vpop`: state that the generated-vpop listings cover the current design revision only, and document `list_all_with_details()` for every revision, with its cost and its ten-vpop limit per revision.
+- `jinko-task-cmaes`: holds the Scale bounds default, scale every plain `obsId`, and ask the user before scaling a log-scale or zero-target observable.
+- `jinko-calibration-cmaes`, `jinko-model`, `jinko-output-set`, `jinko-trial`, `jinko-vpop`: corrections from the Jinkō training QA, including the event occurrence count, `AcceptBoth` on conflicting ODEs, how the weighted score combines data tables and objectives, the Scale bounds range, the data table entries of `trial.sanity()`, and the patient format of `create_vpop`.
+
+### SDK
+
+#### Added
+
+- `SimpleOutputSet.add_measure(output, name=..., at=..., across_time=..., from_time=..., until_time=..., origin=...)`: add one measure with keyword arguments, validated before any request.
+- `design.generated_vpops.list_all()` and `list_all_with_details()`: list the vpops generated from every revision of a subsampling or vpop design, most recent first.
+- `JinkoClient.create_vpop_design_from_model(model, ...)`, next to `Model.create_vpop_design_from_model()`.
+- `jinko-annotate-model` command: annotate a model with scientific scoped tags from the project evidence you select, through a named provider.
+
+#### Changed
+
+- Breaking: `create_trial` and `create_calibration` no longer accept `solving_*` arguments, on the client or the model. A new trial or calibration uses the model's solving options; call `trial.edit_solving_options({...})` or `calibration.edit_solving_options({...})` to override some of them.
+- Breaking: the population-calibration problem file renames its keys: `priors` to `initial_values`, `pdu` to `random_effect_parameters`, `pdk` to `covariates`, `prior` to `initial_value`, and `prior_omega` to `initial_omega`.
+- `create_pop_calibration` no longer checks the observation times against the model's solving times. The engine solves each patient at the times of the observation table, and the server reports invalid times.
+
+#### Fixed
+
+- A scalar trial descriptor is now accepted as a subsampling observable in `Trial.create_subsampling_design` and `design.observables.create`, instead of raising a `TypeError`.
+- Request bodies and printed dumps now use the API field names, so editing a vpop design with a Weibull marginal no longer fails on its `lambda` field.
+- A stored measure without an `origin` now reads back as `origin=None` instead of `"OnEachArm"`, which hid a measure for which the platform computes no scalar.
+
+Skills in this release require `jinko-sdk>=1.24,<2.0`.
+
 ## 1.23.0 (2026-11-27)
 
 ### Highlights

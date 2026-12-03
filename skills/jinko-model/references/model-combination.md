@@ -54,6 +54,12 @@ Each conflict takes one of three strategies:
   `incoming_new_name`. The current version keeps its id unless you give
   `current_new_name`.
 
+`"AcceptBoth"` renames a component, not what it acts on. On an ODE conflict,
+both ODEs keep the same left side, so one variable gets two ODEs. Jinkō
+reports this only as a warning, `IN_REACTION_AND_ODE` on each ODE, even with no
+reaction involved. Keep one version of the ODE, or give each ODE its own
+variable.
+
 A single strategy applies to every conflict in the view. Filter the view first
 to narrow it. A mapping keyed by component id resolves only those conflicts.
 Each call creates one snapshot and returns `model` at the new head.
@@ -82,5 +88,8 @@ strategy.
 1. Confirm that `model.conflicts` is empty.
 2. For `"AcceptBoth"`, check that the formulas, events, and tags that use the
    id point to the intended version.
-3. Run the validation in `model-validation.md`: no error diagnostics, then
+3. For an ODE resolved with `"AcceptBoth"`, confirm that no entry of
+   `model.diagnostics.with_code("IN_REACTION_AND_ODE")` names its left side. The
+   "no error diagnostics" check misses this warning.
+4. Run the validation in `model-validation.md`: no error diagnostics, then
    `simple_solve()` on representative `output` components.

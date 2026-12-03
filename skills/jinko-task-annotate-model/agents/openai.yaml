@@ -1,0 +1,7 @@
+interface:
+  display_name: "Annotate a Jinkō model"
+  short_description: "Group model components by scientific tags"
+  brand_color: "#232349"
+  default_prompt: "Use $jinko-task-annotate-model to annotate my model using project evidence."
+policy:
+  allow_implicit_invocation: true

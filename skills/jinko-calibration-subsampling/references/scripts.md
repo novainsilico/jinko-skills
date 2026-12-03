@@ -21,3 +21,5 @@ python -m jinko.cli.generate_subsampled_vpop --subsampling-design-sid sd-... --n
 ```bash
 python -m jinko.cli.inspect_subsampling_design --subsampling-design-sid sd-... --content --diagnostics --generated-vpops
 ```
+
+`--generated-vpops` lists the Vpops of the current design revision only.

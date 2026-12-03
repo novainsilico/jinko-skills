@@ -6,7 +6,7 @@ compatibility: >-
   Requires Jinkō project write access and an initialized jinko-sdk connection. Scanned documents require an approved OCR service or a provider-neutral OCR packet. Source-code execution requires explicit authorization.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.23,<2.0"
+  requires_sdk: ">=1.24,<2.0"
 license: MIT
 ---
 
@@ -163,8 +163,11 @@ and report what remains uncertain.
     folder (preview, then `--apply --confirm-digest`). For later rounds, update
     the same document with `--document-sid` instead of creating a new one.
     Record the document `.url` in `project_items`, open the rendered document
-    to check cards and images, and give its link first in the delivery note.
-    End the delivery note with the local audit location or its pending status.
+     to check cards and images, and give its link first in the delivery note.
+     If the outcome is `reproduced`, ask: “Would you like to tag the model’s
+     components using the paper and supplements used for this reproduction?”
+     If the modeler agrees, use `jinko-task-annotate-model` with those source links.
+     End the delivery note with the local audit location or its pending status.
 
 Read `references/workflow.md` for gates and artifact layout. Read
 `references/fidelity-and-confidence.md` before assigning the verdict or

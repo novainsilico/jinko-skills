@@ -10,7 +10,7 @@ method accepts it. The owning skill has the full mechanics.
 | Protocol design | `protocol.arms` methods, or `python -m jinko.cli.edit_protocol_design_arms --protocol-design-sid` | `jinko-protocol` |
 | Vpop design | `design.descriptors` and `design.correlations`, or `python -m jinko.cli.edit_vpop_design --vpop-design-sid` | `jinko-vpop` |
 | Vpop | Cannot be edited. Edit the vpop design, then generate a new Vpop. | `jinko-vpop` |
-| Simple output set | `replace_all_measures`, `add_measures`, `remove_measures`, `update_measure`, or `python -m jinko.cli.create_simple_output_set --output-set-sid` | `jinko-output-set` |
+| Simple output set | `replace_all_measures`, `add_measure`, `add_measures`, `remove_measures`, `update_measure`, or `python -m jinko.cli.create_simple_output_set --output-set-sid` | `jinko-output-set` |
 | Advanced output set | `scoring_design.components.add_*`, or `python -m jinko.cli.edit_advanced_output_set --sid` | `jinko-output-set` |
 | Data table | `data_table.replace_csv`, `replace_sqlite`, `update_mappings`, or `python -m jinko.cli.create_data_table --data-table-sid` | `jinko-data-table` |
 | Trial | `trial.set_components`, `edit_solving_options`, or `python -m jinko.cli.setup_and_run_trial --trial-sid` | `jinko-trial` |
