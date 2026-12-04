@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.25.0 (2026-12-04)
+
+### Highlights
+
+- Heta import converts `@TimeSwitcher` times more faithfully: full precision in the model and the report, a `period` of 0 or less as a one shot, and times that follow an arm override when they name a `@Const`.
+
+### Skills
+
+#### Changed
+
+- `jinko-task-import-model`: the Heta reference states that a `@TimeSwitcher` with a `period` of 0 or less fires once at `start`, as Heta does, and that the report warns with `W_TRIGGER_PERIOD_NONPOSITIVE`.
+
+### SDK
+
+#### Changed
+
+- The README lists every optional extra of `jinko-sdk` in one table, with the use of each.
+
+#### Fixed
+
+- `heta2jinko`: a `@TimeSwitcher` with a `period` of 0 or less converts as a one-shot event at `start`, as Heta reads it, instead of failing the conversion. The report warns with `W_TRIGGER_PERIOD_NONPOSITIVE`.
+- `heta2jinko`: trigger times keep every declared digit, in the Jinkō model files and in the report. A switcher at 150.0208 d reached Jinkō as 150.021 d.
+- `heta2jinko`: a switcher time that names a `@Const` now emits the Jinkō parameter of that constant, so an arm that overrides it moves the event, as a Heta scenario moves the switcher. A bounded series keeps its count, and the report says so. An arm that sets a linked period to 0 or less is refused with `E_TRIGGER_DEGENERATE`.
+
+Skills in this release require `jinko-sdk>=1.25,<2.0`.
+
 ## 1.24.0 (2026-12-03)
 
 ### Highlights

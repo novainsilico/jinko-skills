@@ -3,7 +3,7 @@ name: jinko-task-annotate-model
 description: Annotate an existing Jinkō model when the modeler requests scientific tags for its components, using project evidence they choose.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.24,<2.0"
+  requires_sdk: ">=1.25,<2.0"
 license: MIT
 ---
 

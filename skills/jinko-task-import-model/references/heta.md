@@ -150,6 +150,8 @@ If the Heta compiler is not installed, say so and ask before you install it
 - A `@Record` becomes a non-constant parameter. `output: true` gives it the
   `output` tag.
 - A `@TimeSwitcher` becomes a model event with a time trigger.
+  A `period` of 0 or less fires once at `start`, as in Heta, and the
+  report warns with `W_TRIGGER_PERIOD_NONPOSITIVE`.
 - A `@Scenario` becomes one arm. Its `parameters` become overrides, rewritten
   as the model rewrote the component, and its `tspan` and `saveat` become the
   arm's `tMax` and `tStep`. Its `observables` become the measures of the
