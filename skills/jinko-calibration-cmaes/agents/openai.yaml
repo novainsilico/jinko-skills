@@ -1,5 +1,5 @@
 interface:
-  display_name: "Jinkō CMA-ES Calibration"
+  display_name: "Jinkō CMA-ES calibration"
   short_description: "Run and inspect CMA-ES calibrations"
   brand_color: "#232349"
   default_prompt: "Use $jinko-calibration-cmaes to set up and run a CMA-ES calibration."

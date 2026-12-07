@@ -100,8 +100,11 @@ it exits with 1, writes no bundle, and gives `error.code` and
 
 ## Command
 
+Run it from the folder where the person works, and call the script with the
+full path of the `jinko-webapp` skill folder.
+
 ```bash
-python skills/jinko-webapp/scripts/bundle_app.py <input> \
+python scripts/bundle_app.py <input> \
   [--output <bundle.zip>] [--entry <page>] \
   [--form auto|html|application] [--report <report.json>]
 ```

@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.26.0 (2026-12-07)
+
+### Highlights
+
+- `jinko-calibration-subsampling` now diagnoses an infeasible design or a failed generation and proposes remedies.
+- The exported-trial check accepts wider differences: time series pass at an integrated relative error of `1e-3`, and scalars also pass at an absolute difference of `1e-9` in the reported unit.
+
+### Skills
+
+#### Added
+
+- `jinko-calibration-subsampling`: a troubleshooting reference covers the design diagnostics errors, a failed `generate_vpop`, and a poor match read from `subsampling_fitness`, with the remedies to propose to the user. The skill now triggers on a request to diagnose a subsampling design or generation.
+
+#### Changed
+
+- `jinko`: the router now sends vpop subsampling and its diagnosis to `jinko-calibration-subsampling`.
+- `jinko-task-export-trial`: the acceptance thresholds of the exported-trial check are relaxed, in line with the SDK. The structural guards and the solver settings do not change.
+- The public Jinkō skills now carry trigger-first descriptions, a uniform prerequisite block, and the same reference layout: the files that agents read live in `references/`, and the tests in `tests/`. Some reference paths changed, for example in `jinko-task-literature-search`.
+- `jinko-context`: it now holds the project folder hygiene that the other skills follow, and its folder script previews a creation unless you pass `--apply`. The script loads `.env` only when `python-dotenv` is installed.
+
+### SDK
+
+#### Changed
+
+- The exported-trial check accepts a time series at an integrated relative error of at most `1e-3`, and a scalar at an absolute difference of at most `1e-9` in its reported unit or its existing relative threshold. Tight pairs use the same absolute alternative. Summaries record the new thresholds, and reports of earlier comparisons keep their recorded thresholds and verdicts.
+
+Skills in this release require `jinko-sdk>=1.26,<2.0`.
+
 ## 1.25.0 (2026-12-04)
 
 ### Highlights

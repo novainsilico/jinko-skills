@@ -1,24 +1,18 @@
 ---
 name: jinko-calibration-cmaes
 description: >-
-  Create, run, poll, and inspect results for Jinkō CMA-ES calibrations via
-  the jinko-sdk: attach data tables and/or an advanced output set as
-  fitness-function sources, set CMA-ES options and parameter priors, launch
-  and monitor the run, and read performance/results payloads. Use whenever
-  the user needs the SDK mechanics of building or driving a Calibration
-  object. Do not use this skill for calibration business rules (defaults,
-  diagnostics, deliverable rules). Do not use this skill for advanced output
-  set / scoring design authoring — use jinko-output-set. Do not use this skill
-  for data-table creation or validForFitnessFunction checks — use
-  jinko-data-table. Do not use this skill for model or protocol
-  authoring — use jinko-model / jinko-protocol. Do not use this skill for
-  calibration-plan orchestration or iteration workflow.
+  Use when the user needs the SDK mechanics of building or driving a Jinkō
+  CMA-ES Calibration object. Creates, runs, polls, and inspects CMA-ES
+  calibrations through the jinko-sdk: fitness sources from data tables or an
+  advanced output set, CMA-ES options, parameter priors, and the performance and
+  results payloads. Do not use it to choose calibration settings or to run a
+  calibration from a specification; use jinko-task-cmaes.
 compatibility: >-
-  Check set-up with jinko-sdk-setup. Creating/running calibrations requires
-  write and run permissions.
+  Check set-up with the `jinko-sdk-setup` skill. Needs the `jinko-context`
+  skill. Creating and running calibrations requires write and run permissions.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.25,<2.0"
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
@@ -31,13 +25,13 @@ license: MIT
 The calibration manager API is CMA-ES only — no type/method discriminator exists. "Subsampling" is an unrelated VPop-generator feature, not a calibration type.
 This skill is pure SDK mechanics: no defaults, no diagnostics, no when-to-calibrate guidance.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection and
-> an SDK satisfying its `metadata.requires_sdk` range. Run the `jinko-sdk-setup`
-> skill (`../jinko-sdk-setup/SKILL.md`) and proceed only once its check passes.
+> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> and an SDK that satisfies its `metadata.requires_sdk` range. Run the
+> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> skill is not found, install it from `novainsilico/jinko-skills`.
 > Use `JINKO_API_KEY` when it is set. Only without a key, call
 > `get_session_code` again before this skill's own SDK process, because a
-> session code can be exchanged only once. If that skill is not found, install
-> it from `novainsilico/jinko-skills`.
+> session code can be exchanged only once.
 
 ## Minimum Calibration
 
@@ -119,7 +113,7 @@ All results accessors return unparsed dicts today. See `references/results-and-i
 
 ## Project Folder Hygiene
 
-Same as `jinko-trial`/`jinko-data-table`: propose a `YYYY-MM-DD-<experiment>` folder, reuse an exact-name match via `client.get_folder_by_name(name, exact_match_only=True)`, create only on confirmation or `--create-folder --apply`.
+Follow "Project folder hygiene" of `jinko-context`.
 
 ## SDK Scripts
 
@@ -139,6 +133,6 @@ python -m jinko.cli.inspect_calibration --calibration-sid ca-... --performance -
 
 ## Reference Routing
 
-- `references/creating-a-calibration.md`: full field tables, three creation patterns.
-- `references/running-and-polling.md`: run/stop/status/sanity, `JobStatus`, `StoppingReason`.
-- `references/results-and-inspection.md`: performance/results_summary/objective_weights/results.* field tables and caveats.
+- Read `references/creating-a-calibration.md` before you create a calibration: full field tables, three creation patterns.
+- Read `references/running-and-polling.md` before you run, stop, or poll one: run/stop/status/sanity, `JobStatus`, `StoppingReason`.
+- Read `references/results-and-inspection.md` before you read results: performance/results_summary/objective_weights/results.* field tables and caveats.

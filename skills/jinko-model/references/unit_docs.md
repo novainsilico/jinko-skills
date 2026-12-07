@@ -2,6 +2,12 @@
 title: "Unit usage"
 ---
 
+Contents:
+
+- How and where are units used
+- Semantics of units, with examples
+- Exhaustive list of units
+
 ## How and where are units used ? 
 
 Units are defined for input components of a computational model, namely Parameters, Compartments and Species.

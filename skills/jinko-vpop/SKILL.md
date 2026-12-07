@@ -1,12 +1,15 @@
 ---
 name: jinko-vpop
 description: >-
-  Create, generate, inspect, or work with Jinkō virtual populations (vpops) and vpop designs via the jinko-sdk. Use this skill whenever the user wants to upload a vpop from CSV or pandas DataFrame, create a vpop generator from marginal distributions, generate a vpop from a vpop design, inspect vpop content/statistics, or edit an existing vpop design. Vpops generated or uploaded as Vpop project items are not editable; edit the vpop design instead and regenerate.
+  Use when the user wants to upload a Jinkō virtual population (vpop) from CSV
+  or a pandas DataFrame, create a vpop design from marginal distributions or
+  from a model, generate a vpop from a vpop design, inspect vpop content or
+  statistics, or edit an existing vpop design.
 compatibility: >-
-   Check set-up with the `jinko-sdk-setup` skill. Creating vpops or vpop designs requires write access to the Jinkō project. DataFrame creation requires pandas.
+   Check set-up with the `jinko-sdk-setup` skill. Needs the `jinko-context` skill. Creating vpops or vpop designs requires write access to the Jinkō project. DataFrame creation requires pandas.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.25,<2.0"
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
@@ -14,13 +17,13 @@ license: MIT
 
 Use this skill for technical vpop and vpop-design workflows through the SDK. Use the allowed distribution shapes in `assets/distrib.json` and defer deeper distribution design to a dedicated distribution skill when available.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection and
-> an SDK satisfying its `metadata.requires_sdk` range. Run the `jinko-sdk-setup`
-> skill (`../jinko-sdk-setup/SKILL.md`) and proceed only once its check passes.
+> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> and an SDK that satisfies its `metadata.requires_sdk` range. Run the
+> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> skill is not found, install it from `novainsilico/jinko-skills`.
 > Use `JINKO_API_KEY` when it is set. Only without a key, call
 > `get_session_code` again before this skill's own SDK process, because a
-> session code can be exchanged only once. If that skill is not found, install
-> it from `novainsilico/jinko-skills`.
+> session code can be exchanged only once.
 
 ## Core Rules
 
@@ -39,10 +42,7 @@ Use this skill for technical vpop and vpop-design workflows through the SDK. Use
 
 ## Project Folder Hygiene
 
-- Prefer creating vpops and vpop designs inside a dedicated Jinkō folder instead of the project root. At the start of a workflow, ask for or propose a folder name, for example `YYYY-MM-DD-<experiment-name>`.
-- Reuse an existing exact-match folder when possible: `client.get_folder_by_name(name, exact_match_only=True)`.
-- If the folder does not exist, create it only after user confirmation or when a script is run with `--apply`.
-- Resolve one folder object or folder id, then pass `folder=folder` to SDK creation calls that support it.
+Follow "Project folder hygiene" of `jinko-context`.
 
 ## Bundled Assets
 
@@ -61,15 +61,16 @@ Use scripts rather than embedding long Python examples in chat. These are on
 - `jinko.cli.inspect_vpop`: inspects content, description, or statistics for an existing vpop.
 - `jinko.cli.edit_vpop_design`: updates or adds descriptors sequentially, reports already-applied IDs if a later edit fails, and runs post-edit diagnostics before success.
 
-Examples:
+Examples, to run from the project folder. A path under `assets/` is in
+this skill's folder: pass its full path.
 
 ```bash
-python -m jinko.cli.create_vpop_from_csv --csv skills/jinko-vpop/assets/toy_vpop.csv
-python -m jinko.cli.create_vpop_from_csv --csv skills/jinko-vpop/assets/toy_vpop.csv --apply
-python -m jinko.cli.create_vpop_from_csv --csv skills/jinko-vpop/assets/toy_vpop.csv --folder 2026-06-15-vpop-study --create-folder --apply
-python -m jinko.cli.create_vpop_design_from_design --design skills/jinko-vpop/assets/toy_marginals.json --model-sid cm-... --apply --generate
+python -m jinko.cli.create_vpop_from_csv --csv assets/toy_vpop.csv
+python -m jinko.cli.create_vpop_from_csv --csv assets/toy_vpop.csv --apply
+python -m jinko.cli.create_vpop_from_csv --csv assets/toy_vpop.csv --folder 2026-06-15-vpop-study --create-folder --apply
+python -m jinko.cli.create_vpop_design_from_design --design assets/toy_marginals.json --model-sid cm-... --apply --generate
 python -m jinko.cli.inspect_vpop --vpop-sid vp-... --statistics --correlations
-python -m jinko.cli.edit_vpop_design --vpop-design-sid vd-... --design skills/jinko-vpop/assets/toy_marginals.json --apply
+python -m jinko.cli.edit_vpop_design --vpop-design-sid vd-... --design assets/toy_marginals.json --apply
 ```
 
 ## CSV Upload Pattern

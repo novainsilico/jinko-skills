@@ -1,5 +1,5 @@
 interface:
-  display_name: "ICH M15 evidence submission"
+  display_name: "Jinkō ICH M15 evidence submission"
   short_description: "Prepare model-informed drug development evidence"
   brand_color: "#232349"
   default_prompt: "Use $jinko-task-ichm15-evidence-submission to prepare my ICH M15 evidence submission."

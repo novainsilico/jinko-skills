@@ -100,7 +100,7 @@ expressions, but complex formatting may still fail.
 
 ## Manual, Formula, and Rectangular Extracts
 
-Use the JSON anchor examples in `../assets/manual-anchors.example.json` as the
+Use the JSON anchor examples in `assets/manual-anchors.example.json` as the
 payload shape. Anchors use one-based `page` values and top-left-origin `x`, `y`,
 `width`, and `height`; use multiple anchors for multi-line text and one for a
 rectangular crop.

@@ -1,7 +1,7 @@
 interface:
-  display_name: "Jinkō Modeling"
-  short_description: "Coordinate QSP modeling workflows"
+  display_name: "Jinkō skill router"
+  short_description: "Find the Jinkō skill for a modeling request"
   brand_color: "#232349"
-  default_prompt: "Use $jinko to organize my Jinkō computational modeling workflow."
+  default_prompt: "Use $jinko to find the Jinkō skill for my modeling request."
 policy:
   allow_implicit_invocation: true

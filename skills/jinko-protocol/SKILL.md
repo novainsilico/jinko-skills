@@ -1,12 +1,17 @@
 ---
 name: jinko-protocol
 description: >-
-  Design or edit multi-arm Jinkō protocol designs via the jinko-sdk. Use this skill whenever the user wants to compare doses, schedules, administration routes, treatment activation flags, or combinations of treatments by overriding model component values per arm. Protocol designs assign values to model-defined inputs; dosing functions, schedule parameterization, treatment activation logic, and administration-mode logic belong in the model. Use jinko-model when those functions or inputs do not exist yet. Use jinko-trial for running trials.
+  Use when the user wants to compare doses, schedules, administration routes,
+  treatment activation flags, or treatment combinations across the arms of a
+  Jinkō protocol. Designs or edits multi-arm protocol designs through the
+  jinko-sdk, by overriding model input values per arm. When the dosing logic or
+  the inputs do not exist in the model yet, use jinko-model first; to run
+  trials, use jinko-trial.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. Creating or editing protocol designs requires write access to the Jinkō project.
+  Check set-up with the `jinko-sdk-setup` skill. Needs the `jinko-context` skill. Creating or editing protocol designs requires write access to the Jinkō project.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.25,<2.0"
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
@@ -14,13 +19,13 @@ license: MIT
 
 Use this skill for protocol-design mechanics through the SDK. Keep the separation of concerns explicit: the model defines treatment-regimen functions and inputs; the protocol instantiates those inputs per arm.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection and
-> an SDK satisfying its `metadata.requires_sdk` range. Run the `jinko-sdk-setup`
-> skill (`../jinko-sdk-setup/SKILL.md`) and proceed only once its check passes.
+> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> and an SDK that satisfies its `metadata.requires_sdk` range. Run the
+> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> skill is not found, install it from `novainsilico/jinko-skills`.
 > Use `JINKO_API_KEY` when it is set. Only without a key, call
 > `get_session_code` again before this skill's own SDK process, because a
-> session code can be exchanged only once. If that skill is not found, install
-> it from `novainsilico/jinko-skills`.
+> session code can be exchanged only once.
 
 ## Separation Of Concerns
 
@@ -44,10 +49,7 @@ Use this skill for protocol-design mechanics through the SDK. Keep the separatio
 
 ## Project Folder Hygiene
 
-- Prefer creating protocol designs inside a dedicated Jinkō folder instead of the project root. At the start of a workflow, ask for or propose a folder name, for example `YYYY-MM-DD-<experiment-name>`.
-- Reuse an existing exact-match folder when possible: `client.get_folder_by_name(name, exact_match_only=True)`.
-- If the folder does not exist, create it only after user confirmation or when a script is run with `--apply`.
-- Resolve one folder object or folder id, then pass `folder=folder` to SDK creation calls that support it.
+Follow "Project folder hygiene" of `jinko-context`.
 
 ## Bundled Assets
 
@@ -65,14 +67,15 @@ runnable via `python -m` as shown below.
 - `jinko.cli.edit_protocol_design_arms`: upserts arms and overrides on an existing protocol design via the `arms` mutator service. It retains arms and overrides omitted from the input; use explicit `protocol.arms.delete(...)` or `arm.remove_override(...)` calls for removals.
 - `jinko.cli.inspect_protocol_design`: prints protocol content or a concise arm summary.
 
-Examples:
+Examples, to run from the project folder. A path under `assets/` is in
+this skill's folder: pass its full path.
 
 ```bash
 python -m jinko.cli.create_protocol_design --model-sid cm-...
 python -m jinko.cli.create_protocol_design --model-sid cm-... --apply
 python -m jinko.cli.create_protocol_design --model-sid cm-... --folder 2026-06-15-regimens --create-folder --apply
-python -m jinko.cli.create_protocol_design_from_csv --csv skills/jinko-protocol/assets/toy_protocol_arms.csv --apply
-python -m jinko.cli.edit_protocol_design_arms --protocol-design-sid pd-... --arms skills/jinko-protocol/assets/toy_protocol_arms.json --apply
+python -m jinko.cli.create_protocol_design_from_csv --csv assets/toy_protocol_arms.csv --apply
+python -m jinko.cli.edit_protocol_design_arms --protocol-design-sid pd-... --arms assets/toy_protocol_arms.json --apply
 python -m jinko.cli.inspect_protocol_design --protocol-design-sid pd-... --summary
 ```
 

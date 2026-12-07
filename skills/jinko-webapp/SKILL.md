@@ -1,19 +1,19 @@
 ---
 name: jinko-webapp
 description: >-
-  Push a local file or a web app to a Jinkō project as a raw file through the
-  jinko-sdk, and return the Jinkō link that displays it. Use this skill
-  whenever the user wants to put an HTML report or explainer, a web app (one
+  Use when the user wants to put an HTML report or explainer, a web app (one
   HTML file, a directory, or a zip archive), an image, a video, or any other
   file in Jinkō, push a new version of a raw file, run a zip raw file as an
-  embedded application, or read and change the settings of a raw file.
+  embedded application, or read and change the settings of a raw file. Pushes
+  the file to a Jinkō project as a raw file through the jinko-sdk, and returns
+  the Jinkō link that displays it.
 compatibility: >-
   Check set-up with the `jinko-sdk-setup` skill. A push and a settings change
   require write access to the target Jinkō project. The bundling script needs
   Python 3.11 or later and no other package.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.25,<2.0"
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
@@ -24,13 +24,13 @@ application is a zip raw file that Jinkō runs in place. This skill creates a
 raw file, pushes a new version of it, and changes its settings. To find, read,
 rename, move, or delete a raw file, use the `jinko-context` skill.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection and
-> an SDK satisfying its `metadata.requires_sdk` range. Run the `jinko-sdk-setup`
-> skill (`../jinko-sdk-setup/SKILL.md`) and proceed only once its check passes.
+> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> and an SDK that satisfies its `metadata.requires_sdk` range. Run the
+> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> skill is not found, install it from `novainsilico/jinko-skills`.
 > Use `JINKO_API_KEY` when it is set. Only without a key, use a fresh
-> `JINKO_SESSION_CODE` from `get_session_code` for each SDK process, because a
-> code can be exchanged only once. If that skill is not found, install it from
-> `novainsilico/jinko-skills`.
+> `JINKO_SESSION_CODE` from `get_session_code` for each SDK process, because
+> a code can be exchanged only once.
 
 ## Rules
 
@@ -60,10 +60,11 @@ rename, move, or delete a raw file, use the `jinko-context` skill.
 
 Run the bundling script on the file, directory, or zip archive that the person
 gave. It chooses the form, makes the bundle of an embedded application, checks
-it as Jinkō does, and prints a JSON report.
+it as Jinkō does, and prints a JSON report. Run it from the folder where the
+person works, and call the script with the full path of this skill's folder.
 
 ```bash
-python skills/jinko-webapp/scripts/bundle_app.py <input>
+python scripts/bundle_app.py <input>
 ```
 
 | `form` in the report | What to push | `content_type` |

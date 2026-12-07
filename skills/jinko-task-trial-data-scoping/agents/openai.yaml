@@ -1,5 +1,5 @@
 interface:
-  display_name: "Clinical Trial Data Scoping"
+  display_name: "Jinkō clinical trial data scoping"
   short_description: "Scope ClinicalTrials.gov modeling evidence"
   brand_color: "#232349"
   default_prompt: "Use $jinko-task-trial-data-scoping to scope relevant clinical trial evidence."

@@ -1,5 +1,5 @@
 interface:
-  display_name: "Jinkō Virtual Populations"
+  display_name: "Jinkō virtual populations"
   short_description: "Create and inspect virtual populations"
   brand_color: "#232349"
   default_prompt: "Use $jinko-vpop to create or inspect a virtual population."

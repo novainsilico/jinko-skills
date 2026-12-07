@@ -75,7 +75,7 @@ python -m nonmem2jinko check run1.mod \
 
 `--check parse` and `--check solve` select one layer; both run by default.
 `--report-out` renders the equivalence report from the measured metrics, with
-an overlay plot when `--series-out` is given; see `reporting.md`.
+an overlay plot when `--series-out` is given; see `references/nonmem/reporting.md`.
 
 `check --series-out` writes the two compared time
 courses as CSV for independent plotting or inspection. A number says how close

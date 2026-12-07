@@ -1,22 +1,21 @@
 ---
 name: jinko-reference
 description: >-
-  Create, inspect, download, and organize Jinkō reference PDFs and their
-  extracts through the jinko-sdk. Use this skill whenever the user wants to
-  upload a paper or source PDF to a Jinkō project, retrieve a reference PDF
-  already in the project so it can be read, create textual highlights from a
-  quoted passage, create rectangular or formula extracts, inspect a paper's
-  bibliography or existing extracts, rename, move, reclassify, or delete an
-  extract, or use a project reference while
-  reproducing a publication. Do not use it for literature search, model
-  authoring, or data-table creation.
+  Use when the user wants to upload a paper or source PDF to a Jinkō project,
+  download or retrieve a reference PDF already in the project to read it, create
+  textual highlights from a quoted passage, create rectangular or formula
+  extracts, inspect a paper's bibliography or existing extracts, rename, move,
+  reclassify, or delete an extract, or use a project reference while reproducing
+  a publication. Organizes reference PDFs and their extracts through the
+  jinko-sdk. Do not use it for literature search, model authoring, or data-table
+  creation.
 compatibility: >-
   Check set-up with the `jinko-sdk-setup` skill. Creating references or extracts
   requires write access to the target Jinkō project. Quote-based extracts require
   `jinko-sdk[pdf]` and a PDF with a searchable native text layer.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.25,<2.0"
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
@@ -26,13 +25,13 @@ Use this skill for reference-PDF and extract mechanics through the typed SDK.
 References are Jinkō `Source` project items: preserve their SID so evidence stays
 traceable from a model or report to its source.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection and
-> an SDK satisfying its `metadata.requires_sdk` range. Run the `jinko-sdk-setup`
-> skill (`../jinko-sdk-setup/SKILL.md`) and proceed only once its check passes.
+> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> and an SDK that satisfies its `metadata.requires_sdk` range. Run the
+> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> skill is not found, install it from `novainsilico/jinko-skills`.
 > Use `JINKO_API_KEY` when it is set. Only without a key, call
 > `get_session_code` again before this skill's own SDK process, because a
-> session code can be exchanged only once. If that skill is not found, install
-> it from `novainsilico/jinko-skills`.
+> session code can be exchanged only once.
 
 ## Core Rules
 

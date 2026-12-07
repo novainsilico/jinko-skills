@@ -1,15 +1,19 @@
 ---
 name: jinko-calibration-subsampling
 description: >-
-  Create, validate, run, inspect, reuse, and edit Jinkō virtual-population subsampling designs with the jinko-sdk.
-  Use whenever a completed Trial's simulated patients must be filtered or selected to match population-level targets, then emitted as a matched Vpop.
-  This is SDK mechanics only: do not use it to choose scientific targets, filters, or algorithm settings; do not use it to create or run the source Trial, author a Vpop, or orchestrate a calibration workflow.
+  Use when the simulated patients of a completed Jinkō Trial must be filtered or
+  selected to match population-level targets, then emitted as a matched Vpop,
+  or when a subsampling design is infeasible or a generation failed and needs a
+  diagnosis and remedies. Creates, validates, runs, inspects, reuses, and edits
+  virtual-population subsampling designs through the jinko-sdk. Do not use it to
+  choose the scientific targets, filters, or algorithm settings, or to create or
+  run the source Trial.
 compatibility: >-
-  Check set-up with jinko-sdk-setup.
-  Creating designs or generated Vpops requires write and run permissions in the Jinkō project.
+  Check set-up with the `jinko-sdk-setup` skill. Needs the `jinko-context`
+  skill. Creating designs or generated Vpops requires write and run permissions in the Jinkō project.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.25,<2.0"
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
@@ -25,13 +29,13 @@ It neither calibrates the model nor creates new patients.
 Use `jinko-trial` to create, sanity-check, and run the source Trial, and `jinko-vpop` to inspect the generated Vpop.
 Scientific choices belong to a workflow or domain expert, not this skill.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection and
-> an SDK satisfying its `metadata.requires_sdk` range. Run the `jinko-sdk-setup`
-> skill (`../jinko-sdk-setup/SKILL.md`) and proceed only once its check passes.
+> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> and an SDK that satisfies its `metadata.requires_sdk` range. Run the
+> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> skill is not found, install it from `novainsilico/jinko-skills`.
 > Use `JINKO_API_KEY` when it is set. Only without a key, call
 > `get_session_code` again before this skill's own SDK process, because a
-> session code can be exchanged only once. If that skill is not found, install
-> it from `novainsilico/jinko-skills`.
+> session code can be exchanged only once.
 
 ## Canonical Flow
 
@@ -65,8 +69,7 @@ A design can be pointed at another Trial only when descriptor/arm pairs remain c
 
 ## Project Folder Hygiene
 
-Propose a `YYYY-MM-DD-<experiment>` folder and reuse an exact-name match via `client.get_folder_by_name(name, exact_match_only=True)`.
-Create folders and remote project items only after confirmation or when a script receives `--apply`.
+Follow "Project folder hygiene" of `jinko-context`. Create remote project items only after confirmation, or when a script receives `--apply`.
 
 ## SDK Scripts
 
@@ -81,8 +84,9 @@ Read `references/scripts.md` for invocation examples.
 
 ## Reference Routing
 
-- `references/creating-and-editing.md`: descriptors, builders, target types, typed edits, and compatible Trial reuse.
-- `references/scalar-discovery-and-estimates.md`: output-scalar discovery, per-patient scalar values, and platform candidate law estimates.
-- `references/generation-and-diagnostics.md`: validation, annealing options, and generated-Vpop semantics.
-- `references/inspection.md`: artifact listing, stored options, and fitness payload caveats.
-- `references/scripts.md`: bundled-script invocation examples.
+- Read `references/creating-and-editing.md` before you create or edit a design: descriptors, builders, target types, typed edits, and compatible Trial reuse.
+- Read `references/scalar-discovery-and-estimates.md` before you choose a Trial scalar: output-scalar discovery, per-patient scalar values, and platform candidate law estimates.
+- Read `references/generation-and-diagnostics.md` before you generate a Vpop: validation, annealing options, and generated-Vpop semantics.
+- Read `references/inspection.md` when you inspect generated artifacts: artifact listing, stored options, and fitness payload caveats.
+- Read `references/scripts.md` before you run an SDK script: invocation examples.
+- Read `references/troubleshooting.md` when a design fails validation or a generation fails: typical validation errors, failure signatures, and method-specific remedies.

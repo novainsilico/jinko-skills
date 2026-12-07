@@ -1,5 +1,5 @@
 interface:
-  display_name: "Jinkō References"
+  display_name: "Jinkō references"
   short_description: "Manage Jinkō reference PDFs and extracts"
   brand_color: "#232349"
   default_prompt: "Use $jinko-reference to manage reference PDFs and extracts in my Jinkō project."

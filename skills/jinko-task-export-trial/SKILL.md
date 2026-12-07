@@ -1,15 +1,14 @@
 ---
 name: jinko-task-export-trial
 description: >-
-  Export a whole Jinkō trial (model, virtual population, protocol arms, output
-  set, and solving options), run it outside Jinkō, and check that it
-  reproduces the Jinkō results. Targets: SED-ML (an OMEX archive run with
-  tellurium), Julia, and Heta (HetaSimulator.jl). Use this skill whenever the
-  user wants to export, convert, or rerun a Jinkō trial outside Jinkō, give a
-  regulator or a partner a program that reproduces a trial independently,
-  check that an exported trial matches Jinkō, or write a reproduction report
-  for an exported trial, even when the user gives only a trial link or short
-  ID. For one model without its trial, use jinko-task-export-model.
+  Use when the user wants to export, convert, or rerun a Jinkō trial outside
+  Jinkō, give a regulator or a partner a program that reproduces a trial
+  independently, check that an exported trial matches Jinkō, or write a
+  reproduction report for an exported trial, even from only a trial link or
+  short ID. Exports the whole trial (model, virtual population, protocol arms,
+  output set, solving options) to SED-ML (OMEX, run with tellurium), Julia, or
+  Heta (HetaSimulator.jl), runs it, and checks the results. For one model
+  without its trial, use jinko-task-export-model.
 compatibility: >-
   Check set-up with the `jinko-sdk-setup` skill. SED-ML needs the SDK extra
   `sedml` and a pinned tellurium environment. Julia needs the extra
@@ -18,16 +17,16 @@ compatibility: >-
   also needs the Heta compiler 0.12.1 (Node.js).
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.25,<2.0"
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
 # Export a Jinkō trial
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection and
-> an SDK satisfying its `metadata.requires_sdk` range. Run the `jinko-sdk-setup`
-> skill (`../jinko-sdk-setup/SKILL.md`) and proceed only once its check passes.
-> If that skill is not found, install it from `novainsilico/jinko-skills`.
+> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> and an SDK that satisfies its `metadata.requires_sdk` range. Run the
+> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> skill is not found, install it from `novainsilico/jinko-skills`.
 
 The user gets the exported trial, an honest verdict on how far it reproduces
 Jinkō, and, on request, a reproduction report in Jinkō. An export that was
@@ -122,10 +121,14 @@ teach them to the user.
 ## Rules for the check
 
 - **One gate for every target**, in the SDK package `jinko_trial_check`. A
-  curve passes when its integrated relative error is at most 1e-4 **OR** its
+  curve passes when its integrated relative error is at most 1e-3 **OR** its
   largest absolute difference is at most 1e-12 in the output unit. A scalar
-  passes at a relative error of at most 1e-3. Above that, only tight solves
-  of the same patient-arm pair in both tools can resolve it. An event shift
+  passes at an absolute difference of at most 1e-9 in its reported unit **OR**
+  the existing floored relative error of at most 1e-3. When both gates fail,
+  only tight solves of the same patient-arm pair in both tools can resolve it.
+  Tight scalar pairs use the same absolute alternative or the existing
+  peak-relative agreement within 1e-3. Keep the relative normalization and
+  convergence test unchanged. An event shift
   larger than the time tolerance passes only with one unambiguous recorded
   event and agreeing tight runs.
 - **Not converged.** When a scalar at the trial tolerances is more than 10 %
@@ -135,4 +138,7 @@ teach them to the user.
   tight solves do not explain are export defects. Report the worst series,
   patient, and arm, and offer to log it.
 - **Do not repair the generated files** to make them pass.
-- **Report what is true.** Name the items that were not compared.
+- **Report what is true.** Name the items that were not compared, and report
+  a check that did not run as NOT RUN. Use the thresholds recorded by the
+  check. An earlier comparison does not acquire the new thresholds when you
+  generate its report.

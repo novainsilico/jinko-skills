@@ -1,10 +1,21 @@
 ---
 name: jinko-sdk-setup
-description: Authenticate and configure access to a Jinkō project via the jinko-sdk. Use this skill whenever the user wants to connect to Jinkō, install the SDK, set up credentials or a .env file, verify API access, fail-fast check that a JINKO_API_KEY (preferred) or a JINKO_SESSION_CODE works, choose the JINKO_PROJECT_ID when the key reaches several projects, obtain a session code from the Jinko MCP get_session_code tool when no API key is set, tell a project key from an organization key, choose between JinkoClient and JinkoOrgClient, or debug ConfigurationError, AuthenticationError, or AuthorizationError from the SDK. Do not use this skill for creating models, vpops, protocols, output sets, or trials.
-compatibility: Requires Python 3.11+ and network access. The validation script diagnoses missing or outdated SDK installations, credentials, and optional python-dotenv support.
+description: >-
+  Use when the user wants to connect to Jinkō, install the SDK, set up
+  credentials or a .env file, check that a JINKO_API_KEY or a JINKO_SESSION_CODE
+  works, choose the JINKO_PROJECT_ID, get a session code from the Jinko MCP
+  get_session_code tool, tell a project key from an organization key, choose
+  between JinkoClient and JinkoOrgClient, or debug ConfigurationError,
+  AuthenticationError, or AuthorizationError. Authenticates and configures
+  access to a Jinkō project through the jinko-sdk. Do not use it to create
+  models, vpops, protocols, output sets, or trials.
+compatibility: >-
+  Requires Python 3.11+ and network access. The validation script diagnoses
+  missing or outdated SDK installations, credentials, and optional
+  python-dotenv support.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.25,<2.0"
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
@@ -12,7 +23,7 @@ license: MIT
 
 Use this skill for SDK setup and credential checks only. Keep the user focused on proving that Python can authenticate against Jinkō and read one project item list before moving to model, vpop, protocol, output-set, or trial workflows.
 
-BE CAREFUL: the right package is `jinko-sdk` that export a `jinko` module. `jinko` is a different package unrelated to the Jinko SDK.
+Install the `jinko-sdk` package: it provides the `jinko` module. The package named `jinko` is unrelated to the Jinkō SDK.
 
 ## Credentials
 

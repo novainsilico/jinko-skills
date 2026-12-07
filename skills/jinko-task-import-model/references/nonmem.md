@@ -127,13 +127,7 @@ time-varying covariates keep their baseline only; a covariate selecting *which* 
 one vpop marginal. For a weighted residual, check which outputs the report
 lists before requesting clones. See `references/nonmem/residual-error.md`.
 
-## References
-
-- `references/nonmem/workflow.md` — commands, flags, worked sequence
-- `references/nonmem/validation.md` — the numerical checks and what each proves
-- `references/nonmem/reporting.md` — the equivalence report and how to publish it
-- `references/nonmem/conversion-map.md` — what each NONMEM construct becomes
-- `references/nonmem/residual-error.md` — `$ERROR`, `$SIGMA`, the clone approximation
+## Lower-level skills
 
 Generic mechanics belong to the lower-level skills: `jinko-model` for
 components, `jinko-vpop` for populations, `jinko-protocol` for arms,

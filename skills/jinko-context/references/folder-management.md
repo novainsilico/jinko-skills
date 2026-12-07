@@ -1,23 +1,23 @@
 # Folder Management
 
-Use `../scripts/manage_folders.py` when a user needs to inspect a project's folders or create one. The script loads `.env`, lists every folder, and renders a folders-only tree by default:
+Use `scripts/manage_folders.py` when a user needs to inspect a project's folders or create one. The script loads `.env` from the current folder when `python-dotenv` is installed, lists every folder, and renders a folders-only tree by default. Run it from the project folder, and call it with the full path of the `jinko-context` skill folder:
 
 ```bash
-python skills/jinko-context/scripts/manage_folders.py
+python scripts/manage_folders.py
 ```
 
-Creating a folder changes the connected project. Confirm the target name and optional parent-folder SID with the user before running either form:
+Creating a folder changes the connected project. Confirm the target name and optional parent-folder SID with the user, even when they asked for the folder, then run either form. `--create` alone previews the creation; `--apply` creates the folder.
 
 ```bash
 # Create a root folder.
-python skills/jinko-context/scripts/manage_folders.py --create "Analysis"
+python scripts/manage_folders.py --create "Analysis" --apply
 
 # Create a direct child of an existing folder SID.
-python skills/jinko-context/scripts/manage_folders.py \
-  --create "Figures" --parent-id "fo-..."
+python scripts/manage_folders.py \
+  --create "Figures" --parent-id "fo-..." --apply
 ```
 
-The script refuses to create an exact duplicate below the requested parent.
+The script refuses to create an exact duplicate below the requested parent, also in a preview.
 
 To rename, recolor, or move a folder, call `folder.update(name=..., color=..., parent=...)` on a `Folder` returned by `client.get_folder(...)`, `client.get_folder_by_name(...)`, or `client.list_folders(...)`. Pass only the fields to change. `parent=None` moves the folder to the project root.
 

@@ -1,5 +1,5 @@
 interface:
-  display_name: "Jinkō Vpop Subsampling"
+  display_name: "Jinkō vpop subsampling"
   short_description: "Match virtual populations to targets"
   brand_color: "#232349"
   default_prompt: "Use $jinko-calibration-subsampling to create a matched virtual population."

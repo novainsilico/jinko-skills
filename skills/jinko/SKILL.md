@@ -1,12 +1,10 @@
 ---
 name: jinko
 description: >-
-  Discover and route Jinkō QSP and mechanistic-modeling requests to the public
-  Jinkō skill that owns the work. Use when the user is starting a Jinkō session,
-  asks what capability or skill to use, describes a multi-area modeling request,
-  or has not yet identified the relevant jinko-* or jinko-task-* skill. This
-  skill does not make scientific decisions, plan workflows, execute SDK calls,
-  or decide that a task step is complete.
+  Use when the user starts a Jinkō session, asks which capability or skill to
+  use, describes a request that spans several modeling areas, or has not yet
+  named the relevant jinko-* or jinko-task-* skill. Routes Jinkō QSP and
+  mechanistic-modeling requests to the Jinkō skill that owns the work.
 metadata:
   author: Nova In Silico
 license: MIT
@@ -20,7 +18,7 @@ orchestration; resource skills own reusable Jinkō SDK/API mechanics.
 
 ## Routing Map
 
-- Connection and credentials: `jinko-sdk-setup` (`JINKO_API_KEY` when set; otherwise a single-use `JINKO_SESSION_CODE` from the Jinko MCP `get_session_code` tool).
+- Connection and credentials: `jinko-sdk-setup`.
 - Terminology and navigation: `jinko-context`.
 - Product capabilities and model-library discovery: `jinko-solution-and-product-guide`.
 - Publication discovery: `jinko-task-literature-search`.
@@ -30,14 +28,17 @@ orchestration; resource skills own reusable Jinkō SDK/API mechanics.
 - Model export to SBML, SimBiology, Julia, or nlmixr2, with a numerical check: `jinko-task-export-model`.
 - Whole-trial export to SED-ML (run with tellurium), Julia, or Heta, with a check against the Jinkō results: `jinko-task-export-trial`.
 - Model import from SED-ML, SBML, SimBiology, Monolix, NONMEM, or Heta, with its checks: `jinko-task-import-model`.
+- Reproduction of a published model from a paper: `jinko-task-paper2model`.
 - Data-table mechanics: `jinko-data-table`.
 - Model mechanics: `jinko-model`.
 - Slow solves, timeouts, and patient/arm solving failures: `jinko-task-debug-solving-errors`.
 - Scientific annotation of an existing model, on request: `jinko-task-annotate-model`.
 - Calibration-input classification: `jinko-task-define-param-to-calibrate`.
 - Confirmed CMA-ES execution, and the optional post-calibration uncertainty qualification: `jinko-task-cmaes`; SDK mechanics: `jinko-calibration-cmaes`.
+- Output-set mechanics (simple and advanced output sets): `jinko-output-set`.
 - Protocol mechanics: `jinko-protocol`.
 - Virtual-population mechanics: `jinko-vpop`.
+- Subsampling of a simulated population to match population targets, and the diagnosis of a failed design or generation: `jinko-calibration-subsampling`.
 - Trial mechanics: `jinko-trial`.
 - Trial visualization mechanics: `jinko-trial-viz`.
 - Document mechanics: `jinko-document`.
@@ -50,7 +51,7 @@ invent a project plan, artifact checklist, stage order, or completion gate here.
 
 ## Missing Capabilities
 
-The public skills are an interdependent plugin bundle. If a named owner is not
+The Jinkō skills are an interdependent plugin bundle. If a named owner is not
 available, direct the user to install or update the complete Jinkō plugin from
 `novainsilico/jinko-skills`, then start a fresh session or reload plugins. Do not
 recommend installing one skill in isolation.

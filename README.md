@@ -127,7 +127,7 @@ trials and analyzing results.
 | --- | --- |
 | [`jinko`](./skills/jinko/SKILL.md) | Route a Jinkō request to the narrowest published skill that owns it. |
 | [`jinko-calibration-cmaes`](./skills/jinko-calibration-cmaes/SKILL.md) | Create, run, poll, and inspect CMA-ES calibrations through the SDK. |
-| [`jinko-calibration-subsampling`](./skills/jinko-calibration-subsampling/SKILL.md) | Create, run, and inspect subsampling virtual-population generation. |
+| [`jinko-calibration-subsampling`](./skills/jinko-calibration-subsampling/SKILL.md) | Create, run, inspect, and troubleshoot subsampling virtual-population generation. |
 | [`jinko-context`](./skills/jinko-context/SKILL.md) | Core Jinkō concepts, navigation, and domain terminology. |
 | [`jinko-data-table`](./skills/jinko-data-table/SKILL.md) | Create or inspect data tables for overlays and calibration. |
 | [`jinko-document`](./skills/jinko-document/SKILL.md) | Create or update Jinkō documents from markdown through the SDK. |

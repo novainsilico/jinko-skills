@@ -1,29 +1,30 @@
 ---
 name: jinko-task-define-param-to-calibrate
 description: >-
-  Classify directly valued Jinkō model inputs by evidence source and assign
-  inputs needing calibration to explicit calibration steps. Use when the user
-  wants to decide which parameters, categorical parameters, or species initial
-  conditions should be calibrated and record the decision with `s::*` and
-  `CalibIter::*` tags. Do not use for choosing datasets, estimating priors,
-  drafting calibration plans, or running calibrations.
+  Use when the user wants to decide which parameters, categorical parameters, or
+  species initial conditions of a Jinkō model should be calibrated, and record
+  the decision with `s::*` and `CalibIter::*` tags. Classifies directly valued
+  model inputs by evidence source, and assigns the inputs that need calibration
+  to explicit calibration steps. Do not use for choosing datasets, estimating
+  priors, drafting calibration plans, or running calibrations.
 compatibility: >-
-  Check set-up with jinko-sdk-setup. Applying labels requires model write access.
+  Check set-up with the `jinko-sdk-setup` skill. Needs the `jinko-model`
+  skill. Applying labels requires model write access.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.25,<2.0"
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
 # Define Parameters To Calibrate
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection and
-> an SDK satisfying its `metadata.requires_sdk` range. Run the `jinko-sdk-setup`
-> skill (`../jinko-sdk-setup/SKILL.md`) and proceed only once its check passes.
+> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> and an SDK that satisfies its `metadata.requires_sdk` range. Run the
+> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> skill is not found, install it from `novainsilico/jinko-skills`.
 > Use `JINKO_API_KEY` when it is set. Only without a key, call
 > `get_session_code` again before this skill's own SDK process, because a
-> session code can be exchanged only once. If that skill is not found, install
-> it from `novainsilico/jinko-skills`.
+> session code can be exchanged only once.
 
 Classify model inputs from supplied evidence; do not infer unsupported provenance
 or invent calibration steps.

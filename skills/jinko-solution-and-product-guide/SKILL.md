@@ -1,25 +1,25 @@
 ---
 name: jinko-solution-and-product-guide
-description: The jinko-solution-and-product-guide skill provides users with clear, concise information about solutions (services capabilities) and product features in jinko to solve the users scientific and modeling objectives. Use this skill whenever you need guidance on finding models in the library to help get a fast start or understand jinko features to accelerate your integrated modeling strategy.
+description: >-
+  Use when the user asks which model to start from, which Jinkō features fit a
+  modeling strategy, how solution paths compare, where AI capabilities can speed
+  up routine steps, or how a model choice connects to Digital Twins use cases.
+  Explains the Jinkō solutions (service capabilities) and product features for a
+  scientific or modeling objective, and finds candidate models in the Jinkō
+  model library.
+compatibility: >-
+  Requires network access for the model-library script.
 metadata:
   author: Nova In Silico
 license: MIT
 ---
 
-# Jinko solution and product guide
+# Jinkō solution and product guide
 
 ## Overview
-Use this skill to explain how Jinko solutions and product features can support a user's scientific or modeling objective.
+Use this skill to explain how Jinkō solutions and product features can support a user's scientific or modeling objective.
 
 Focus on practical guidance that helps users choose models, workflows, and platform capabilities with clear rationale and explicit limitations.
-
-## When to use
-Trigger this skill when the user asks to:
-- Find candidate models to start from for a scientific question
-- Understand Jinko platform features relevant to a modeling strategy
-- Compare solution paths based on scientific objective, constraints, and timeline
-- Identify where AI capabilities can accelerate routine steps
-- Connect model choices to digital twin use cases
 
 ## Workflow
 1. Clarify objective and context
@@ -54,8 +54,11 @@ Trigger this skill when the user asks to:
 
 ## Model-library command
 
+Run it from the project folder, and call the script with the full path of this
+skill's folder.
+
 ```bash
-python skills/jinko-solution-and-product-guide/scripts/search_model_library.py \
+python scripts/search_model_library.py \
   --query "acute myeloid leukemia" \
   --type PK \
   --limit 10
@@ -88,7 +91,7 @@ Use these sources in priority order when relevant to the question.
 - Product landing page: `https://novainsilico.ai/jinko`
 
 ### Use-case source
-- Digital twins and scientific capabilities: `https://doc.jinko.ai/docs/human-expertise/digital-twins`
+- Digital Twins and scientific capabilities: `https://doc.jinko.ai/docs/human-expertise/digital-twins`
 
 ## Evidence and uncertainty guidance
 - Prefer evidence-backed statements when publication or documentation support exists.

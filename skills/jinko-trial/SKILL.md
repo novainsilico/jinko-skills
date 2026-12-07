@@ -1,12 +1,18 @@
 ---
 name: jinko-trial
 description: >-
-  Create, sanity-check, run, poll, download results, and compute plot data for Jinkō in-silico trials via the jinko-sdk. Use this skill whenever the user wants to set up a trial from a computational model and simple output set, optionally attach a vpop, protocol, data table, or advanced scoring output set, launch a trial, wait for completion, inspect completed trials, download TimeSeries and Scalar results as pandas DataFrames, or get calculated plot data (scalar distributions, time-series quantile bands, survival curves, contribution/tornado analysis, per-patient scatter values), filtered or grouped by descriptors, to draw their own plots. Do not use this skill for model editing, vpop creation, protocol design authoring, data-table upload, output-set creation/editing, or configuring a stored TrialVisualization.
+  Use when the user wants to set up a Jinkō in-silico trial from a model with an
+  optional vpop, protocol, data table, or advanced output set, launch it and
+  wait for completion, inspect a completed trial, download time series or scalar
+  results as DataFrames, or get scalar distributions, quantile bands, survival
+  curves, tornado, or scatter data to draw plots. Creates, sanity-checks, runs,
+  and polls trials through the jinko-sdk, and computes plot data. To configure a
+  stored TrialVisualization, use jinko-trial-viz.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. Creating/running trials requires write and run permissions in the Jinkō project. Result DataFrame conversion requires pandas; raw ZIP/CSV download works without pandas. Drawing plots requires matplotlib and pandas in the active Python environment.
+  Check set-up with the `jinko-sdk-setup` skill. Needs the `jinko-context` skill. Creating/running trials requires write and run permissions in the Jinkō project. Result DataFrame conversion requires pandas; raw ZIP/CSV download works without pandas. Drawing plots requires matplotlib and pandas in the active Python environment.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.25,<2.0"
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
@@ -14,13 +20,13 @@ license: MIT
 
 Use this skill for trial setup, sanity checks, run/poll, and result download. Keep creation of upstream assets in their dedicated skills: `jinko-model`, `jinko-vpop`, `jinko-protocol`, `jinko-data-table`, and `jinko-output-set` (simple and advanced output sets).
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection and
-> an SDK satisfying its `metadata.requires_sdk` range. Run the `jinko-sdk-setup`
-> skill (`../jinko-sdk-setup/SKILL.md`) and proceed only once its check passes.
+> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> and an SDK that satisfies its `metadata.requires_sdk` range. Run the
+> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> skill is not found, install it from `novainsilico/jinko-skills`.
 > Use `JINKO_API_KEY` when it is set. Only without a key, call
 > `get_session_code` again before this skill's own SDK process, because a
-> session code can be exchanged only once. If that skill is not found, install
-> it from `novainsilico/jinko-skills`.
+> session code can be exchanged only once.
 
 ## Minimum Trial
 
@@ -73,10 +79,7 @@ When data tables are attached, pass them through the supported `data_tables=` ar
 
 ## Project Folder Hygiene
 
-- Prefer creating output sets and trials inside a dedicated Jinkō folder instead of the project root. At the start of a workflow, ask for or propose a folder name, for example `YYYY-MM-DD-<experiment-name>`.
-- Reuse an existing exact-match folder when possible: `client.get_folder_by_name(name, exact_match_only=True)`.
-- If the folder does not exist, create it only after user confirmation or when a script is run with `--apply`.
-- Resolve one folder object or folder id, then pass `folder=folder` to trial creation calls. For simple output sets, create them first and then move them with `output_set.move_to_folder(folder)`.
+Follow "Project folder hygiene" of `jinko-context`. Pass `folder=folder` to trial creation calls. For simple output sets, create them first and then move them with `output_set.move_to_folder(folder)`.
 
 ## Retry And Reuse Hygiene
 
@@ -108,6 +111,7 @@ python -m jinko.cli.setup_and_run_trial --model-sid cm-... --output-id Drug --vp
 
 - Read `references/trial-setup.md` for trial creation, the safe pre-launch sanity-check workflow, and troubleshooting `ADVANCED_OUTPUTS_ERRORS`/"The following advanced outputs have errors".
 - Read `references/trial-results.md` for completed-trial discovery and result downloads.
+- Read `references/trial-plot-data.md` before you compute plot data: the typed `trial.results` calls, their filters and groups, and their DataFrames.
 - Read `references/trial-plots.md` to draw plot data as figures in the Jinkō style: time series, scalar distributions, tornado, survival, and scatter.
 
 ## Patient and arm solving errors

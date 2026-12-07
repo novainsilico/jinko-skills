@@ -1,12 +1,19 @@
 ---
 name: jinko-model
 description: >-
-  Build or edit a Jinkō computational model (QSP/PK-PD) via the jinko-sdk: parameters, categorical parameters, compartments, species, ODEs, reactions, dosing events, algebraic rules, baseline checks, solving options, units, and component tags. Use this skill whenever the user wants to create a model from scratch, create an empty model, import a model from an SBML, SimBiology XLSX, or Monolix file or a Monolix project, edit an existing model, add or modify components, apply input/source/output tags, configure unit checking, define model-level dosing events, combine two models and resolve their conflicts, validate diagnostics, or debug model sanity or simple_solve errors. Prefer editing existing models over recreating them. Do not use this skill for running trials; use jinko-trial for trial execution.
+  Use when the user wants to create or edit a Jinkō computational model (QSP,
+  PK/PD), add or change components, apply input, source, or output tags,
+  configure unit checking, combine two models and resolve their conflicts, or
+  debug model diagnostics or simple_solve errors. Builds and edits the model
+  through the jinko-sdk: parameters, compartments, species, ODEs, reactions,
+  dosing events, algebraic rules, units, solving options, and tags. To import a
+  model from another tool, use jinko-task-import-model; to run trials, use
+  jinko-trial.
 compatibility: >-
   Check set-up with the `jinko-sdk-setup` skill. Model creation/editing requires write access to the Jinkō project.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.25,<2.0"
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
@@ -14,13 +21,13 @@ license: MIT
 
 Use this skill for technical model construction and editing through the SDK. Keep the scope on SDK mechanics and model validity, not biological plausibility. Initialize the connection with `jinko-sdk-setup` first.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection and
-> an SDK satisfying its `metadata.requires_sdk` range. Run the `jinko-sdk-setup`
-> skill (`../jinko-sdk-setup/SKILL.md`) and proceed only once its check passes.
+> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> and an SDK that satisfies its `metadata.requires_sdk` range. Run the
+> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> skill is not found, install it from `novainsilico/jinko-skills`.
 > Use `JINKO_API_KEY` when it is set. Only without a key, call
 > `get_session_code` again before this skill's own SDK process, because a
-> session code can be exchanged only once. If that skill is not found, install
-> it from `novainsilico/jinko-skills`.
+> session code can be exchanged only once.
 
 ## Required Workflow
 
@@ -62,6 +69,7 @@ For transparent ISO 8601 duration conversions, use `from jinko.iso8601 import Du
 - Read `references/unit_docs.md` for unit semantics and conversion behavior.
 - Read `references/unit-pitfalls.md` for errors that pass creation and fail in diagnostics or results, with fixes.
 - Use `scripts/sync_model_to_target.py --model-sid cm-... --target target.json` to plan (dry run) and then `--apply --base-snapshot <id>` to sync an existing model to a JSON target. Its docstring gives the target format.
+- Use `scripts/edit_existing_model_batch.py --model-sid cm-...` as a template for one batch edit of an existing model: a parameter formula, a new parameter, an event, a reaction, and an algebraic rule in one version. It is dry-run by default; `--help` lists the flags.
 - Read `references/model-validation.md` for diagnostics and readiness checks.
 - Read `references/model-combination.md` before `combine_with`, and to read or resolve `model.conflicts`.
 

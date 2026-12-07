@@ -1,16 +1,12 @@
 ---
 name: jinko-output-set
 description: >-
-  Create, inspect, validate, and incrementally edit Jinkō output sets via the
-  jinko-sdk: simple output sets (measure designs) that list scalar measures
-  derived from model outputs, and advanced output sets (scoring designs) that
-  define constraints, scalars, and weighted objectives for scoring virtual
-  populations. Validate scoring expressions and read diagnostics before
-  attaching an output set elsewhere. Do not use this skill for attaching a
-  simple or advanced output set to a trial and running it; use jinko-trial for
-  that. Do not use this skill for data-table creation or fitness-function
-  metadata; use jinko-data-table for that. Do not use this skill for calibration
-  setup or CMA-ES options.
+  Use when the user wants to define the measures of a Jinkō trial, write or
+  validate a scoring formula, or read output-set diagnostics. Creates, inspects,
+  validates, and edits output sets through the jinko-sdk: simple output sets
+  (measure designs) and advanced output sets (scoring designs) with constraints,
+  scalars, and weighted objectives. Do not use it to attach an output set to a
+  trial or a calibration; use jinko-trial or jinko-calibration-cmaes.
 compatibility: >-
   Check set-up with the `jinko-sdk-setup` skill. Creating output sets requires
   write access to the Jinkō project; simple output sets also require an
@@ -19,7 +15,7 @@ compatibility: >-
   plain text without them.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.25,<2.0"
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
@@ -28,13 +24,13 @@ license: MIT
 Use this skill for output-set mechanics through the SDK: creating, validating, inspecting, and incrementally editing simple and advanced output sets.
 Keep trial attachment in `jinko-trial`, calibration attachment in `jinko-calibration-cmaes`, and data tables in `jinko-data-table`.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection and
-> an SDK satisfying its `metadata.requires_sdk` range. Run the `jinko-sdk-setup`
-> skill (`../jinko-sdk-setup/SKILL.md`) and proceed only once its check passes.
+> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> and an SDK that satisfies its `metadata.requires_sdk` range. Run the
+> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> skill is not found, install it from `novainsilico/jinko-skills`.
 > Use `JINKO_API_KEY` when it is set. Only without a key, call
 > `get_session_code` again before this skill's own SDK process, because a
-> session code can be exchanged only once. If that skill is not found, install
-> it from `novainsilico/jinko-skills`.
+> session code can be exchanged only once.
 
 ## Core Concepts
 
@@ -139,12 +135,15 @@ runnable via `python -m` as shown below.
 - `jinko.cli.inspect_output_set`: inspects an existing simple or advanced output set.
 - `jinko.cli.edit_advanced_output_set`: adds constraints/scalars/objectives to an existing advanced output set.
 
+Run these commands from the project folder. A path under `assets/` is in
+this skill's folder: pass its full path.
+
 ```bash
 python -m jinko.cli.create_simple_output_set --model-sid cm-... --output-id Drug
 python -m jinko.cli.create_simple_output_set --model-sid cm-... --output-id Drug --folder 2026-07-07-output-sets --create-folder --apply
 python -m jinko.cli.create_simple_output_set --model-sid cm-... --output-set-sid md-... --output-id Drug --output-id Metabolite --version-name "add Metabolite" --apply
 python -m jinko.cli.create_advanced_output_set --constraint "adults:age >= 18" --scalar "auc:auc(Drug)" --name "PK scoring"
-python -m jinko.cli.create_advanced_output_set --from-json skills/jinko-output-set/assets/advanced_output_set_example.json --apply
+python -m jinko.cli.create_advanced_output_set --from-json assets/advanced_output_set_example.json --apply
 python -m jinko.cli.inspect_output_set --kind advanced --sid sc-... --diagnostics
 python -m jinko.cli.edit_advanced_output_set --sid sc-... --add-objective "obj_auc:auc(Drug):8:12:5:15:1.0" --show-diagnostics --apply
 ```

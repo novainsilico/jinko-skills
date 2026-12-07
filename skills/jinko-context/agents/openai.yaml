@@ -1,5 +1,5 @@
 interface:
-  display_name: "Jinkō Context"
+  display_name: "Jinkō context"
   short_description: "Understand Jinkō projects and terminology"
   brand_color: "#232349"
   default_prompt: "Use $jinko-context to explain the Jinkō project structure and terminology."

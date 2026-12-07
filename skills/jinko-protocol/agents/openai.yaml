@@ -1,5 +1,5 @@
 interface:
-  display_name: "Jinkō Protocols"
+  display_name: "Jinkō protocols"
   short_description: "Configure inputs across simulation arms"
   brand_color: "#232349"
   default_prompt: "Use $jinko-protocol to edit a multi-arm Jinkō protocol design."

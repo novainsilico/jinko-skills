@@ -74,7 +74,7 @@ iv_high_dose,iv_low_dose,true,1,3.0,iv
 ```python
 folder = client.get_folder_by_name("2026-06-15-regimens", exact_match_only=True)
 protocol = client.create_protocol_design_from_csv(
-    csv_file_path="skills/jinko-protocol/assets/toy_protocol_arms.csv",
+    csv_file_path="assets/toy_protocol_arms.csv",
     folder=folder,
 )
 ```

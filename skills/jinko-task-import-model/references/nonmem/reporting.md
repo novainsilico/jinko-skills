@@ -15,7 +15,7 @@ two solves and their difference next to the report (needs matplotlib).
 
 The report covers the structural model, with every random effect at zero.
 Population equivalence is a separate claim and needs separate measured
-evidence (see `validation.md`).
+evidence (see `references/nonmem/validation.md`).
 
 ## Publishing it
 

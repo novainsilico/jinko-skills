@@ -1,18 +1,17 @@
 ---
 name: jinko-document
 description: >-
-  Create or update a Jinkō document from markdown through the jinko-sdk, including
-  headings, tables, code blocks, links to Jinkō project items, uploaded images,
-  and links to existing Jinkō References. Use this skill whenever the user wants
-  to turn local markdown into a Jinkō document, refresh an existing document from
-  edited markdown, prepare markdown so Jinkō renders cards and images correctly,
-  or cite existing project References.
+  Use when the user wants to turn local markdown into a Jinkō document, refresh
+  an existing document from edited markdown, prepare markdown so Jinkō renders
+  cards and images correctly, or cite existing project References. Creates or
+  updates the document through the jinko-sdk, with headings, tables, code
+  blocks, links to project items, uploaded images, and links to References.
 compatibility: >-
   Check set-up with the `jinko-sdk-setup` skill. Document creation requires write
   access to the target Jinkō project.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.25,<2.0"
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
@@ -21,15 +20,13 @@ license: MIT
 Use this skill for SDK-backed document creation and updates. Stay on the typed SDK
 surface whenever possible.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection and
-> an SDK satisfying its `metadata.requires_sdk` range. Run the `jinko-sdk-setup`
-> skill (`../jinko-sdk-setup/SKILL.md`) and proceed only once its check passes.
+> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> and an SDK that satisfies its `metadata.requires_sdk` range. Run the
+> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> skill is not found, install it from `novainsilico/jinko-skills`.
 > Use `JINKO_API_KEY` when it is set. Only without a key, use a fresh
-> `JINKO_SESSION_CODE` from `get_session_code` for each SDK process, because a
-> code can be exchanged only once. Set `JINKO_PROJECT_ID` to the current
-> project, or ask the user when it is not set. A missing `.env` is expected on
-> that path. If that skill is not found, install it from `novainsilico/jinko-
-> skills`.
+> `JINKO_SESSION_CODE` from `get_session_code` for each SDK process, because
+> a code can be exchanged only once.
 
 ## Core Rules
 
@@ -54,7 +51,7 @@ surface whenever possible.
 
 ## Default Workflow
 
-1. Load credentials and construct `JinkoClient()`. Use `JINKO_API_KEY` when it is set. Only without a key, call `get_session_code` immediately before this process and export that code as `JINKO_SESSION_CODE`; a code can be exchanged only once, including by an earlier connection check. `JINKO_PROJECT_ID` is the current project id; ask the user when it is not set.
+1. Construct `JinkoClient()` with the credentials and the project that `jinko-sdk-setup` sets up. Without `JINKO_API_KEY`, call `get_session_code` immediately before this process: a code can be exchanged only once, including by an earlier connection check.
 2. Resolve one destination folder when the user wants the document organized under a specific Jinkō folder.
 3. Read the markdown when its content must be edited or reviewed; for an unchanged upload, prefer the deterministic script below without copying the full document into chat output.
 4. Rewrite local image paths to uploaded Jinkō image URLs when needed.

@@ -1,5 +1,5 @@
 interface:
-  display_name: "Jinkō Models"
+  display_name: "Jinkō models"
   short_description: "Build and debug QSP and PK-PD models"
   brand_color: "#232349"
   default_prompt: "Use $jinko-model to build or update my Jinkō computational model."

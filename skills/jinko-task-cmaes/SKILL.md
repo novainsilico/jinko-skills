@@ -1,22 +1,21 @@
 ---
 name: jinko-task-cmaes
 description: >-
-  Execute a CMA-ES calibration from confirmed Jinkō inputs: assemble the model,
-  protocol, output sets, fitness data tables, parameter priors, and optimizer
-  options; create and run the Calibration; and return the supported results.
-  Optionally, on request, qualify the parameter uncertainty of a completed
-  CMA-ES calibration: identifiability, compensations, and prediction bands, in
-  a Jinkō document. Use when the user wants to perform a CMA-ES calibration, or
-  to check which calibrated parameters the data identify, not when they need
-  to choose a calibration strategy, infer priors, design objectives, or decide
-  whether results are acceptable.
+  Use when the user wants to perform a Jinkō CMA-ES calibration, or to check
+  which calibrated parameters the data identify. Runs the calibration from
+  confirmed inputs (model, protocol, output sets, fitness data tables, parameter
+  priors, and optimizer options) and returns the supported results; on request,
+  qualifies the parameter uncertainty of a completed calibration in a Jinkō
+  document. Do not use it to choose a calibration strategy, infer priors, design
+  objectives, or judge whether results are acceptable.
 compatibility: >-
-  Check set-up with jinko-sdk-setup. Creating and running calibrations requires
+  Check set-up with the `jinko-sdk-setup` skill. Needs the
+  `jinko-calibration-cmaes` skill. Creating and running calibrations requires
   write and run permissions. The optional uncertainty qualification needs
   numpy, scipy, pandas, and matplotlib.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.25,<2.0"
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
@@ -25,13 +24,13 @@ license: MIT
 Execute a confirmed calibration specification. Do not invent objectives,
 constraints, parameter priors, optimizer options, or acceptance criteria.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection and
-> an SDK satisfying its `metadata.requires_sdk` range. Run the `jinko-sdk-setup`
-> skill (`../jinko-sdk-setup/SKILL.md`) and proceed only once its check passes.
+> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> and an SDK that satisfies its `metadata.requires_sdk` range. Run the
+> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> skill is not found, install it from `novainsilico/jinko-skills`.
 > Use `JINKO_API_KEY` when it is set. Only without a key, call
 > `get_session_code` again before this skill's own SDK process, because a
-> session code can be exchanged only once. If that skill is not found, install
-> it from `novainsilico/jinko-skills`.
+> session code can be exchanged only once.
 
 ## Inputs
 

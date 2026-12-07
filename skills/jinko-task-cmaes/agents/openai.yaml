@@ -1,5 +1,5 @@
 interface:
-  display_name: "Jinkō CMA-ES Task"
+  display_name: "Jinkō CMA-ES task"
   short_description: "Execute a CMA-ES calibration step"
   brand_color: "#232349"
   default_prompt: "Use $jinko-task-cmaes to prepare and run a CMA-ES calibration step."

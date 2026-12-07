@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail if internal skill/implementation names leak into a generated deliverable.
+"""Fail if skill or implementation names leak into a generated deliverable.
 
 The ICH M15 planning and evidence-submission outputs (assessment table, MAP
 document, MAR document, Jinko documents) are regulator-facing. Names of the
@@ -14,12 +14,13 @@ Exits 1 and prints every offending line if a leak is found, 0 otherwise.
 
 from __future__ import annotations
 
+import argparse
 import re
 import sys
 from pathlib import Path
 
 # Matches any jinko-* / nova-* skill-style identifier (e.g. jinko-document,
-# jinko-task-ichm15-planning, nova-workflow-model-plan). Deliberately generic
+# jinko-task-ichm15-planning, jinko-trial). Deliberately generic
 # rather than an enumerated skill list, so it still catches a skill renamed or
 # added after this check was written.
 SKILL_NAME_PATTERN = re.compile(
@@ -51,14 +52,14 @@ def find_leaks(text: str) -> list[tuple[int, str, str]]:
 
 
 def main(argv: list[str]) -> int:
-    if not argv:
-        print(
-            "usage: check_no_skill_leak.py <file1.md> [file2.md ...]", file=sys.stderr
-        )
-        return 2
+    parser = argparse.ArgumentParser(
+        description="Report skill and implementation references in deliverables."
+    )
+    parser.add_argument("files", nargs="+", help="Markdown or text files to check")
+    files = parser.parse_args(argv).files
 
     all_leaks: list[tuple[str, int, str, str]] = []
-    for arg in argv:
+    for arg in files:
         path = Path(arg)
         if not path.is_file():
             print(f"error: no such file: {path}", file=sys.stderr)
@@ -74,7 +75,7 @@ def main(argv: list[str]) -> int:
             print(f"    {line}")
         return 1
 
-    print(f"OK: no internal skill/implementation references in {len(argv)} file(s).")
+    print(f"OK: no skill or implementation references in {len(files)} file(s).")
     return 0
 
 

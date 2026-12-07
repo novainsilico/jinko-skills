@@ -105,7 +105,7 @@ silently change the model.
 | --- | --- | --- |
 | `THETA(n)` | `pop{Name}` parameter | Named from the `;` label when there is one |
 | `ETA(n)` | `eta{N}` parameter, tagged `i::vpop` | Sampled by the vpop |
-| `EPS(n)`/`ERR(n)` | `eps{N}` parameter, tagged `i::vpop` | One draw per patient — see `residual-error.md` |
+| `EPS(n)`/`ERR(n)` | `eps{N}` parameter, tagged `i::vpop` | One draw per patient — see `references/nonmem/residual-error.md` |
 | `$OMEGA` | normal marginals + pairwise correlations | Exact; see below |
 | `$SIGMA` | `sigma{Role}` parameters | Carried so the error model is not lost |
 | covariates | parameters tagged `i::vpop` | Default to the observed median |

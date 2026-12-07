@@ -1,12 +1,16 @@
 ---
 name: jinko-data-table
 description: >-
-  Create or inspect Jinkō data tables via the jinko-sdk. Use this skill whenever the user wants to upload observed data for trial overlays or calibration objectives from CSV, SQLite, or pandas DataFrame; check data-table schema columns; inspect existing data tables; or verify metadata.public.validForFitnessFunction. Do not use this skill for output sets; use jinko-output-set for that.
+  Use when the user wants to upload observed data for trial overlays or
+  calibration objectives from CSV, SQLite, or a pandas DataFrame, check
+  data-table schema columns, inspect existing data tables, or verify
+  metadata.public.validForFitnessFunction. Do not use it for output sets; use
+  jinko-output-set.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. Creating data tables requires write access to the Jinkō project. DataFrame creation requires pandas.
+  Check set-up with the `jinko-sdk-setup` skill. Needs the `jinko-context` skill. Creating data tables requires write access to the Jinkō project. DataFrame creation requires pandas.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.25,<2.0"
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
@@ -14,13 +18,13 @@ license: MIT
 
 Use this skill for data-table mechanics through the SDK. Data tables can support trial overlays and calibration objectives; the row schema is the same, and fitness-function compatibility is reported by metadata when available.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection and
-> an SDK satisfying its `metadata.requires_sdk` range. Run the `jinko-sdk-setup`
-> skill (`../jinko-sdk-setup/SKILL.md`) and proceed only once its check passes.
+> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> and an SDK that satisfies its `metadata.requires_sdk` range. Run the
+> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> skill is not found, install it from `novainsilico/jinko-skills`.
 > Use `JINKO_API_KEY` when it is set. Only without a key, call
 > `get_session_code` again before this skill's own SDK process, because a
-> session code can be exchanged only once. If that skill is not found, install
-> it from `novainsilico/jinko-skills`.
+> session code can be exchanged only once.
 
 ## Scope
 
@@ -44,10 +48,7 @@ When you correct or extend the observed data of the same experiment, update the 
 
 ## Project Folder Hygiene
 
-- Prefer creating data tables inside a dedicated Jinkō folder instead of the project root. At the start of a workflow, ask for or propose a folder name, for example `YYYY-MM-DD-<experiment-name>`.
-- Reuse an existing exact-match folder when possible: `client.get_folder_by_name(name, exact_match_only=True)`.
-- If the folder does not exist, create it only after user confirmation or when a script is run with `--apply`.
-- Resolve one folder object or folder id, then pass `folder=folder` to SDK creation calls that support it.
+Follow "Project folder hygiene" of `jinko-context`.
 
 ## Row Schema
 
@@ -80,14 +81,15 @@ runnable via `python -m` as shown below.
 - `jinko.cli.inspect_data_table`: inspects existing data tables and can enforce
   fitness compatibility with `--require-fitness`.
 
-Examples:
+Examples, to run from the project folder. A path under `assets/` is in
+this skill's folder: pass its full path.
 
 ```bash
-python -m jinko.cli.create_data_table --source skills/jinko-data-table/assets/toy_data_table_ranges.csv --method csv
+python -m jinko.cli.create_data_table --source assets/toy_data_table_ranges.csv --method csv
 python -m jinko.cli.create_data_table --source extracted.csv --allowed-obs-id Drug --require-unit --require-experiment-ref --require-fitness --apply
-python -m jinko.cli.create_data_table --source skills/jinko-data-table/assets/toy_data_table_ranges.csv --method csv --apply
-python -m jinko.cli.create_data_table --source skills/jinko-data-table/assets/toy_data_table_ranges.csv --method csv --folder 2026-06-15-fit-data --create-folder --apply
-python -m jinko.cli.create_data_table --source skills/jinko-data-table/assets/toy_data_table_values.csv --method dataframe --apply
+python -m jinko.cli.create_data_table --source assets/toy_data_table_ranges.csv --method csv --apply
+python -m jinko.cli.create_data_table --source assets/toy_data_table_ranges.csv --method csv --folder 2026-06-15-fit-data --create-folder --apply
+python -m jinko.cli.create_data_table --source assets/toy_data_table_values.csv --method dataframe --apply
 python -m jinko.cli.create_data_table --source corrected.csv --data-table-sid dt-... --version-name "fix Drug units" --require-fitness --apply
 python -m jinko.cli.inspect_data_table --data-table-sid dt-... --fitness --validate
 ```

@@ -1,12 +1,19 @@
 ---
 name: jinko-context
 description: >-
-  Explain core Jinkō context, navigation, version management, and domain language for agents and users. Use this skill whenever the user needs a mental model of Jinkō projects, folders, project items, snapshots, references, extracts, highlights, protocols, trials, calibration, virtual populations, traceability links, or modeling context; when translating between generic terms and Jinkō terminology; or when an agent needs orientation before navigating or modifying Jinkō artifacts. It includes a safe SDK example to list folders, render their tree, and create a folder after explicit user confirmation. Use dedicated jinko-* workflow skills for creating or editing scientific artifacts.
+  Use when the user needs a mental model of Jinkō projects, folders, project
+  items, snapshots, references, extracts, highlights, protocols, trials,
+  calibration, virtual populations, traceability links, or modeling context;
+  when translating generic terms into Jinkō terms; when an agent needs
+  orientation before it navigates or changes Jinkō items; or when the user wants
+  to list, create, rename, move, or delete folders. Explains Jinkō concepts,
+  navigation, version management, and domain language, and manages project
+  folders.
 compatibility: >-
   Check set-up with the `jinko-sdk-setup` skill. Folder creation requires write access to the Jinkō project.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.25,<2.0"
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
@@ -14,13 +21,17 @@ license: MIT
 
 Use this skill to explain Jinkō's shared mental model and vocabulary. Keep answers practical: the goal is to help a user or agent navigate Jinkō artifacts without confusing project organization, scientific content, and immutable versions.
 
-> **PREREQUISITE:** The folder-management example needs an initialized `jinko-
-> sdk` connection and an SDK satisfying its `metadata.requires_sdk` range. Run
-> the `jinko-sdk-setup` skill (`../jinko-sdk-setup/SKILL.md`) and proceed only
-> once its check passes. Use `JINKO_API_KEY` when it is set. Only without a key,
-> call `get_session_code` again before this skill's own SDK process, because a
-> session code can be exchanged only once. If that skill is not found, install
-> it from `novainsilico/jinko-skills`.
+> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> and an SDK that satisfies its `metadata.requires_sdk` range. Run the
+> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> skill is not found, install it from `novainsilico/jinko-skills`.
+> Use `JINKO_API_KEY` when it is set. Only without a key, call
+> `get_session_code` again before this skill's own SDK process, because a
+> session code can be exchanged only once.
+
+Only the folder management of
+[references/folder-management.md](references/folder-management.md) uses the
+SDK: run the check before it. The rest of this skill proceeds without it.
 
 ## Navigation and Version Management
 
@@ -49,6 +60,13 @@ When you refine the same experiment, edit the existing Project Item and save a n
 - Before you create an item, state why an edit of the existing item is not possible.
 
 Read `references/iteration.md` for the update method of each Project Item type.
+
+## Project folder hygiene
+
+- Create project items in a dedicated Jinkō folder instead of the project root. At the start of a workflow, ask for or propose a folder name, for example `YYYY-MM-DD-<experiment-name>`.
+- Reuse an existing exact-match folder when possible: `client.get_folder_by_name(name, exact_match_only=True)`.
+- If the folder does not exist, create it only after user confirmation or when a script is run with `--apply` (the SDK scripts take `--folder <name> --create-folder`).
+- Resolve one folder object or folder id, then pass `folder=folder` to SDK creation calls that support it.
 
 ## Domain Language
 

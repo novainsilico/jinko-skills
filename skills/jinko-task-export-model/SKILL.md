@@ -1,15 +1,13 @@
 ---
 name: jinko-task-export-model
 description: >-
-  Export a Jinkō computational model to another modeling tool and check the
-  export numerically against Jinkō simple_solve. Targets: SBML, SimBiology code
-  (a MATLAB script that uses SimBiology), SimBiology XLSX, Julia
-  (DifferentialEquations.jl), and nlmixr2/rxode2 in R. Use this skill whenever
-  the user wants to download, export, transfer, or convert a Jinkō model to
-  SBML, MATLAB, SimBiology, Julia, R, nlmixr2, or rxode2, to run a Jinkō model
-  outside Jinkō, to check that an exported model reproduces Jinkō, or to
-  investigate why another solver diverges from Jinkō. Use it even when the user
-  gives only a model link or short ID and names the tool.
+  Use when the user wants to download, export, transfer, or convert a Jinkō
+  model to SBML, MATLAB, SimBiology, Julia, R, nlmixr2, or rxode2, to run a
+  Jinkō model outside Jinkō, to check that an exported model reproduces Jinkō,
+  or to investigate why another solver diverges from Jinkō, even when the user
+  gives only a model link or short ID and names the tool. Exports the model
+  (SBML, SimBiology code or XLSX, Julia DifferentialEquations.jl,
+  nlmixr2/rxode2) and checks it numerically against Jinkō simple_solve.
 compatibility: >-
   Check set-up with the `jinko-sdk-setup` skill. Needs pint for the comparison
   (`pip install pint`). Each check needs the runtime of its target: libroadrunner for
@@ -19,16 +17,16 @@ compatibility: >-
   matplotlib.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.25,<2.0"
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
 # Export a Jinkō model
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection and
-> an SDK satisfying its `metadata.requires_sdk` range. Run the `jinko-sdk-setup`
-> skill (`../jinko-sdk-setup/SKILL.md`) and proceed only once its check passes.
-> If that skill is not found, install it from `novainsilico/jinko-skills`.
+> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> and an SDK that satisfies its `metadata.requires_sdk` range. Run the
+> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> skill is not found, install it from `novainsilico/jinko-skills`.
 
 The user gets two things: the exported files, and an honest statement of how
 far the export reproduces Jinkō. An export that was not run is not a checked
@@ -98,8 +96,8 @@ unless the user named one.
 - **An export that does not run is the finding.** When the runner fails
   inside the exported program (a syntax error, a solver error), report the
   error as an export defect. Do not repair the exported file to make it pass.
-- **Report what is true.** PASS, FAIL with the worst series and error, or no
-  check with the reason. Name the series that were not checked. Link
+- **Report what is true.** PASS, FAIL with the worst series and error, or NOT
+  RUN with the reason. Name the series that were not checked. Link
   `comparison.json`. A divergence that remains with tight tolerances is a
   finding: say which construct is likely involved (events, conditional logic,
   unit conversion) and offer to report it.

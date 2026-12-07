@@ -1,15 +1,17 @@
 ---
 name: jinko-task-debug-solving-errors
 description: >-
-  Investigate slow Jinkō solves, solver timeouts, non-finite ODE errors, and
-  trial failures limited to some patients or arms. Collect pinned diagnostic
-  evidence, compare controlled numerical experiments, and check candidate
-  repairs. Use when simple_solve fails or takes at least 15 seconds, or a
-  trial reports solving errors. A slow request is a triage signal, not proof
-  of a model defect.
+  Use when a Jinkō simple_solve fails or takes at least 15 seconds, or a trial
+  reports solving errors: slow solves, solver timeouts, non-finite ODE errors,
+  or trial failures limited to some patients or arms. Collects pinned diagnostic
+  evidence, compares controlled numerical experiments, and checks candidate
+  repairs.
+compatibility: >-
+  Check set-up with the `jinko-sdk-setup` skill. A model probe needs run
+  access to the Jinkō project, and an experiment on a copy needs write access.
 metadata:
   author: Nova In Silico
-  requires_sdk: ">=1.25,<2.0"
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
@@ -19,14 +21,14 @@ Find the failure mechanism and validate a repair against the original scenarios.
 Use `jinko-model` for model edits and `jinko-trial` for trial mechanics. Preserve
 source revisions and perform experiments on copies within the authorized scope.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection and
-> an SDK satisfying its `metadata.requires_sdk` range. Run the `jinko-sdk-setup`
-> skill (`../jinko-sdk-setup/SKILL.md`) and proceed only once its check passes.
-> Use `JINKO_API_KEY` when it is set. Otherwise, obtain a fresh session code
-> before this skill's SDK process, as instructed by the setup skill.
-> Also check that `python -m jinko.cli.debug_solving --help` works. If the
-> command is missing, upgrade `jinko-sdk`. Do not replace the command with
-> private transport calls.
+> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> and an SDK that satisfies its `metadata.requires_sdk` range. Run the
+> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> skill is not found, install it from `novainsilico/jinko-skills`.
+
+Also check that `python -m jinko.cli.debug_solving --help` works. If the
+command is missing, upgrade `jinko-sdk`. Do not replace the command with
+private transport calls.
 
 ## Collect before changing
 
