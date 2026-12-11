@@ -1,11 +1,11 @@
 # Model Analysis Plan Template
 
-Use this template during the MIDD planning stage, before accessing analysis data or performing the planned model analysis when appropriate for the context of use.
+Write the plan before access to the analysis data and before the planned model
+analysis.
 
-Parenthetical `(e.g. ...)` text after a field is a generic starting menu for that
-field, adapted from standard M&S practice — pick and tailor what's relevant to
-this project, or replace it entirely. Never leave the parenthetical itself in
-the delivered document.
+A parenthetical `(e.g. ...)` after a field is a generic menu from standard M&S
+practice: pick and tailor what fits the project, or replace it. Never leave it
+in the delivered document.
 
 ## Document Control
 
@@ -85,7 +85,7 @@ the delivered document.
 - Parameters fixed from prior knowledge:
 - Parameters planned for calibration:
 - Scenario parameters:
-- Computational platform and Jinko artifacts planned:
+- Computational platform and Jinkō artifacts planned:
 - Numerical methods and solver settings:
 - Protocols or simulation scenarios:
 - Virtual population descriptors and variability assumptions:

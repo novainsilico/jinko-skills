@@ -1,12 +1,11 @@
 # Reusable Model Search Recipe
 
-Use Models searches for mathematical or computational models that may supply
-structure, equations, parameter values, or code. Establish the desired
-granularity, such as PK, PBPK, Pop-PK, QSP, ODE, or another mechanistic form.
+Establish the desired granularity, such as PK, PBPK, Pop-PK, QSP, ODE, or
+another mechanistic form.
 
 ## Angles
 
-Build at least three angles, varying model terminology:
+Vary the model terminology:
 
 - `<ENTITY>[tiab] AND ("mathematical model"[tiab] OR "computational model"[tiab])`;
 - `<ENTITY>[tiab] AND "mechanistic model"[tiab]`;

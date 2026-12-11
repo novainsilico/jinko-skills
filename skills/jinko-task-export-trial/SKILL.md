@@ -28,9 +28,7 @@ license: MIT
 > `jinko-sdk-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
 
-The user gets the exported trial, an honest verdict on how far it reproduces
-Jinkō, and, on request, a reproduction report in Jinkō. An export that was
-not run is not checked: say which one the user has.
+An export that was not run is not checked: say which one the user has.
 
 ## Targets
 
@@ -47,11 +45,11 @@ for a model-only export to SBML, SimBiology, or nlmixr2.
 
 Julia and Heta refuse a trial that uses one of these, with a `CompileError` that
 names the construct. Tell the user before the fetch when the trial shows one.
-Heta refuses more: see `references/heta.md`, "Not supported".
+Heta refuses more: `references/heta.md`, "Not supported".
 
 | Area | Not supported | Error text contains |
 | --- | --- | --- |
-| Trial | Trial not completed in Jinkō (no results summary) | `has no results summary` |
+| Trial | Not completed in Jinkō (no results summary) | `has no results summary` |
 | Solving options | Solver other than BDF | `solver` |
 | Solving options | Unit check `NoUnitCheck` or `UnitCheckWithNoUnitConversion` | `unitCheck` |
 | Model | Random functions (`rnorm`, `runif`, `nextSeed`), `rateOf` (including inside `delay`), and functions unknown to the export | `unsupported functions` |
@@ -65,7 +63,7 @@ Heta refuses more: see `references/heta.md`, "Not supported".
 | Protocol | Arm override of a component that the trial's model revision does not have | `does not have` |
 | Output set | Measure function or time point that the export does not read | `not understood` |
 | Scorings | A data table or scoring that refers to an arm the protocol does not have, or mixes references with and without an arm | `refers to arm`, `mixes references` |
-| Scorings | More than one data table observable written as a formula (its scalar name is a hash that only the Jinkō results give) | `is a formula` |
+| Scorings | More than one data table observable written as a formula | `is a formula` |
 
 ## Bundle license
 
@@ -79,36 +77,35 @@ tool, with the default first. Keep a license the user already chose.
 | Noncommercial (CC BY-NC 4.0) | `--license nc` |
 | Same as the source model | `--license source` |
 
-For the source-model choice, use the actual license text: the exporter reads
-`model.LICENCE`, `model.LICENSE`, `LICENCE`, or `LICENSE` in the fetched
-folder, or `--source-license-file PATH`. If there is none, ask the user for
-it. A citation does not identify a license. A Nova In Silico license takes
-the year the Jinkō run completed, or `--copyright-year YEAR`.
+`source` needs the actual license text: the exporter reads `model.LICENCE`,
+`model.LICENSE`, `LICENCE`, or `LICENSE` in the fetched folder, or
+`--source-license-file PATH`. Without one, ask the user: a citation does not
+identify a license. A Nova In Silico license takes the year the Jinkō run
+completed, or `--copyright-year YEAR`.
 
 ## Workflow for Julia and Heta
 
-The commands below are those of `jinko2julia`. Heta takes the same arguments
-with `jinko2heta` (`references/heta.md`, "Commands"). Use one working folder
-per trial, such as `exports/<trial-sid>/`. Run the commands yourself; do not
+The commands are those of `jinko2julia`; Heta takes the same arguments with
+`jinko2heta` (`references/heta.md`, "Commands"). Use one working folder per
+trial, such as `exports/<trial-sid>/`. Run the commands yourself; do not
 teach them to the user.
 
-1. **Fetch.** `python -m jinko2julia fetch <trial> --out <dir>/trial`. The
-   trial must be completed in Jinkō. Add `--timeout 600` for results of
-   hundreds of MB.
+1. **Fetch.** `python -m jinko2julia fetch <trial> --out <dir>/trial`. Add
+   `--timeout 600` for results of hundreds of MB.
 2. **Export.** `python -m jinko2julia export <dir>/trial --bundle <dir>/bundle --license <choice>`.
-   Report every warning. For a `CompileError`, read the named component: a
-   construct in the table above is a limit of the export, so stop. A
-   construct that Jinkō solves and the table does not list is an export
-   defect: report it, and offer to fix or log it. Do not edit the model
-   without the user's consent.
-3. **Check.** `python -m jinko2julia check <dir>/trial --bundle <dir>/bundle`.
-   It runs the bundle, compares it with Jinkō, and solves the unresolved
+   Report every warning. On a `CompileError`, read the named component. A
+   construct of the table above is a limit of the export: stop. A construct
+   that Jinkō solves and the table does not list is an export defect: report
+   it, and offer to fix or log it. Do not edit the model without the user's
+   consent.
+3. **Check.** `python -m jinko2julia check <dir>/trial --bundle <dir>/bundle`
+   runs the bundle, compares it with Jinkō, and solves the unresolved
    patient-arm pairs again at tight tolerances in both tools. The Jinkō tight
    solve is a temporary trial copy that needs write access and can take
    hours: tell the user before the check starts. If Julia is missing, say
    what to install and ask. Run the check in the background, and report the
    first verdicts with an estimate of the end. `references/julia.md`,
-   "Check", explains the verdicts, the stop, and the options.
+   "Check", has the verdicts, the stop, and the options.
 4. **Report the verdict** from `comparison.json`: PASS, PASS WITHIN SOLVER
    TOLERANCE, or FAIL. Lead with the 10 largest absolute differences
    (`top_absolute_differences`), each with its unit, patient, arm, time, both
@@ -128,9 +125,8 @@ teach them to the user.
   only tight solves of the same patient-arm pair in both tools can resolve it.
   Tight scalar pairs use the same absolute alternative or the existing
   peak-relative agreement within 1e-3. Keep the relative normalization and
-  convergence test unchanged. An event shift
-  larger than the time tolerance passes only with one unambiguous recorded
-  event and agreeing tight runs.
+  convergence test unchanged. An event shift larger than the time tolerance
+  passes only with one unambiguous recorded event and agreeing tight runs.
 - **Not converged.** When a scalar at the trial tolerances is more than 10 %
   from its own tight solve, report it as a finding on the model's solving
   options, not on the export.

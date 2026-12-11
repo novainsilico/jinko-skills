@@ -1,23 +1,19 @@
 # SimBiology
 
-Jinkō has two SimBiology exports. Both need MATLAB with SimBiology to run.
+Both exports need MATLAB with SimBiology to run.
 
-| Export | Target | Content |
-| --- | --- | --- |
-| SimBiology code | `simbiology-code` | A MATLAB script that builds the model with the SimBiology API, applies the Jinkō solver settings, and simulates. |
-| SimBiology XLSX | `simbiology-xlsx` | A workbook for the Model Builder, plus `SimulationSettings_<model>.yaml`. |
-
-Prefer the code: it runs without a manual step. Use the workbook when the user
-asks for it or wants to edit the model in the Model Builder.
+| Target | Content |
+| --- | --- |
+| `simbiology-code` | A MATLAB script that builds the model with the SimBiology API, applies the Jinkō solver settings, and simulates. |
+| `simbiology-xlsx` | A workbook for the Model Builder, plus `SimulationSettings_<model>.yaml`. |
 
 ## Find MATLAB
 
 Look for a MATLAB MCP server first: search the full tool registry, including
-tools that load lazily, because an MCP server can be hidden until loaded. Use
-it when it can run MATLAB code. Use a local `matlab` command only when no such
-server exists. Say which path you use. With no MATLAB at all, for example when the
-user works in MATLAB Online, give the user the driver to run and ask for the
-file it writes.
+tools that load lazily. Use it when it can run MATLAB code. Use a local
+`matlab` command only when no such server exists. Say which path you use.
+With no MATLAB at all, for example when the user works in MATLAB Online, give
+the user the driver to run and ask for the file it writes.
 
 ## SimBiology code
 
@@ -28,14 +24,13 @@ file it writes.
    folder: through the MCP server, with `matlab -batch "check_simbiology"`, or
    by the user (copy the exported script and the driver, send back
    `other.json`).
-3. Continue with `compare`.
 
 ## SimBiology XLSX
 
 The workbook has no import API in SimBiology. The user imports it once:
 
 1. In the Model Builder, create a blank model and delete its default `unnamed`
-   compartment, so no extra compartment is carried into the model.
+   compartment.
 2. **Home → Model → Import Model Components from Excel**, select the workbook.
 3. Save the project (`.sbproj`) in the run directory.
 
@@ -48,8 +43,6 @@ take `doses = getdose(model)`. If some doses are inactive, ask the user whether
 to activate them for this run. Make every change in memory, not in the project.
 
 ## What the export changes
-
-From the Jinkō export guide, the export adapts the model to SimBiology:
 
 - Categorical parameters and case expressions take their selected values.
 - Conditional expressions become boolean-weighted formulas:

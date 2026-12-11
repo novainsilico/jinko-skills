@@ -16,7 +16,7 @@ license: MIT
 
 # Jinkō Data Table SDK Workflows
 
-Use this skill for data-table mechanics through the SDK. Data tables can support trial overlays and calibration objectives; the row schema is the same, and fitness-function compatibility is reported by metadata when available.
+Trial overlays and calibration objectives use the same row schema.
 
 > **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
@@ -28,73 +28,62 @@ Use this skill for data-table mechanics through the SDK. Data tables can support
 
 ## Scope
 
-- Use `client.create_data_table_from_csv()` for CSV files or bytes.
-- Use `client.create_data_table_from_sqlite()` for SQLite files or bytes.
-- Use `client.create_data_table_from_dataframe()` for pandas DataFrames.
-- Inspect existing data tables with `get_data_table()`, `content()`, `summary()`, `validate()`, and `export()`.
-- Update an existing data table with `data_table.replace_csv(...)`, `data_table.replace_sqlite(...)`, or `data_table.update_mappings(...)`. See "Update an existing data table".
-- Check `metadata.public.validForFitnessFunction` after creation or inspection when available if the data table needs to be attached through trial/calibration `dataTableDesigns`.
-- For trial workflows that attach data tables through `jinko-trial`, use a data table with `validForFitnessFunction: True`; point-value overlay tables may upload successfully but fail trial launch sanity.
+- Create with `client.create_data_table_from_csv()` (CSV files or bytes), `client.create_data_table_from_sqlite()` (SQLite files or bytes), or `client.create_data_table_from_dataframe()` (pandas DataFrames).
+- Inspect with `get_data_table()`, `content()`, `summary()`, `validate()`, and `export()`.
+- Follow "Project folder hygiene" of `jinko-context`.
+
+## Fitness Function Validity
+
+A Trial (`jinko-trial`) or a Calibration takes a data table through its `dataTableDesigns`. After you create, update, or retrieve such a table, read `content = data_table.content()` and check `content.metadata.public.validForFitnessFunction` when available. Require `True` before you create or launch the downstream item. If the SDK returns raw dictionaries, use `content.get("metadata", {}).get("public", {}).get("validForFitnessFunction")`. The SDK scripts support both shapes. A point-value overlay table may upload successfully and still fail the trial launch sanity.
 
 ## Update an existing data table
 
-When you correct or extend the observed data of the same experiment, update the existing data table. Do not create a new data table for each attempt.
+To correct or extend the observed data of the same experiment, update the existing data table. Create a new one only for a different dataset, for example another study or endpoint.
 
 - `data_table.replace_csv(csv_text, version="<short name>")` replaces the data with new CSV content. `replace_sqlite(sqlite_bytes, version=...)` does the same for SQLite. The SID, mappings, and earlier versions stay.
 - `data_table.update_mappings(mappings, version=...)` changes only the mappings.
-- Check `metadata.public.validForFitnessFunction` again after the update.
 - A Trial or Calibration keeps the data-table Snapshot that it was given. Call `trial.set_components(data_tables=[data_table], version=...)` or the same method on the Calibration to use the new version. `data_tables` replaces the complete list.
-- Create a new data table only for a different dataset, for example another study or endpoint.
-
-## Project Folder Hygiene
-
-Follow "Project folder hygiene" of `jinko-context`.
 
 ## Row Schema
 
-Read `assets/data-table.json` before changing CSV structure.
+Read `assets/data-table.json` before changing CSV structure, and when checking required columns.
 
-Supported row shapes:
+| Row shape | Required columns |
+|---|---|
+| Point value | `obsId`, `time`, `value` |
+| Range | `obsId`, `time`, `narrowRangeLowBound`, `narrowRangeHighBound` |
 
-- Point-value row: `obsId`, `time`, `value`, plus optional `unit`, `armScope`, ranges, weight, and reference.
-- Range row: `obsId`, `time`, `narrowRangeLowBound`, `narrowRangeHighBound`, plus optional `unit`, `armScope`, wide ranges, weight, and reference.
+- Optional columns include `unit`, `armScope`, `wideRangeLowBound`, `wideRangeHighBound`, `weight`, and `experimentRef`.
+- `time` is an ISO-8601 duration string, for example `PT0S`, `PT6H`, or `P1D`.
+- When a point-value row has wide bounds, provide both and require `wideRangeLowBound < value < wideRangeHighBound`.
 
-Use ISO-8601 duration strings for `time`, for example `PT0S`, `PT6H`, or `P1D`.
+Point-value sample (`values.csv`), for trial overlays:
 
-## Bundled Assets
+```csv
+obsId,time,value,unit,armScope,wideRangeLowBound,wideRangeHighBound,weight,experimentRef
+Drug,PT0S,0.0,mol,iv_low_dose,-0.1,2,1,toy-observation
+Drug,PT6H,0.55,mol,iv_low_dose,0,2,1,toy-observation
+```
 
-- `assets/toy_data_table_values.csv`: point-value observations for trial overlays.
-- `assets/toy_data_table_ranges.csv`: range observations suitable for calibration objective workflows.
-- `assets/data-table.json`: schema subset for supported data-table rows.
+Range sample (`ranges.csv`), for calibration objectives:
+
+```csv
+obsId,time,narrowRangeLowBound,narrowRangeHighBound,unit,armScope,wideRangeLowBound,wideRangeHighBound,weight,experimentRef
+Drug,PT0S,0.05,0.1,mol,iv_low_dose,0,0.2,1,toy-calibration
+Drug,PT6H,0.4,0.7,mol,iv_low_dose,0,2,1,toy-calibration
+```
 
 ## SDK Scripts
 
-These are on `PATH` as console scripts once the SDK is installed, and also
-runnable via `python -m` as shown below.
+Run them from the project folder.
 
-- `jinko.cli.create_data_table`: dry-run-validates every CSV row and creates a
-  data table with `--apply`; use `--allowed-obs-id`, `--require-unit`,
-  `--require-experiment-ref`, and `--require-fitness` for calibration inputs.
-- `jinko.cli.create_data_table --data-table-sid dt-...`: replaces the data of
-  an existing data table and saves a new version named with `--version-name`.
-  It runs the same row checks.
-- `jinko.cli.inspect_data_table`: inspects existing data tables and can enforce
-  fitness compatibility with `--require-fitness`.
-
-Examples, to run from the project folder. A path under `assets/` is in
-this skill's folder: pass its full path.
+- `jinko.cli.create_data_table`: validates every CSV row in a dry run: run it first. It creates the data table with `--apply`. Use `--allowed-obs-id`, `--require-unit`, `--require-experiment-ref`, and `--require-fitness` for calibration inputs. With `--data-table-sid dt-...`, it runs the same row checks, replaces the data of that data table, and saves a new version named with `--version-name`.
+- `jinko.cli.inspect_data_table`: enforces fitness compatibility with `--require-fitness`.
 
 ```bash
-python -m jinko.cli.create_data_table --source assets/toy_data_table_ranges.csv --method csv
 python -m jinko.cli.create_data_table --source extracted.csv --allowed-obs-id Drug --require-unit --require-experiment-ref --require-fitness --apply
-python -m jinko.cli.create_data_table --source assets/toy_data_table_ranges.csv --method csv --apply
-python -m jinko.cli.create_data_table --source assets/toy_data_table_ranges.csv --method csv --folder 2026-06-15-fit-data --create-folder --apply
-python -m jinko.cli.create_data_table --source assets/toy_data_table_values.csv --method dataframe --apply
+python -m jinko.cli.create_data_table --source ranges.csv --method csv --folder 2026-06-15-fit-data --create-folder --apply
+python -m jinko.cli.create_data_table --source values.csv --method dataframe --apply
 python -m jinko.cli.create_data_table --source corrected.csv --data-table-sid dt-... --version-name "fix Drug units" --require-fitness --apply
 python -m jinko.cli.inspect_data_table --data-table-sid dt-... --fitness --validate
 ```
-
-## Reference Routing
-
-- Read `references/data-table-schema.md` for row shape and fitness-function notes.
-- Read `assets/data-table.json` when checking required columns.

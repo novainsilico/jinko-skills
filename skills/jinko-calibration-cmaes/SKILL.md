@@ -18,11 +18,7 @@ license: MIT
 
 # Jinkō CMA-ES Calibration SDK Workflows
 
-| UI wording  | API project-item type | SDK entry points |
-| ----------- | ---------------------- | ----------------- |
-| Calibration | `Calibration`           | `client.create_calibration(...)`, `model.create_calibration(...)`, `Calibration` domain object |
-
-The calibration manager API is CMA-ES only — no type/method discriminator exists. "Subsampling" is an unrelated VPop-generator feature, not a calibration type.
+The `Calibration` API is CMA-ES only: no type or method discriminator exists. "Subsampling" is an unrelated VPop-generator feature, not a calibration type.
 This skill is pure SDK mechanics: no defaults, no diagnostics, no when-to-calibrate guidance.
 
 > **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
@@ -37,14 +33,13 @@ This skill is pure SDK mechanics: no defaults, no diagnostics, no when-to-calibr
 
 - `parameters`: priors to calibrate (required, ≥1).
 - At least one fitness-function source (required): `dataTableDesigns` (data table must report `metadata.public.validForFitnessFunction: True`, see `jinko-data-table`) and/or an advanced output set with objectives (see `jinko-output-set`). This skill creates neither input.
-- `CalibrationOptions`: `seed` + `thresholdWeightedScore` are schema-required and have contract defaults `0` and `1`; `populationSize` + `numberOfIterations` have no contract defaults and are functionally required. The bundled creation script requires population size and iteration count, and uses the contract defaults for omitted seed and threshold; pass all four explicitly when reproducibility policy requires it.
-
-Two encoding rules apply before creation:
-
-- With `log_transform=True`, `mean` and `std` are in `log10(x)` coordinates, but `min_bound` and `max_bound` remain in the original physical coordinates of `x`. If planned bounds are written in log10 coordinates, exponentiate them first: `physical_bound = 10**log10_bound`. A calibration sanity warning such as `MAX_BOUND_LOWER_THAN_MEAN_LOG` indicates this mapping is inconsistent.
-- `options.log_transform_wide_bounds` of a fitness data table is the UI's **Scale bounds** option: the model ids whose rows get a wide range that scales with the target. List them from the calibration specification (`jinko-task-cmaes`); see `references/creating-a-calibration.md`.
+- `CalibrationOptions`: `seed` and `thresholdWeightedScore` are schema-required and have contract defaults `0` and `1`; `populationSize` and `numberOfIterations` have no contract defaults and are functionally required. Pass all four explicitly when reproducibility policy requires it.
+- `mean` and `std` are the normal-prior mu and sigma of `x`, or of `log10(x)` with `log_transform=True` (never `ln`). For a log10 centre `m`, send `mean=m`, not `10**m`, and do not call `mean` the arithmetic mean on the original scale. `min_bound` and `max_bound` always stay physical values of `x`: send log10 bounds `[-3, 1]` as `min_bound=10**-3` and `max_bound=10**1`. Before launch, verify that `10**mean` lies between the bounds and that calibration sanity has no `MIN_BOUND_GREATER_THAN_MEAN_LOG` or `MAX_BOUND_LOWER_THAN_MEAN_LOG` warning.
+- `options.log_transform_wide_bounds` of a fitness data table is the UI's **Scale bounds** option: the model ids whose rows get a wide range that scales with the target. List them from the calibration specification (`jinko-task-cmaes`).
 
 ## Create
+
+Read `references/creating-a-calibration.md` before you create a calibration: field tables, Scale bounds, score and weights, and the raw payload.
 
 ```python
 model = client.get_model("cm-...")
@@ -78,61 +73,34 @@ calibration = model.create_calibration(
 )
 ```
 
-Equivalent client-level call: `client.create_calibration(model=model, ...)`.
-`calibrationOptionsOverride`, `solvingOptionsOverride`, `coreVersion` have no typed kwarg — use `client.create_calibration_from_json(json_content=payload)` / `client.calibrations.create_raw(payload)`.
-See `references/creating-a-calibration.md` for full field tables.
-
-A new calibration uses the model's solving options. To override some of them, call `calibration.edit_solving_options({...})` after creation, with only the options to change.
-
-Solving times can be set post-creation with `calibration.set_solving_times(t_max=timedelta(days=28), t_step="P1D")`; each duration may be a `timedelta` or ISO 8601 string.
-
-A calibration keeps the exact Snapshot of each component. After you edit the model, protocol, output sets, or data tables, update the existing calibration with `calibration.set_components(model=..., protocol=..., simple_output_set=..., advanced_output_set=..., data_tables=..., version="...")` and run it again. This saves a new calibration version on the same SID. Components that you do not give stay unchanged; `data_tables` replaces the complete list. Do not create a new calibration for each component version.
+- `client.create_calibration(model=model, ...)` is equivalent. Both also take `protocol=`, `simple_output_set=`, and `advanced_output_set=`.
+- `calibrationOptionsOverride`, `solvingOptionsOverride`, and `coreVersion` have no typed kwarg: use `client.create_calibration_from_json(json_content=payload)` or `client.calibrations.create_raw(payload)`.
+- A new calibration uses the model's solving options. To override some of them, call `calibration.edit_solving_options({...})` after creation, with only the options to change.
+- Set solving times after creation with `calibration.set_solving_times(t_max=timedelta(days=28), t_step="P1D")`; each duration may be a `timedelta` or an ISO 8601 string.
+- A calibration keeps the exact Snapshot of each component. After you edit the model, protocol, output sets, or data tables, update the existing calibration with `calibration.set_components(model=..., protocol=..., simple_output_set=..., advanced_output_set=..., data_tables=..., version="...")` and run it again. This saves a new calibration version on the same SID. Components that you do not give stay unchanged; `data_tables` replaces the complete list. Do not create a new calibration for each component version.
+- Follow "Project folder hygiene" of `jinko-context`.
 
 ## Run & Poll
+
+Read `references/running-and-polling.md` before you run, stop, or poll a calibration: `.get_sanity()`, `.status()`, `JobStatus`, and the `StoppingReason` values.
 
 ```python
 calibration.run()
 final_status = calibration.wait_until_completed(timeout=3600, raise_on_error=True)
 ```
 
-See `references/running-and-polling.md` for `.get_sanity()`, `.status()`, and
-`StoppingReason` values.
-
 ## Results
 
-```python
-calibration.performance()  # raw dict
-calibration.results_summary()  # raw dict
-calibration.objective_weights()  # raw dict, {objective_id: weight}
-calibration.results.sorted_patients(
-    sort_by="optimizationWeightedScore"
-)  # raw: patient ids, best first
-```
-
-All results accessors return unparsed dicts today. See `references/results-and-inspection.md`.
-
-## Project Folder Hygiene
-
-Follow "Project folder hygiene" of `jinko-context`.
+Read `references/results-and-inspection.md` before you read results or monitor progress: every accessor returns an unparsed dict.
 
 ## SDK Scripts
 
-These are on `PATH` as console scripts once the SDK is installed, and also
-runnable via `python -m` as shown below.
-
-- `jinko.cli.create_cmaes_calibration`: dry-run by default, creates a calibration with `--apply`.
-- `jinko.cli.run_calibration`: runs and polls an existing calibration with `--apply`.
-- `jinko.cli.inspect_calibration`: prints/writes raw performance/results_summary/objective_weights/sorted_patients JSON.
+- `jinko.cli.create_cmaes_calibration`: owns parameter encoding, fitness-table eligibility, bound scaling, creation, and post-creation sanity. Dry run by default: run it first. `--apply` creates. It requires `--iterations` and `--population-size`, and uses the contract defaults for an omitted `--seed` or `--threshold-weighted-score`.
+- `jinko.cli.run_calibration`: with `--apply`, performs the pre-launch sanity, launches the calibration, and waits for a terminal state.
+- `jinko.cli.inspect_calibration`: prints raw `performance`, `results_summary`, `objective_weights`, and `sorted_patients` JSON, and writes it with `--output-dir`.
 
 ```bash
-python -m jinko.cli.create_cmaes_calibration --model-sid cm-... --data-table-sid dt-... --parameter "k_elim:-1.0:0.5:0.001:10.0:log" --seed 42 --threshold-weighted-score 1.0 --iterations 100 --population-size 12
 python -m jinko.cli.create_cmaes_calibration --model-sid cm-... --data-table-sid dt-... --parameter "k_elim:-1.0:0.5:0.001:10.0:log" --seed 42 --threshold-weighted-score 1.0 --iterations 100 --population-size 12 --folder 2026-07-07-calib --create-folder --apply
 python -m jinko.cli.run_calibration --calibration-sid ca-... --apply --timeout 3600
 python -m jinko.cli.inspect_calibration --calibration-sid ca-... --performance --results-summary --objective-weights --output-dir calib-results
 ```
-
-## Reference Routing
-
-- Read `references/creating-a-calibration.md` before you create a calibration: full field tables, three creation patterns.
-- Read `references/running-and-polling.md` before you run, stop, or poll one: run/stop/status/sanity, `JobStatus`, `StoppingReason`.
-- Read `references/results-and-inspection.md` before you read results: performance/results_summary/objective_weights/results.* field tables and caveats.

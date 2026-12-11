@@ -49,9 +49,9 @@ Assign at most one source tag per eligible input:
 - `s::to-calibrate`: insufficiently informed and intended for calibration;
 - `s::calibrated`: preserve when present; never assign in this task.
 
-Assign `CalibIter::<step>` only with `s::to-calibrate`, using an explicitly
-provided step whose scope covers the input. Absence means the input is not
-assigned to calibration. Leave uncertain inputs unchanged and report them.
+Assign `CalibIter::<step>` only with `s::to-calibrate`. Absence means the
+input is not assigned to calibration. Leave uncertain inputs unchanged and
+report them.
 
 ## Workflow
 
@@ -64,8 +64,8 @@ assigned to calibration. Leave uncertain inputs unchanged and report them.
    covers its biological role. If no unique step qualifies, leave it unchanged
    and add it to `todo`.
 4. Write the proposed mutations as JSON and run
-   `scripts/apply_calibration_labels.py` in dry-run mode, then with `--apply`
-   after review. The script validates source/step consistency, duplicate
+   `python -m jinko.cli.apply_calibration_labels` in dry-run mode, then with
+   `--apply` after review. The script validates source/step consistency, duplicate
    assignments, component kinds, existing-label conflicts, and allowed model
    mutations before applying one component batch.
 5. Re-fetch the model and return the new revision and snapshot with a compact

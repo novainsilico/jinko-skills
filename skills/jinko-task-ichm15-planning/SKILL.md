@@ -8,47 +8,48 @@ description: >-
   assessment elements with their ratings, Technical Criteria, Appropriateness of
   Proposed MIDD, and the MAP, optionally uploaded to Jinkō.
 compatibility: >-
+  Needs the `jinko-sdk` package, installed as the `jinko-sdk-setup` skill says.
   The optional Jinkō upload needs the `jinko-document` skill and write access
   to the project.
 metadata:
   author: Nova In Silico
+  requires_sdk: ">=1.26,<2.0"
 license: MIT
 ---
 
 # ICH M15 MIDD Planning
 
-From a scientific question of interest, use this skill to get guidance and generate ICH M15 documentation related to the planning phase of an MIDD project, as described in the final ICH M15 recommendations (ICH M15 step 5, June 2026).
+> **PREREQUISITE:** This skill runs commands of the `jinko-sdk` package, in a
+> version that satisfies its `metadata.requires_sdk` range. It needs no Jinkō
+> credential. If a command is missing, install or upgrade the package as the
+> `jinko-sdk-setup` skill says.
 
-See `references/terms.md` for the shared terminology used by the ICH M15 review skills.
-
-This skill covers the planning stage, before model outcomes exist: all six key
-assessment elements, Technical Criteria, and Appropriateness of Proposed MIDD.
-The submission stage belongs to `jinko-task-ichm15-evidence-submission`.
+Read `references/terms.md` first: it defines each ICH M15 term used here and
+holds the default Model Risk matrix. The submission stage, once model outcomes
+exist, belongs to `jinko-task-ichm15-evidence-submission`.
 
 ## Frame
 
-This skill needs an explicit Question of Interest and an explicit Context of
-Use to write the assessment. Context of Use has three components: the
-decision the model is meant to support, the model or MIDD strategy, and the
-data feeding it. Do not silently invent the Question of Interest or any
-Context of Use component from a bare scientific or business problem
-statement.
+The assessment needs an explicit Question of Interest and an explicit Context
+of Use, with its three components: the decision that the model supports, the
+model or MIDD strategy, and the data that feeds it. Never invent one of them
+silently from a bare scientific or business problem.
 
-- If the Question of Interest, or any one Context of Use component (decision
-  / model-strategy / data), is not stated, ask one focused question targeting
-  whichever single component would most change the ratings — name that
-  component directly (e.g. "what decision is this meant to support?"), don't
-  ask generically about "the Context of Use." Do not run a broad intake
-  interview — one question, on the single most consequential gap.
-- If the user has explicitly asked for a best-effort draft without pausing
-  (e.g. a batch or dry-run request), proceed, but list every invented or
-  assumed element — the Question of Interest itself, and each assumed Context
-  of Use component (decision, model/strategy, data), plus anything else
-  invented such as a disease — in an explicit "Assumptions" block at the top
-  of the output. Never fold an invented element silently into the ratings'
-  justification prose as if it had been given.
+- If the Question of Interest or a component is not stated, ask one question,
+  on the single gap that would change the ratings most. Name that component
+  (for example "what decision is this meant to support?"), not "the Context
+  of Use". Do not run an intake interview.
+- If the user explicitly asked for a best-effort draft without pausing (a
+  batch or dry-run request), proceed. List every invented or assumed element
+  in an "Assumptions" block at the top of the output: the Question of
+  Interest, each Context of Use component, and anything else, such as a
+  disease. Never present an invented element in a rating justification as if
+  the user had given it.
 
 ## What to provide guidance and proposed documentation on
+
+Describe, rate (low / medium / high), and justify Model Influence,
+Consequence of Wrong Decision, Model Risk, and Model Impact.
 
 ### Question of Interest
 
@@ -58,75 +59,68 @@ statement.
 ### Context of Use
 
 - concise, clear, explicit description of the model's role and scope
-- includes the data used to build the model
-- includes any additional data or evidence that will inform the answer to the question of interest
+- includes the data used to build the model, and any additional data or evidence that will inform the answer
 
-### Model Influence
+### Model Influence
 
-- the intended weight of model outcomes in decision-making relative to other evidence
-- described, rated (low / medium / high), and justified
 - high when model outcomes are the sole source of support; low or medium when substantial other evidence exists
 
-### Consequence of Wrong Decision
+### Consequence of Wrong Decision
 
-- the potential negative effect on patient safety and/or lack of efficacy from an incorrect decision
-- described, rated (low / medium / high), and justified
-- rating combines severity of potential negative effect AND likelihood that a wrong decision produces that effect
+- rating combines the severity of the potential negative effect and the likelihood that a wrong decision produces it
 
-### Model Risk
+### Model Risk
 
-- derived by combining Model Influence and Consequence of Wrong Decision — not assessed independently
-- described, rated (low / medium / high), and justified
-- combination rule: use the default matrix in `references/terms.md` for every Influence x Consequence pair (including matching non-extreme ratings such as both Medium); deviate from it only with an explicit, stated rationale
-- question-specific: not to be interpreted as a risk intrinsic to MIDD or M&S
-- determines the required rigor of model evaluation
+- not assessed independently: combine Model Influence and Consequence of Wrong Decision with the default matrix of `references/terms.md`, for every pair (also matching non-extreme ratings such as both Medium); deviate only with an explicit, stated rationale
+- question-specific: not a risk intrinsic to MIDD or M&S
 
 ### Model Impact
 
-- the extent to which the proposed MIDD strategy varies from regulatory standards, or from expectations when no standard exists
-- described, rated (low / medium / high), and justified
 - rating increases as deviation from regulatory standards increases
-- not the model's weight in decision-making — that is Model Influence (§2.1.3)
+- not the model's weight in decision-making: that is Model Influence (§2.1.3)
 
 ### Technical Criteria
 
-- key criteria for evaluating the model and model outcomes, specific to the question of interest
-- rationale states how criteria are commensurate with model risk
-- details expected in the MAP, not only in the assessment table; when both documents are pushed to Jinkō, this is where the reciprocal link back to the MAP document belongs (see the linking instruction under "Optional: Create a Jinkō Document")
-- not rated low/medium/high: see "Unrated elements" below
+- rationale states how the criteria are commensurate with Model Risk
+- details go in the MAP, not only in the assessment table
 
 ### Appropriateness of Proposed MIDD — planning stage
 
-- brief rationale for why the MIDD strategy is suitable for the question of interest
-- considers the key assessment elements
-- explains how technical criteria ensure appropriateness of model outcomes
-- not rated low/medium/high: see "Unrated elements" below
+- brief rationale that considers the key assessment elements
+- explains how the technical criteria ensure the appropriateness of model outcomes
 
 ### Unrated elements
 
-Technical Criteria and Appropriateness of Proposed MIDD are not rated low/medium/high. Enter the literal value `Not rated` in the assessment table's Rating column (the MAP template's Section 3 table already pre-fills this). Any table presenting these two elements' ratings must carry the footnote from `references/map.md`'s Section 3 explaining why they're unrated — readers otherwise reasonably read "Not rated" as an omission or error.
+Technical Criteria and Appropriateness of Proposed MIDD are not rated low /
+medium / high. Write `Not rated` in the Rating column of the assessment
+table. Put the footnote of section 3 of `references/map.md` under every table
+that shows them: without it, readers take "Not rated" for an omission.
 
 ## Safeguards
 
-- Limit yourself strictly to the sections cited above, plus the Frame section's "Assumptions" block when it applies. There is no need for an introduction, a conclusion or a 'next step' sections
-- Never leak details about internal implementation (skill names, file paths, or workflow structure) that have no meaning from the regulator's perspective. Do not rely on this instruction alone: before presenting or uploading any generated document (assessment table, MAP document, or Jinkō document draft), write it to a file and run
-  `python scripts/check_no_skill_leak.py <file...>` from the project folder, with the full path of this skill's folder. Fix every reported line and re-run until it exits 0.
-- An unlabeled, invented Question of Interest or Context of Use is the same class of problem as a leaked implementation detail: something reaching the regulator-facing document that isn't what it appears to be. Treat the Frame section's Assumptions requirement as the other half of this safeguard, not a separate concern.
+- Write only the sections above, plus the "Assumptions" block of "Frame" when
+  it applies: no introduction, conclusion, or next steps. The documentation
+  may end with a reference to the current ICH M15 guideline:
+  https://ich.org/page/multidisciplinary-guidelines#15
+- Never show internal implementation details (skill names, file paths,
+  workflow structure) in a deliverable: they mean nothing to a regulator.
+  Before you present or upload a generated document (assessment table, MAP,
+  or Jinkō document draft), write it to a file and run
+  `python -m jinko_skills.check_no_skill_leak <file...>` from the project
+  folder. Fix every reported line and run it again until it exits 0.
 
 ## Generate a MAP documentation
 
-Using `references/map.md`, generate a Model Analysis Plan (MAP) document.
+Generate a Model Analysis Plan (MAP) document from `references/map.md`.
 
 ## Optional: Create a Jinkō Document
 
-After completing the recommendations, offer to create Jinkō documents in Jinkō.
+After the recommendations, ask: "Would you like to create Jinkō documents
+from the above recommendations?" On yes, run the leak check of "Safeguards"
+on the drafted content, then load the `jinko-document` skill and follow its
+workflow.
 
-"Would you like to create Jinkō documents from the above recommendations?"
-
-If yes, run `scripts/check_no_skill_leak.py` against the drafted content first, then load the `jinko-document` skill and follow its workflow.
-
-If pushing several documents to Jinkō, link them in both directions, not just one: the MAP's Appendices already reference the assessment document (its "Assessment table details" entry), so add the mirror link from the assessment document's Technical Criteria section back to the MAP. Make sure every such link points to the Jinkō documents, not the source markdown.
-
-## Reference to the most current ICH M15 documentation
-
-A reference to the current version of the ICH M15 documentation can be inserted at the end of the documentation, linking to https://ich.org/page/multidisciplinary-guidelines#15
+Link several documents in both directions: the "Assessment table details"
+entry of the MAP Appendices links to the assessment document, and the
+Technical Criteria section of the assessment document links back to the MAP.
+Each link points to the Jinkō document, not to the source Markdown.

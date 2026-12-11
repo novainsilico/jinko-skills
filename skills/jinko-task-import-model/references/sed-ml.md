@@ -1,48 +1,28 @@
 # Import a SED-ML experiment
 
-The SDK package `jinko_sedml` reads an OMEX archive, or a SED-ML file with
-its local SBML, and proposes the Jinkō items: model, protocol, output set,
-population, data tables, and parameter fit. The preview is local; only the
-approved upload writes to Jinkō. The host needs the SDK extra `sedml`; the
-optional numerical check also needs the pinned tellurium environment of the
-package. Ask before you install anything.
+`jinko_sedml` proposes the Jinkō items of the experiment: model, protocol, output set, population, data tables, and parameter fit. The preview is local; only the approved upload writes to Jinkō. It needs the SDK extra `sedml`; the numerical check also needs the pinned tellurium environment of the package. Ask before you install either.
 
-1. **Preview** in a new folder. For a SED-ML file, keep its SBML at the
-   relative path it names, and use the second command:
+1. **Preview** in a new folder. For a SED-ML file, keep its SBML at the relative path it names, and use the second command:
 
    ```bash
    python -m jinko_sedml plan-import study.omex preview
    python -m jinko_sedml plan-import study.sedml preview --sedml
    ```
 
-   From `preview/conversion.json` and `preview/mapping.json`, account for
-   every source output, unit, observation time, patient, and arm, and for the
-   solver settings and warnings. If the scope differs from the source, stop.
-   Do not import the SBML alone: it would lose the experiment.
+   From `preview/conversion.json` and `preview/mapping.json`, account for every source output, unit, observation time, patient, and arm, and for the solver settings and warnings. If the scope differs from the source, stop. Do not import the SBML alone: it would lose the experiment.
 2. **Review the destination** (project and folder UUIDs):
 
    ```bash
    python -m jinko_sedml review-upload preview --project-id PROJECT --folder FOLDER --name "Imported study"
    ```
 
-   Show the destination, the actions, and `approval_sha256`, and wait for
-   the user's approval of this exact plan.
-3. **Upload** with the same arguments and that approval:
-   `python -m jinko_sedml upload preview --project-id PROJECT --folder FOLDER --name "Imported study" --approve APPROVAL_SHA256`.
-   It creates the reviewed items and starts no simulation. Report the item
-   IDs. After an uncertain write, read the journal and the destination
-   before any retry.
-4. **Numerical check, on request.** In an isolated environment, run the
-   source with tellurium:
-   `python -m jinko_sedml run preview/source.omex source-run --mapping preview/mapping.json --tellurium-python <tellurium>/bin/python`.
-   Compare it with the results of the imported trial through
-   `jinko_sedml.comparison.compare_results`. A Jinkō trial run needs its own
-   approval. Without Jinkō results, the check is NOT RUN.
+   Show the destination, the actions, and `approval_sha256`, and wait for the user's approval of this exact plan.
+3. **Upload**: the same command with `upload` in place of `review-upload`, plus `--approve APPROVAL_SHA256`. It creates the reviewed items and starts no simulation. Report the item IDs. After an uncertain write, read the journal and the destination before any retry.
+4. **Numerical check, on request.** In an isolated environment, run the source with tellurium: `python -m jinko_sedml run preview/source.omex source-run --mapping preview/mapping.json --tellurium-python <tellurium>/bin/python`. Compare it with the results of the imported trial through `jinko_sedml.comparison.compare_results`. A Jinkō trial run needs its own approval. Without Jinkō results, the check is NOT RUN.
 
 ## Refusals
 
-A refusal stops the command with a code and the construct. Report both. It
-is a limit of the profile, not a partial success.
+A refusal stops the command with a code and the construct. Report both. It is a limit of the profile, not a partial success.
 
 | Codes | Cause |
 | --- | --- |

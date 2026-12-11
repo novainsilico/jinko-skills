@@ -27,8 +27,8 @@
         "displayName": "Jinkō",
         "shortDescription": "Run in-silico clinical trials",
         "longDescription": "Skills for quantitative systems pharmacology using Jinkō platform. Support the full modeling workflow: gathering evidence and observed data, building and calibrating models, estimating uncertainty, running sensitivity analyses, creating virtual populations, simulating clinical  trials, visualizing results, and producing analysis.",
-        "composerIcon": "./assets/icon.png",
-        "logo": "./assets/icon.png",
+        "composerIcon": "./.claude-plugin/icon.png",
+        "logo": "./.claude-plugin/icon.png",
         "composerIconDark": "./assets/dark-icon.png",
         "logoDark": "./assets/dark-icon.png",
         "developerName": "Nova In Silico",
@@ -56,5 +56,5 @@
       }
     }
   },
-  "version": "1.26.1"
+  "version": "1.26.1-rc2"
 }

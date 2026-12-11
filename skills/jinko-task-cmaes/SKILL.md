@@ -21,8 +21,7 @@ license: MIT
 
 # CMA-ES Calibration Task
 
-Execute a confirmed calibration specification. Do not invent objectives,
-constraints, parameter priors, optimizer options, or acceptance criteria.
+Execute a confirmed calibration specification. Do not invent objectives, constraints, parameter priors, optimizer options, or acceptance criteria.
 
 > **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
@@ -39,63 +38,31 @@ Require:
 - a model SID;
 - parameter priors with physical bounds;
 - `seed`, `thresholdWeightedScore`, `numberOfIterations`, and `populationSize`;
-- at least one fitness source: calibration-ready data tables and/or an advanced
-  output set containing objectives;
-- any protocol, simple output set, advanced output set, folder, and name needed
-  by the specification.
+- at least one fitness source: calibration-ready data tables and/or an advanced output set containing objectives;
+- any protocol, simple output set, advanced output set, folder, and name that the specification needs.
 
-If quantitative evidence has not yet been converted into a calibration-ready
-table, use `jinko-task-extract-data-table`. Use `jinko-data-table`,
-`jinko-output-set`, `jinko-model`, and `jinko-protocol` only for their respective
-Jinkō object mechanics.
+If quantitative evidence is not yet a calibration-ready table, use `jinko-task-extract-data-table`. Use `jinko-data-table`, `jinko-output-set`, `jinko-model`, and `jinko-protocol` only for the mechanics of their Jinkō objects.
 
 ## Workflow
 
-1. Resolve every input to its intended SID and snapshot. Present missing or
-   ambiguous inputs instead of guessing.
-2. Use `jinko-calibration-cmaes` and its bundled creation script. Review its
-   dry-run output before applying it. The script owns parameter encoding,
-   fitness-table eligibility, bound scaling, creation, and post-creation sanity;
-   stop on an error and surface warnings. By default, scale every plain
-   `obsId` (Scale bounds). Ask the user before you scale a log-scale or
-   zero-target observable (`jinko-calibration-cmaes`,
-   `references/creating-a-calibration.md`); to exempt one, build the data
-   table designs in Python.
-3. Return the created calibration SID, revision, snapshot, URL, and effective
-   options for confirmation.
-4. Use the lower-level run script to perform pre-launch sanity, launch, and wait
-   for a terminal state. Do not relaunch a terminal snapshot. Update the existing
-   calibration (for example with `calibration.set_components(...)` from
-   `jinko-calibration-cmaes`) so the intended change has a new snapshot; create
-   a calibration only for an independent configuration.
-5. Use the lower-level inspection interfaces to collect the final status,
-   stopping reason, performance, results summary, objective weights, and the
-   patient sorted first by `optimizationWeightedScore` when available. Fetch
-   per-patient scalars, timeseries, errors, or augmented data tables only when
-   their required selectors are present in the result metadata.
+Use the scripts and SDK calls of `jinko-calibration-cmaes`, which says what each script owns.
+
+1. Resolve every input to its intended SID and snapshot. Present missing or ambiguous inputs instead of guessing.
+2. Create the calibration with the creation script. Review its dry-run output before you apply it; stop on an error and surface warnings. By default, scale every plain `obsId` (Scale bounds). Ask the user before you scale a log-scale or zero-target observable (`jinko-calibration-cmaes`, `references/creating-a-calibration.md`); to exempt one, build the data table designs in Python.
+3. Return the created calibration SID, revision, snapshot, URL, and effective options for confirmation.
+4. Run the calibration with the run script. Do not relaunch a terminal snapshot: update the existing calibration, for example with `calibration.set_components(...)`, so that the intended change has a new snapshot. Create a calibration only for an independent configuration.
+5. With the inspection script and accessors, collect what "Return" lists. The best patient is the one sorted first by `optimizationWeightedScore`, when available. Fetch per-patient scalars, timeseries, errors, or augmented data tables only when the result metadata holds their required selectors.
 
 ## Optional uncertainty qualification
 
-After a completed run, offer the user a post-calibration uncertainty
-qualification, and run it only when the user accepts or asks for it. It also
-applies to a completed calibration that the user names. Ask the user for the
-explored range: a factor (best / f to best x f, default f = 2), ranges per
-parameter, or the prior bounds. Then follow
-`references/uncertainty-qualification.md`.
+After a completed run, offer the user a post-calibration uncertainty qualification. It also applies to a completed calibration that the user names. Run it only when the user accepts or asks for it: follow `references/uncertainty-qualification.md`.
 
 ## Return
-
-Return:
 
 - calibration SID, revision, snapshot, and URL;
 - effective input references, priors, and optimizer options;
 - sanity warnings, terminal status, stopping reason, and performance;
-- supported result payloads and best-patient identity, with the iteration and
-  scenario arm needed for subsequent result calls;
+- supported result payloads (results summary, objective weights) and best-patient identity, with the iteration and scenario arm that later result calls need;
 - a concise account of unavailable requested outputs.
 
-Do not claim a separate run ID, convergence analysis, score-evolution curve,
-best-patient parameter values, parameter posterior, or simulation-vs-data plot
-unless the returned API payloads actually provide the required data. By default,
-draw the plots that the payloads support with the Jinkō plot style (`jinko.plotting`; see
-`jinko-trial`, `references/trial-plots.md`).
+Do not claim a separate run ID, convergence analysis, score-evolution curve, best-patient parameter values, parameter posterior, or simulation-vs-data plot unless the returned API payloads provide the required data. By default, draw the plots that the payloads support with the Jinkō plot style (`jinko.plotting`; see `jinko-trial`, `references/trial-plots.md`).

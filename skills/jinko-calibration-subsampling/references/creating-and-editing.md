@@ -1,24 +1,8 @@
 # Creating and Editing a Subsampling Design
 
-## Discover descriptors on the source Trial
-
-Subsampling refers to Trial descriptors, including their arms.
-Discover those objects from the concrete completed Trial:
-
-```python
-trial = client.get_trial("tr-...")
-for descriptor in trial.descriptors.scalars.list():
-    print(descriptor.id, descriptor.arm, descriptor.unit)
-for descriptor in trial.descriptors.categoricals.list():
-    print(descriptor.id, descriptor.arm, descriptor.levels)
-```
-
-Use a descriptor object whenever possible.
-It carries the arm into builder methods and avoids hand-written payload mistakes.
-
 ## Creation
 
-`Trial.create_subsampling_design` accepts builders and raw dict escape hatches:
+Pass descriptor objects to the builders: an object carries its arm.
 
 ```python
 age = trial.descriptors.scalars.get("age", arm="treated")
@@ -34,8 +18,7 @@ design = trial.create_subsampling_design(
 )
 ```
 
-The typed creation arguments are `numeric_filters`, `categorical_filters`, `marginals`, `categoricals`, `correlations`, `survivals`, `summary_statistics`, and `observables`.
-Use raw dicts only when the typed builder cannot express an API field.
+Each creation argument has the name of its `design.*` service below. Use raw dicts only when the typed builder cannot express an API field.
 
 ## Target families
 
@@ -50,16 +33,13 @@ Use raw dicts only when the typed builder cannot express an API field.
 | Target moments/ranges | `scalar.summary_statistic(...)`; `design.summary_statistics` |
 | Scalar retained for review | `ObservableBuilder` or a descriptor/id; `design.observables` |
 
-`scalar.log_normal(mean=..., standard_deviation=..., base=...)` takes `mean` and `standard_deviation` on the `log_base(value)` scale, not physical values. A target median of 1e-3 with `base=10` is `mean=-3`. Compute the values with `math.log(value, base)` and state the physical median back before you create the design. The same rule applies to the `LogUniform` `lowBound` and `highBound` of the source Vpop design: they are `log_base(min)` and `log_base(max)` (`jinko-vpop`).
-
-`scalar.mixture(...)` component `weight` values are relative weights, not probabilities. They do not have to sum to 1. Use positive round integers, for example `2` and `1` for a 2:1 split, not `0.6666667` and `0.3333333`.
-
-Validate the concrete design with `design.diagnostics` before running a subsampling.
+- Categorical filters and targets are backend/version-dependent (the older UI guide calls them unsupported): create the design and require clean diagnostics before generation.
+- `scalar.log_normal(mean=..., standard_deviation=..., base=...)` takes `mean` and `standard_deviation` on the `log_base(value)` scale, not physical values: a target median of 1e-3 with `base=10` is `mean=-3`. Compute them with `math.log(value, base)`, and state the physical median back before you create the design. Likewise, the `LogUniform` `lowBound` and `highBound` of the source Vpop design are `log_base(min)` and `log_base(max)` (`jinko-vpop`).
+- `scalar.mixture(...)` component `weight` values are relative, not probabilities, and need not sum to 1. Use positive round integers: `2` and `1` for a 2:1 split, not `0.6666667` and `0.3333333`.
 
 ## Safe edits and reuse
 
-Typed services return persisted handles.
-Use them for small changes:
+For small changes, use the typed services (`design.marginals.create_*`, for example) and the persisted handles that they return: they preserve immutable IDs and existing content.
 
 ```python
 marginal = design.marginals.find("marker", arm="treated")[0]
@@ -67,7 +47,7 @@ marginal.set_distribution_normal(mean=13.0, standard_deviation=2.0)
 design.numeric_filters.create_gte("age", value=21, arm="treated")
 ```
 
-Each edit creates a new design revision.
-Use `design.edit(...)` only when replacing a complete component slice; it is an advanced API.
-To point a design at a new Trial, call `design.set_trial(other_trial)` only when every referenced descriptor/arm pair is compatible, then re-read diagnostics.
-A design that has already generated a Vpop may need to be duplicated rather than repointed by the platform.
+- Each edit creates a new design revision.
+- `design.edit(...)` is an advanced API: use it only to replace a complete component slice.
+- Call `design.set_trial(other_trial)` only when every referenced descriptor/arm pair is compatible with the new Trial, then read the diagnostics again.
+- The platform may require that a design that has already generated a Vpop be duplicated, not repointed.

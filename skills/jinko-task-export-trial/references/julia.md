@@ -38,11 +38,10 @@ Other options: `--resume` continues with the same bundle and reference files
 | Path | Content |
 | --- | --- |
 | `run.jl` | Entry point: `julia --project=. --threads=auto run.jl [results_dir] [--tight] [--resume]` |
-| `README.md` | For the people who run the bundle: inputs, outputs, how it solves |
-| `LICENCE` | Selected bundle license; Nova In Silico all rights reserved by default |
+| `README.md`, `LICENCE` | For the people who run the bundle (inputs, outputs, how it solves); the selected license |
 | `Project.toml`, `Manifest.toml` | Pinned Julia packages: Sundials, SciMLBase, JSON3 |
 | `src/TrialModel.jl` | Generated model module: index tables and the `include` of each `src/model/` file |
-| `src/model/*.jl` | Generated model, one file per component type (parameters, compartments, species, categoricals, rules, reactions, ODEs, events, outputs), with explicit unit conversion factors; each rule is computed once in `rules.jl` |
+| `src/model/*.jl` | Generated model, one file per component type, with explicit unit conversion factors; each rule is computed once in `rules.jl` |
 | `src/JinkoRuntime.jl` | Fixed runtime, the same for every trial |
 | `src/ArmCache.jl` | Saved arms for the tight solves of `check` (`run.jl --reuse-arms`); a plain run does not load it |
 | `data/vpop.csv` | One row per patient, values in the unit of each input |
@@ -51,40 +50,32 @@ Other options: `--resume` continues with the same bundle and reference files
 | `results/` | Written by `run.jl`: `timeseries.csv`, `metadata.csv`, `scalars.csv`, `cross_arm_scalars.csv`, `errors.csv` |
 | `results/partial/<patient>/` | The same files for one patient, written as soon as all its arms finish; `run.jl` prints `patient k/N <id> done at <s> s` |
 | `results/run.log` | Julia output of a `check` run |
-| `results/run-summary.json` | Patient and run counts for the Julia invocation, and `failed_runs`: the runs that failed in the solver (listed in `errors.csv`) |
+| `results/run-summary.json` | Patient and run counts, and `failed_runs`: the runs that failed in the solver (listed in `errors.csv`) |
 
-The runtime computes a patient's cross-arm measures before it releases that
-patient's arrays. It assembles the final CSV files from complete patient
-files, in patient-id order; `--resume` keeps the patients that
-an earlier run into the same folder completed. The check reads matching
-patients in a common order and keeps its content-validated partitions in
-`results/.comparison/`.
-
-Tight runs select one patient and one arm. With `--reuse-arms`, their raw
-outputs are cached under `results/confirm/<patient>/tight/states/`, so
-cross-arm measures can reuse completed tight arms. Resume accepts these
-caches only when the bundle and reference fingerprints match. Patient names with unsafe path characters use
-an injective encoded folder name; the CSV retains the original patient ID.
+`--resume` keeps the patients that an earlier run into the same folder
+completed. The check keeps its content-validated partitions in
+`results/.comparison/`. With `--reuse-arms`, a tight run (one patient, one
+arm) caches its raw outputs under `results/confirm/<patient>/tight/states/`
+for the cross-arm measures; resume accepts a cache only when the bundle and
+reference fingerprints match. A patient name with unsafe path characters gets
+an injective encoded folder name; the CSV keeps the original patient ID.
 
 The user can swap `data/vpop.csv` for another population with the same
 columns, or edit an arm row, and run again. A new column or a new formula
 needs a new export.
 
-The export API accepts `license_type="all-rights-reserved"` (default),
-`"mit"`, `"nc"` (CC BY-NC 4.0), or `"source"`. For `"source"`, pass the
-original full text as `source_license`, or supply a source license file in the
-fetched-input folder. The CLI equivalents are `--license` and
-`--source-license-file`. Ask the user's choice before generating the bundle.
+The export API takes the `--license` values as `license_type`, and for
+`"source"` the original full text as `source_license`.
 
 ## Install
 
-Install Julia 1.13.1, the version that the bundle pins and the tests
-validate, the way the user prefers: the official installer
-(<https://julialang.org/downloads/>) or `juliaup add 1.13.1`, then
-`juliaup default 1.13.1` (or call `julia +1.13.1`). Another version runs
-with a warning from `run.jl` and can give other numbers; `run-summary.json`
-records the version that ran. The bundle installs its own packages on the
-first run. With Nix, use the nixpkgs revision that has Julia 1.13.1:
+Install Julia 1.13.1, the version that the bundle pins, the way the user
+prefers: the official installer (<https://julialang.org/downloads/>) or
+`juliaup add 1.13.1`, then `juliaup default 1.13.1` (or call
+`julia +1.13.1`). Another version runs with a warning from `run.jl` and can
+give other numbers; `run-summary.json` records the version that ran. The
+bundle installs its own packages on the first run. With Nix, use the nixpkgs
+revision that has Julia 1.13.1:
 
 ```bash
 nix shell github:NixOS/nixpkgs/fe13242281a67641c0102cdb1087f0ebe586c7df#julia-bin -c julia --version
@@ -101,9 +92,9 @@ nix shell nixpkgs#uv github:NixOS/nixpkgs/fe13242281a67641c0102cdb1087f0ebe586c7
 ```
 
 Point the check at a Julia that is not on `PATH` with `--julia PATH` or the
-`JINKO2JULIA_JULIA` variable. A path that does not exist is an error. The first run compiles Sundials and SciMLBase:
-expect several minutes, then seconds for later runs. Tell the user before the
-first run.
+`JINKO2JULIA_JULIA` variable. A path that does not exist is an error. The
+first run compiles Sundials and SciMLBase: several minutes, then seconds for
+later runs. Tell the user before the first run.
 
 ## How the bundle follows Jinkō
 
@@ -146,8 +137,8 @@ The SUNDIALS build and the root finder differ from the core, so agreement is
 at tolerance level, not bit for bit. `fetch` reads data tables with the
 `fitnessFunction` mapping, as the core does. Creating a trial whose data table
 design has a `timeTolerance` fails in the SDK (jinko-workbench#585); reading
-one works. Read each trial component at the revision
-the trial is bound to (`fetch` does); the latest revision can differ.
+one works. Read each trial component at the revision the trial is bound to
+(`fetch` does); the latest revision can differ.
 
 The text of a scoring evaluation error can differ from Jinkō's for errors
 inside time series functions (Jinkō writes the reason in the value column).

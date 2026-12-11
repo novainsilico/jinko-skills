@@ -17,9 +17,8 @@ license: MIT
 
 # Debug solving errors
 
-Find the failure mechanism and validate a repair against the original scenarios.
 Use `jinko-model` for model edits and `jinko-trial` for trial mechanics. Preserve
-source revisions and perform experiments on copies within the authorized scope.
+source revisions, and experiment on copies within the authorized scope.
 
 > **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
@@ -32,8 +31,8 @@ private transport calls.
 
 ## Collect before changing
 
-Run the deterministic diagnostic command into a new directory. It does not edit
-items or start trials. A model solve requires `--run-simple-solve` explicitly.
+Run the diagnostic command into a new directory. It does not edit items or
+start trials. A model solve requires `--run-simple-solve`.
 
 ```bash
 python -m jinko.cli.debug_solving --model-sid cm-... --out debug/model
@@ -51,15 +50,15 @@ python -m jinko.cli.debug_solving --model-sid cm-... --revision 4 \
   --overrides-json case.json --telemetry --out debug/probe
 ```
 
-Use `--patient-id` to retain an exact patient row from the bound population;
-this reads the population. The bundle also records the bound protocol and trial
-options. Reconstruct the scenario from all three. Do not assume the model head,
+`--patient-id` retains an exact patient row from the bound population; this
+reads the population. The bundle also records the bound protocol and trial
+options: reconstruct the scenario from all three. Do not assume the model head,
 its default settings, or a bare patient row represents the failed trial arm.
 `--arm-id` limits telemetry downloads, not the original failure inventory.
 
 Read `report.json` and collection errors before interpreting the bundle. Exit
-codes are 0 for successful collection without detected failure, 1 for a reported
-model/solve/patient failure, and 2 for incomplete collection or invalid input.
+codes: 0 for successful collection without detected failure, 1 for a reported
+model/solve/patient failure, 2 for incomplete collection or invalid input.
 Neither exit 0 nor finite outputs establish numerical or scientific validity.
 
 ## Choose the investigation
@@ -78,7 +77,7 @@ Neither exit 0 nor finite outputs establish numerical or scientific validity.
 - **Setup or export error:** inspect trial-context sanity, formulaic descriptor
   overrides, unit mode, and event schedule. Keep unit/conversion defects separate
   from runtime defects. For failed exports, preserve the error and use native
-  JSON plus options when supported.
+  JSON plus solving options when supported.
 
 Read [investigation guidance](references/investigation.md) for telemetry meaning,
 controlled solver experiments, and independent replication after a full timeout.
@@ -86,10 +85,11 @@ controlled solver experiments, and independent replication after a full timeout.
 ## Verify and report
 
 Change one cause at a time. Compare the original failing case, a successful
-control, and then all original subjects and arms. Check finite trajectories,
-physiological constraints, event behavior, and numerical sensitivity. Halve the
-maximum step or tighten tolerances for a justified comparison; do not call an
-unconverged candidate validated merely because every subject completes.
+control, the whole original failure set, and then all original subjects and
+arms. Check finite trajectories, physiological constraints, event behavior, and
+numerical sensitivity. Halve the maximum step or tighten tolerances for a
+justified comparison; do not call an unconverged candidate validated because
+every subject completes.
 
 Report evidence, hypotheses, copy-level changes, remaining failures, and open
 scientific questions separately. Record pins, settings, override warnings,

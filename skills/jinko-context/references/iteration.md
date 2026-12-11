@@ -1,12 +1,10 @@
 # Iterate on the same project item
 
-Use this table to find the update path for each Project Item type. Each path
-saves a new version on the same SID. Pass `version="<short name>"` where the
-method accepts it. The owning skill has the full mechanics.
+Each update path saves a new version on the same SID. Pass `version="<short name>"` where the method accepts it. The owning skill has the full mechanics.
 
 | Project Item | Update path | Owning skill |
 | --- | --- | --- |
-| Model | `with model.components.batch(version=...)`, component edit methods, or `scripts/sync_model_to_target.py --model-sid` | `jinko-model` |
+| Model | `with model.components.batch(version=...)`, component edit methods, or `python -m jinko.cli.sync_model_to_target --model-sid` | `jinko-model` |
 | Protocol design | `protocol.arms` methods, or `python -m jinko.cli.edit_protocol_design_arms --protocol-design-sid` | `jinko-protocol` |
 | Vpop design | `design.descriptors` and `design.correlations`, or `python -m jinko.cli.edit_vpop_design --vpop-design-sid` | `jinko-vpop` |
 | Vpop | Cannot be edited. Edit the vpop design, then generate a new Vpop. | `jinko-vpop` |
@@ -22,9 +20,7 @@ method accepts it. The owning skill has the full mechanics.
 
 ## Downstream items keep their snapshots
 
-A Trial or Calibration records the exact Snapshot of each component. An edit of
-an upstream item does not change the Trial or Calibration. Update the consumer
-after each upstream edit:
+An upstream edit does not change the Trial or Calibration that uses the item. Update the consumer after each one:
 
 ```python
 with model.components.batch(version="fix dosing event timing") as batch:
@@ -33,17 +29,4 @@ trial.set_components(model=model, version="use fixed dosing timing")
 trial.run()
 ```
 
-`set_components` changes only the components that you give. `data_tables`
-replaces the complete list. Earlier Trial and Calibration versions keep their
-results.
-
-## When a new item is correct
-
-- First creation of the item.
-- An independent scenario that the user asks for, for example a second
-  population or a different study question.
-- A type that cannot be edited, such as a generated Vpop.
-- An edit would remove a result that the user asked to keep, and the item has
-  no version access for that result.
-
-State the reason when you create a new item for a later iteration.
+`set_components` changes only the components that you give. `data_tables` replaces the complete list. Earlier Trial and Calibration versions keep their results.

@@ -1,13 +1,7 @@
 # Model analysis report template
 
-Use this template once model evaluation results are available for a model
-analysis conducted against a prior Model Analysis Plan (MAP), before
-submitting model outcomes to regulators as MIDD evidence.
-
-Parenthetical `(e.g. ...)` text after a field is a generic starting menu for
-that field, adapted from standard M&S practice. Pick and tailor what is
-relevant to this project, or replace it entirely. Never leave the
-parenthetical itself in the delivered document.
+Replace each parenthetical hint after a field with the entry: never leave it
+in the delivered document.
 
 ## Document control
 

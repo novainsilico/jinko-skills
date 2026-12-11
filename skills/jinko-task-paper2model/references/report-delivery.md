@@ -1,48 +1,43 @@
 # Report delivery
 
 The renderer builds the layout, checks card URLs against recorded SIDs, refuses
-a bare SID anywhere in the output, and binds visual evidence to measured
-targets. Use it rather than rebuilding any of that by hand.
+a bare SID in its output, and binds visual evidence to measured targets. Do not
+rebuild that by hand.
 
 ## Report shape
 
-Title, then created artifact cards, then source Reference cards, each an
-unversioned SDK `.url` alone in a paragraph. Findings next: outcome, confidence,
-key agreement or failure, and scope, with every required target's status and its
-predeclared metric and tolerance. Evidence matrices and binding tables stay in
-the local audit; give its path in the delivery note, or say it is pending.
-Separate publication fidelity from curated implementation
-agreement. Summarize active decisions with their defense. Keep superseded
-decisions clearly labeled in audit history. For reporting transformations,
-show raw and transformed comparisons and retain their selection dependencies.
+One title: the supplied paper title, or the generic "Reproduction report",
+never one derived from a SID. Then created artifact cards, then source
+Reference cards, each an unversioned SDK `.url` alone in a paragraph. Then
+findings: outcome, confidence, key agreement or failure, and scope, with every
+required target's status, predeclared metric, and tolerance. Then active
+decisions with their defense. Evidence matrices, binding tables, and superseded
+decisions stay in the local audit, or in an appendix that the user asked for.
+Revision links use `url_with_fixed_revision(...)` with normal Markdown labels.
 
-Use the supplied paper title, or the generic "Reproduction report". Never derive
-a title from a SID. Take the host from `JINKO_URL`, preferably through the
-resource's `.url`, and never guess one. Revision links use
-`url_with_fixed_revision(...)` with normal Markdown labels.
-
-Without tools, reproduce the layout directly: one title, then supplied card URLs,
-then findings. With no receipts, findings start after the title. Omit empty
+Without tools, reproduce this layout directly, with no wrapper heading before
+the title. With no receipts, findings start after the title. Omit empty
 sections.
 
 ## Claims that must come from evidence
 
 Never infer target independence, absence of source conflicts, completed hashes,
 or absence of biological variability from a reviewed source or a missing band.
+Keep unprovided independence and provenance claims pending.
 
 Preserve inherited target independence unless recorded selection evidence makes
-the target non-independent; document that change. A better result or a new
-decision ID cannot restore independence. With
-no supplied value write `unknown` or omit the label, and say **required target**
-everywhere else. Unknown in a handoff does not mean absent in the stored
-specification, so never clear its Boolean.
+the target non-independent; document that change. With no supplied value, write
+`unknown` or omit the label, and say **required target** everywhere else. Never
+clear the stored Boolean: unknown in a handoff does not mean absent in the
+stored specification.
 
 Copy `solve_status` from the execution receipt into every section. A failed
-comparison can follow a passed solve and is not a failed solve. For one, this
-rationale is sufficient: "The model executes, but the required target fails its
-declared tolerance." A solve or an RMSE value alone never establishes
-qualitative reproduction, so check the report for unsupported uses of
-"independent" and "qualitatively reproduced" before delivery.
+comparison after a passed solve is not a failed solve; this rationale is
+sufficient: "The model executes, but the required target fails its declared
+tolerance." A passed solve, a failed target, a missing measurement, or an RMSE
+value never establishes independence or qualitative reproduction: check the
+report for unsupported uses of "independent" and "qualitatively reproduced"
+before delivery.
 
 ## Visual evidence
 
@@ -50,21 +45,24 @@ Plot publication data and actual results on matching axes with units, arm and ro
 identity, and source locators, showing the predeclared metric and tolerance.
 Include failed comparisons and missing curve segments. Describe reported
 variability and digitization uncertainty separately, and state when either is
-unavailable. Never infer a confidence band from deterministic points.
+unavailable. Never infer a confidence band from deterministic points, fabricate
+a plot, or insert a placeholder image.
 
-Embed with `![caption](path)`; a bullet holding the path does not display it.
+Embed with `![caption](path)`: a bullet holding the path does not display it.
 Record image and comparison data in `artifacts` with hashes. The renderer embeds
-what you supply and does not check its science, so review it against retained
+what you supply and does not check its science: review it against retained
 data. If plotting fails, say why in `limitations` and keep the metrics. Omit
 image records for blocked work. Upload through `jinko-document`, which validates
 local paths; never invent a hosted image URL.
 
 ## Renderer commands
 
+Without `--profile`, `render` writes the `concise` profile.
+
 ```bash
-python scripts/paper2model_report.py render --spec reproduction-spec.json \
+python -m jinko_skills.paper2model_report render --spec reproduction-spec.json \
   --profile audit --out reproduction-audit.md
-python scripts/paper2model_report.py render --spec reproduction-spec.json \
+python -m jinko_skills.paper2model_report render --spec reproduction-spec.json \
   --profile jinko --out reproduction-report.md
 python -m jinko.cli.create_document_from_markdown \
   --name "Reproduction report: <paper short title>" \
@@ -74,14 +72,10 @@ python -m jinko.cli.create_document_from_markdown \
 ```
 
 The document command previews only: no images uploaded, no hosted URLs returned.
-Repeat with `--apply --confirm-digest <preview-digest>` after review. Publication
-is the default deliverable, not an optional extra. For a later comparison round,
-pass `--document-sid do-...` and `--baseline-markdown` set to the last retained
-upload payload, so the same document keeps one history. Write each upload payload
-to a new `--output-markdown` path; the command refuses to overwrite one.
-
-Publish early: once `validate` passes, publish the report with pending targets.
-A long run or an interrupted session then still leaves a report in Jinkō.
+Repeat with `--apply --confirm-digest <preview-digest>` after review. For a later
+comparison round, update the same document: pass `--document-sid do-...`,
+`--baseline-markdown` set to the last retained upload payload, and a new
+`--output-markdown` path, since the command refuses to overwrite one.
 
 ## Blocked reports
 
@@ -95,7 +89,7 @@ routes, URLs, dates, or hashes.
 
 ## Source access request
 
-After reasonable publisher, repository, and linked-source attempts fail, ask:
+After publisher, repository, and linked-source attempts fail, ask:
 
 > I could not retrieve [exact title, DOI, and supplement filename or primary
 > paper]. I tried [URLs and access results]. It is needed for [equation, table,

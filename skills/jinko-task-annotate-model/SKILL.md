@@ -36,20 +36,20 @@ Each component in your model can receive at most one tag in each eligible catego
 - **Phenomenon** identifies the mechanism or submodel a component belongs to.
 - **Readout** identifies the observation level of a time-dependent quantity measurable in real life, such as a clinical endpoint.
 
-1. Select the first available provider in this order, unless the modeler asks for another one. Never ask for a key in chat.
-   - **Jev** (`jev`): `TYPESAFE_API_KEY` is set. Check with `test -n "${TYPESAFE_API_KEY:-}" || grep -qs '^TYPESAFE_API_KEY=.' .env`; it prints no key.
+1. Select the first available provider in this order, unless the modeler asks for another one. Never ask for a key in chat, and never read one: when the key of the provider is missing, the command of step 4 says so before it sends anything. Then select the next provider, and name it to the modeler as in step 2 before you run the command again.
+   - **Jev** (`jev`): needs `TYPESAFE_API_KEY`.
    - **A subscription**: Claude Code signed in with a Claude subscription (`claude-code`, when `claude auth status` reports `"authMethod": "claude.ai"`), or Codex signed in with a ChatGPT account (`codex`, when `codex login status` reports ChatGPT).
-   - **An API key**: `ANTHROPIC_API_KEY` (`anthropic`) or `OPENAI_API_KEY` (`openai`), in the environment or `.env`.
+   - **An API key**: needs `ANTHROPIC_API_KEY` (`anthropic`) or `OPENAI_API_KEY` (`openai`).
 
-   If none is available, offer to set `TYPESAFE_API_KEY` privately and recheck, or to sign in to a subscription client.
+   If none is available, offer to set `TYPESAFE_API_KEY` privately and retry, or to sign in to a subscription client.
 
    For every provider except Jev, pass its smallest fast current model as `MODEL_ID`.
 2. Name the provider that will receive the component definitions and evidence. Ask which evidence to share: all References and Documents in the project, only those directly in the model's folder, or specific Jinkō item links (References, Documents, or Extracts). Wait for the choice and any requested links.
-3. When the selection has more than five sources or the command reports that the evidence exceeds the 400k-character limit, prefer passages over full items: search the selected sources for each component, ask the modeler to confirm the relevant text Jinkō Extract links, and run with `--scope links`. Jev automatically selects focused passages per batch when sources exceed 32k characters. Image-only Extracts without text or LaTeX are skipped with a warning.
-4. Resolve `CATALOG` to the absolute path of this skill's [catalog](references/catalog-v1.json). Pass `--link URL` once per linked item. Pass `--replace` when re-running on an already-tagged model if you want abstentions to clear stale tags in eligible scopes. Report any unreadable item and ask for a revised selection. Run the command from the project folder. For session authentication, obtain a fresh session code for this command.
+3. With more than five sources, or when the command reports evidence above the 400k-character limit, prefer passages over full items: search the selected sources for each component, ask the modeler to confirm the relevant text Jinkō Extract links, and run with `--scope links`. Jev selects focused passages per batch itself when sources exceed 32k characters. Image-only Extracts without text or LaTeX are skipped with a warning.
+4. Pass `--link URL` once per linked item. On a re-run of a tagged model, pass `--replace` when abstentions must clear stale tags in eligible scopes. Report any unreadable item and ask for a revised selection. Run the command from the project folder. For session authentication, obtain a fresh session code for this command.
 
    ```sh
-   python -m jinko.cli.annotate_model --model-sid "$SID" --provider "$PROVIDER" ${MODEL_ID:+--model-id "$MODEL_ID"} --scope "$SCOPE" --catalog "$CATALOG"
+   python -m jinko.cli.annotate_model --model-sid "$SID" --provider "$PROVIDER" ${MODEL_ID:+--model-id "$MODEL_ID"} --scope "$SCOPE"
    ```
 
 5. Report the fixed revision `url`, the `sid`, and the `revision` that the command prints. If `changed` is false, tell the modeler no new version was needed. If the save result is uncertain, inspect version history before retrying.

@@ -19,7 +19,7 @@ license: MIT
 
 # Jinkō Context
 
-Use this skill to explain Jinkō's shared mental model and vocabulary. Keep answers practical: the goal is to help a user or agent navigate Jinkō artifacts without confusing project organization, scientific content, and immutable versions.
+Keep answers practical: help the user or agent navigate Jinkō artifacts without confusing project organization, scientific content, and immutable versions.
 
 > **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
@@ -35,35 +35,30 @@ SDK: run the check before it. The rest of this skill proceeds without it.
 
 ## Navigation and Version Management
 
-Jinkō project navigation behaves much like working in a Git repository, but for scientific modeling artifacts instead of source-code files.
+Navigate a Jinkō project like a Git repository that holds scientific modeling artifacts, not source files. "Domain Language" defines each term.
 
-- A **Project** is like the repository: it is the boundary for a concrete scientific modeling effort, including references, data, models, protocols, trials, reports, and collaboration history.
-- **Folders** are like repository directories: they organize related project items by workflow, experiment, disease area, evidence package, or analysis thread. The folder API is an organizational surface; a folder is not a Project Item.
-- **Project Items** are like tracked files or domain objects in the repository: each item has an SID and represents a Jinkō artifact such as a model, protocol, trial, data table, reference, output set, or document.
-- **Snapshots** are immutable states exposed by versioned Jinkō core-item APIs. The latest state is head. Do not assume every Project Item type exposes snapshots; use the resource's SDK/API surface to determine whether snapshot identity exists.
-
-This Git-like structure makes Jinkō easier for agents to navigate because agents can separate three questions:
-
-- Where is the work organized? Look at the project and folders.
-- Which artifact is being discussed? Identify the project item.
-- Which exact state of a versioned artifact matters? Use its explicit version or snapshot surface, or use head when the user wants the latest state.
-
-Use `Project`, `Project Item`, and `Snapshot` rather than generic words like workspace, file, upload, save, version, revision, or commit unless you are explicitly making the Git analogy.
+- Where is the work organized? The Project (repository) and its Folders (directories).
+- Which artifact is discussed? The Project Item (tracked file).
+- Which exact state of a versioned artifact matters? Its explicit version or Snapshot when exact reproducibility matters; head only when the user wants the latest state.
 
 ## Iterate on the same project item
 
-When you refine the same experiment, edit the existing Project Item and save a named version, like a Git commit on the same file. Do not create a second item for each attempt. Earlier versions stay available, so the version history shows each iteration.
+To refine the same experiment, edit the existing Project Item and save a named version, like a Git commit on the same file. Do not create a second item for each attempt: earlier versions stay available, and the version history shows each iteration.
 
-- Create a new Project Item only for the first creation, an independent scenario that the user asks for, or a type that cannot be edited (for example, a generated Vpop).
-- Give each version a short name with the `version=` argument, for example `version="fix dosing event timing"`.
-- A Trial or Calibration keeps the exact Snapshot of each component that it was given. After you edit a model, protocol, output set, vpop, or data table, call `set_components(...)` on the Trial or Calibration that uses it. This saves a new version that uses the latest Snapshot. Then run it again.
+- Create a new Project Item only for:
+  - the first creation;
+  - an independent scenario that the user asks for, for example a second population or a different study question;
+  - a type that cannot be edited, such as a generated Vpop;
+  - an edit that would remove a result that the user asked to keep, when the item has no version access for that result.
 - Before you create an item, state why an edit of the existing item is not possible.
+- Give each version a short name with the `version=` argument, for example `version="fix dosing event timing"`.
+- A Trial or Calibration keeps the exact Snapshot of each component that it was given. After you edit a model, protocol, output set, vpop, or data table, call `set_components(...)` on the Trial or Calibration that uses it: this saves a new version that uses the latest Snapshot. Then run it again.
 
 Read `references/iteration.md` for the update method of each Project Item type.
 
 ## Project folder hygiene
 
-- Create project items in a dedicated Jinkō folder instead of the project root. At the start of a workflow, ask for or propose a folder name, for example `YYYY-MM-DD-<experiment-name>`.
+- Create project items in a dedicated Jinkō folder, not in the project root. At the start of a workflow, ask for or propose a folder name, for example `YYYY-MM-DD-<experiment-name>`.
 - Reuse an existing exact-match folder when possible: `client.get_folder_by_name(name, exact_match_only=True)`.
 - If the folder does not exist, create it only after user confirmation or when a script is run with `--apply` (the SDK scripts take `--folder <name> --create-folder`).
 - Resolve one folder object or folder id, then pass `folder=folder` to SDK creation calls that support it.
@@ -71,31 +66,31 @@ Read `references/iteration.md` for the update method of each Project Item type.
 ## Domain Language
 
 **Project**:
-A concrete scientific modeling effort with its own References, data, modeling artifacts, and reports.
+A concrete scientific modeling effort with its own References, data, modeling artifacts, reports, and collaboration history. It contains Project Items.
 Avoid: workspace, case, study folder.
 
 **Folder**:
-An organizational container inside a project used to group related project items. Folders support navigation and workflow hygiene; they do not replace item identity or snapshot identity.
+A container that groups related Project Items inside a Project, for example by workflow, experiment, disease area, evidence package, or analysis thread. It is not a Project Item, and replaces neither item identity nor snapshot identity.
 Avoid: Project Item or directory when speaking to end users unless making the Git analogy.
 
 **Project Item**:
-A named Jinkō object inside a project, such as a Reference, model, protocol, trial, data table, output set, or document. Its SID is the preferred user-facing identity. Versioned types can retain that identity across versions.
+A named Jinkō object inside a Project, such as a Reference, model, protocol, trial, data table, output set, or document. Its SID is the preferred user-facing identity. Versioned types can retain that identity across versions.
 Avoid: file, asset, object when precision matters.
 
 **Snapshot**:
-An immutable state of a Jinkō model, protocol, trial, or other resource whose core-item API exposes snapshots. It enables exact version access; it is not a universal property of folders or every Project Item type.
+An immutable state of a model, protocol, trial, or other resource whose core-item API exposes snapshots; the latest state is head. It enables exact version access. Not every Project Item type has Snapshots: check the SDK/API surface of the resource.
 Avoid: revision, save, version, commit except when explaining the analogy.
 
 **Reference**:
-A Project Item that holds a source PDF, usually a scientific paper, and its bibliography metadata, such as the DOI. It is the evidence for extraction and modeling. The Jinkō API type name of this item is `Source`.
+A Project Item that holds a source PDF, usually a scientific paper, and its bibliography metadata, such as the DOI. It is the evidence for extraction and modeling, and supports one or more Extracts. The Jinkō API type name of this item is `Source`.
 Avoid: source, document, file, upload. Use `Source` only for the API type name.
 
 **Extract**:
-A Project Item that holds one selected textual, rectangular, formula, or data-table object from one Reference. It can carry a formulation that states the evidence, such as a parameter value, clinical endpoint, or mechanism statement, and a classification (Statement, Hypothesis, or Data).
+A Project Item that holds one selected textual, rectangular, formula, or data-table object from one Reference, as one or more Highlights. It can carry a formulation that states the evidence, such as a parameter value, clinical endpoint, or mechanism statement, and a classification (Statement, Hypothesis, or Data).
 Avoid: note, snippet, untracked fact.
 
 **Highlight**:
-A located piece of evidence inside an Extract. It links to its position in the Reference PDF. A Highlight is not a Project Item.
+A located piece of evidence inside an Extract, linked to its position in the Reference PDF. Not a Project Item.
 Avoid: annotation, quote.
 
 **Model**:
@@ -107,11 +102,11 @@ The Jinkō artifact that defines trial arms, interventions, dosing or treatment 
 Avoid: study design, scenario file.
 
 **Trial**:
-The Jinkō artifact that combines a protocol, model, output sets, and data tables for simulation or comparison.
+The Jinkō artifact that combines a Protocol, a Model, output sets or measures, and optional data tables (transformed data overlays) for simulation or comparison.
 Avoid: run, simulation setup.
 
 **Calibration**:
-The stage that adjusts model parameters so simulations fit selected experimental evidence.
+The stage that adjusts model parameters, the Calibration Candidates, so that simulations fit selected experimental evidence.
 Avoid: fitting, tuning.
 
 **Calibration Candidate**:
@@ -123,36 +118,17 @@ A generated population of parameterized virtual subjects used for in-silico tria
 Avoid: cohort, sample.
 
 **Traceability Link**:
-The link from a model, dataset, or report assertion back to the Extract, Reference, or explicit assumption that justifies it.
+The link from a Project Item, Model component, Trial output, data table, or report assertion back to the Extract, Reference, or explicit assumption that justifies it.
 Avoid: reference (that term names the Project Item), citation, provenance.
 
 **Modeling Context**:
-The full scientific, protocol, trial, Reference, and artifact background needed to build or refine a Jinkō Model.
+The scientific background and the References, Extracts, Traceability Links, Models, Protocols, Trials, and reports needed to build or refine a Jinkō Model, or to make a modeling decision.
 Avoid: extraction catalog, model input bundle.
-
-## Relationships
-
-- A **Project** contains one or more **Project Items**.
-- A **Folder** organizes Project Items within a Project.
-- Some versioned **Project Items** expose **Snapshots** through their core-item APIs.
-- A **Snapshot** captures one immutable core-item state; consult the resource API rather than assuming one exists.
-- A **Reference** supports one or more **Extracts**.
-- An **Extract** comes from one **Reference** and holds its evidence as one or more **Highlights**.
-- A **Highlight** links to its position in the Reference PDF.
-- A **Model** represents executable biological or pharmacological mechanisms.
-- A **Protocol** defines arms, interventions, and timing used by a Trial.
-- A **Trial** uses a **Protocol**, a **Model**, output sets or measures, and optional transformed data overlays.
-- A **Calibration** uses selected evidence and outputs to adjust Calibration Candidates.
-- A **Virtual Population** provides parameterized virtual subjects for Trial execution.
-- A **Traceability Link** connects Project Items, Model components, Trial outputs, data tables, and reports back to Extracts, References, or explicit assumptions.
-- A **Modeling Context** gathers the relevant References, Extracts, Traceability Links, Models, Protocols, Trials, and reports needed to make a modeling decision.
 
 ## Response Guidance
 
 - Translate user language into Jinkō language when it improves precision.
-- Preserve the Git analogy for orientation, but do not imply Jinkō is literally Git.
-- Distinguish stable SID identity from immutable snapshot identity where that resource exposes snapshots.
-- When the user iterates on the same experiment, recommend a new named version of the existing item, not a new item. See "Iterate on the same project item".
-- Use head/latest only when the user wants the current state; name snapshots when exact reproducibility matters.
-- When the user needs to inspect, create, or change folders, read `references/folder-management.md` and use its bundled script or the SDK calls it names rather than improvising API calls.
+- Keep the Git analogy for orientation, but do not imply that Jinkō is literally Git.
+- Distinguish stable SID identity from immutable snapshot identity where the resource exposes snapshots.
+- To inspect, create, or change folders, read `references/folder-management.md` and use its script or the SDK calls it names; do not improvise API calls.
 - Route implementation tasks to the relevant skill: `jinko-reference`, `jinko-model`, `jinko-protocol`, `jinko-trial`, `jinko-vpop`, `jinko-data-table`, or `jinko-sdk-setup`.

@@ -15,9 +15,7 @@ license: MIT
 
 # Jinkō Trial Visualization Workflows
 
-Use this skill for TrialVisualization project items: creating a visualization for a trial, configuring plot sections, retrieving the stored visualization payload, and running visualization sanity checks.
-
-Keep trial execution, result downloads, and calculated plot data (`trial.results.aggregate_*`) in `jinko-trial`; do not create a visualization only to read data. Use this skill after a trial exists and the user wants the Jinkō visualization artifact or its plot configuration.
+`jinko-trial` owns trial execution, result downloads, and calculated plot data (`trial.results.aggregate_*`): do not create a visualization only to read data.
 
 > **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
@@ -29,9 +27,11 @@ Keep trial execution, result downloads, and calculated plot data (`trial.results
 
 ## Core Workflow
 
+Prefer the typed API over raw requests.
+
 1. Resolve the trial: `trial = client.get_trial(trial_sid)`.
-2. After explicit user confirmation, create a visualization with the server defaults, bound to the trial: `viz = trial.create_empty_trial_visualization(folder=..., name=..., description=...)`. Jinkō adds the trial's data tables and, once the trial has run, its default time series and scalars. Read `viz.content()` before you add to a section (see "Defaults Of A New Visualization" in the reference).
-3. Decide the plot sections needed and configure each through its typed subservice:
+2. After explicit user confirmation, create the visualization, bound to the trial: `viz = trial.create_empty_trial_visualization(folder=..., name=..., description=...)`. Jinkō fills each section that the creation payload leaves out. This call sends none, so the visualization starts with up to five time series and five scalars of the trial, once the trial has run, and, when the trial has data tables, a data overlay with them and ranges on. Read `viz.content()` before you add to a section.
+3. Configure each plot section through its typed subservice. Each has `get()`/`clear()` and setters that patch only that section: call a setter again to reconfigure it. Read `references/trial-viz-typed-api.md` for the setters and their arguments.
    - `viz.timeseries` for time-course outputs.
    - `viz.scalars` for scalar result distributions and central-location plots.
    - `viz.scatter_plots` for X-vs-X arms or X-vs-Y variables.
@@ -40,23 +40,18 @@ Keep trial execution, result downloads, and calculated plot data (`trial.results
    - `viz.data_overlay` / `viz.patients_overlay` when observed data or patient-level data should appear.
    - `viz.filters` / `viz.groups` for scoping and grouping.
    - `viz.set_selected_arms(...)`, `viz.set_equate_baseline(...)`, `viz.set_time_unit(...)` for top-level options.
-4. Run and print `viz.sanity` after every create or update. Return failure and fix the visualization when it reports errors. The `Details` column names the arms or outputs of a data-overlay warning; `VisualizationArmsNotFound` and `VisualizationOutputsNotFound` are informational when a table covers only some arms or outputs.
-5. Reconfigure a section at any time by calling its setter again (e.g. `viz.timeseries.set_selectors([...])`) — each call patches only that section.
+4. Run and print `viz.sanity` after every create or update. Return failure and fix the visualization when it reports errors. The `Details` column names the arms or outputs of a data-overlay warning. `VisualizationArmsNotFound` and `VisualizationOutputsNotFound` are informational when a table covers only some arms or outputs: report them, and do not change the visualization to clear them.
 
 ## SDK Surface
 
-- `trial.create_empty_trial_visualization(folder=, name=, description=, version=)` and `trial.create_trial_visualization_from_json(data, ...)` — creation, bound to a trial.
-- `client.list_trial_visualizations(...)`, `client.iter_trial_visualizations(...)`, `client.get_trial_visualization(sid)` — metadata lookup.
-- `viz.content(revision=...)` — full typed content; `viz.sanity` / `viz.sanity_at(revision, only=[...])` — diagnostics (`.errors()`, `.warnings()`, `.has_errors()`, `.for_field(...)`, `.by_field()`).
-- Section subservices, each with `get()`/`clear()` plus section-specific setters: `viz.timeseries.set_selectors(...)`/`add_selectors(...)`, `viz.scalars.set_selectors(...)`/`add_selectors(...)`, `viz.survival_analysis.set_selectors(...)`/`set_observation_window_from_start_until_end(...)`/`set_observation_window_from_start_until_time(...)`/`set_confidence_interval(...)`, `viz.contribution_analysis.set_selectors(...)`/`set_quantile(...)`/`set_input_baseline_only(...)`/`set_all_baseline(...)`/`set_custom_baseline(...)`, `viz.scatter_plots.add_x_vs_x_plot(...)`/`add_x_vs_y_plot(...)`/`set_config(...)`/`set_regression(...)`, `viz.data_overlay.add_table(...)`/`set_tables(...)`/`set_ranges_enabled(...)`, `viz.filters.add_numeric(...)`/`add_categorical(...)`/`add_patient_list(...)`, `viz.groups.set_group_by_arm(...)`/`add_scalar_*_grouping(...)`/`add_categorical_grouping(...)`.
-
-Read `references/trial-viz-typed-api.md` for full examples of each subservice.
+- Creation, bound to a trial: `trial.create_empty_trial_visualization(folder=, name=, description=, version=)` or `trial.create_trial_visualization_from_json(data, ...)`.
+- Metadata lookup: `client.list_trial_visualizations(...)`, `client.iter_trial_visualizations(...)`, `client.get_trial_visualization(sid)`.
+- Full typed content: `viz.content(revision=...)`.
+- Diagnostics: `viz.sanity` / `viz.sanity_at(revision, only=[...])`, with `.errors()`, `.warnings()`, `.has_errors()`, `.for_field(...)`, `.by_field()`.
 
 ## SDK Script
 
-Use the script for repeatable create, update, get, list, and sanity operations
-through the typed API. It is on `PATH` as a console script once the SDK is
-installed, and also runnable via `python -m` as shown below.
+Use the script for repeatable create, update, get, list, and sanity operations through the typed API.
 
 ```bash
 python -m jinko.cli.trial_viz list --limit 20
@@ -67,25 +62,21 @@ python -m jinko.cli.trial_viz update --trial-viz-sid tv-... --scatter-xvsy "AUC,
 python -m jinko.cli.trial_viz sanity --trial-viz-sid tv-... --only timeseries --only scatterPlots
 ```
 
-For scatter, overlay, filter, or grouping configuration beyond the script's flags, use the typed subservices directly in Python (see `references/trial-viz-typed-api.md`).
+For scatter, overlay, filter, or grouping configuration beyond the script's flags, use the typed subservices in Python.
 
 ## Project Folder Hygiene
 
-- Prefer creating trial visualizations in the same folder as the trial or in a dedicated analysis folder.
-- Pass a folder id or exact folder name through the script's `--folder`, or `folder=folder` on `create_empty_trial_visualization(...)` directly.
-- Treat an explicit folder that cannot be resolved as an error; never silently create the visualization in the project root.
-- Reuse existing trial visualizations when the user wants an additional plot on the same analysis; call the relevant section's setter instead of creating duplicates.
-
-## Reference Routing
-
-- Read `references/trial-viz-typed-api.md` for the typed subservice API.
+- Create the visualization in the folder of the trial or in a dedicated analysis folder.
+- Pass a folder id or exact folder name through the script's `--folder`, or `folder=folder` on `create_empty_trial_visualization(...)`.
+- An explicit folder that cannot be resolved is an error: never create the visualization in the project root instead.
+- For an additional plot on the same analysis, call the section's setter on the existing visualization instead of creating a duplicate.
 
 ## Output Expectations
 
-When creating or modifying a visualization, report:
+After a create or update, report:
 
 - TrialVisualization SID, core item id, snapshot id, revision when available, and URL when available.
 - Plot sections created or patched.
-- Any sanity errors or warnings, preserving the backend field names so the next fix is direct.
+- Any sanity errors or warnings, with the backend field names.
 
-When retrieving a visualization, return or save the full JSON content if the user needs to inspect, diff, or reuse plot settings.
+On retrieval, return or save the full JSON content if the user needs to inspect, diff, or reuse plot settings.

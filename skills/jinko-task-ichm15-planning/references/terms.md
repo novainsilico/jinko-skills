@@ -1,6 +1,6 @@
 # Terms
 
-Shared terminology for the ICH M15 review skills. Definitions from ICH M15 Step 5 (June 2026), Appendix 3 Glossary.
+Definitions from ICH M15 Step 5 (June 2026), Appendix 3 Glossary.
 
 ## Key Assessment Elements (§2.1)
 
@@ -18,11 +18,8 @@ Shared terminology for the ICH M15 review skills. Definitions from ICH M15 Step 
   | Medium | Low | Medium | High |
   | High | Medium | High | High |
 
-  Both elements weigh equally by default: matching ratings carry straight across
-  the diagonal, and an off-diagonal pair moves one step toward the higher rating.
   A documented rationale may justify a different outcome for a specific question
-  (e.g. treating one element as dominant); state that rationale explicitly rather
-  than deviating silently.
+  (e.g. treating one element as dominant): state it explicitly.
 - `Model Impact`: the extent to which the proposed MIDD strategy varies from regulatory standards, or expectations when no regulatory standard is in place, for answering the question of interest; rated low / medium / high with justification (§2.1.6)
 
 ## Additional Considerations (§2.2)
@@ -43,12 +40,10 @@ Shared terminology for the ICH M15 review skills. Definitions from ICH M15 Step 
 - `MAP`: Model Analysis Plan; pre-defined documentation of intended model analysis, including objectives, data, methods, planned evaluation activities, and technical criteria (§4.1)
 - `MAR`: Model Analysis Report; documents the results of each model analysis submitted to regulators; MAP included as appendix (§4.2)
 
-
 ## Development Stages
 
 - `MIDD planning stage`: any timepoint when drug developers are planning MIDD activities, generally prior to availability of model outcomes relevant to the question of interest
 - `MIDD evidence submission stage`: any timepoint when model outcomes are considered as MIDD evidence and submitted to regulators
-
 
 ## Other Terms
 
