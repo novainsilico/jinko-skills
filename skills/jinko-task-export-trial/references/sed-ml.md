@@ -1,11 +1,11 @@
 # Export a trial to SED-ML
 
-The SDK package `jinko_sedml` writes the trial as an OMEX archive: a SED-ML
-experiment with the SBML of the trial's model revision. It runs the archive
-with a pinned tellurium and compares the results with Jinkō. The host needs
-the SDK extra `sedml`. Tellurium runs in its own Python 3.11 environment,
-from the requirements file of the package (`jinko_sedml/runtime`). Ask
-before you install anything.
+The SDK package `jinko_sedml` writes the trial as an OMEX archive (a SED-ML
+experiment with the SBML of the trial's model revision), runs it with a
+pinned tellurium, and compares the results with Jinkō. The host needs the
+SDK extra `sedml`. Tellurium runs in its own Python 3.11 environment, from
+the requirements file of the package (`jinko_sedml/runtime`). Ask before you
+install anything.
 
 1. **Fetch** the completed trial with its original data tables:
    `python -m jinko2julia fetch <trial> --out fetched --original-tables`.
@@ -36,7 +36,7 @@ before you install anything.
 
 ## Refusals
 
-A refusal stops the command with a code and the construct. Report both. It
+A refusal stops the command with a code and the construct: report both. It
 is a limit of the profile, not a partial success.
 
 | Codes | Cause |

@@ -8,12 +8,10 @@ solves it with rxode2. Jinkō marks it as beta.
 `run-nlmixr2 --dir <dir>` writes `check_nlmixr2.R` and runs it with `Rscript`.
 The driver keeps the exported model definition, drops the export's own solve
 and plots, and solves with rxode2 on the Jinkō time points with tight
-tolerances. Then run `compare`. Series ids map from `Compartment.Species` to
+tolerances. Series ids map from `Compartment.Species` to
 `Compartment_Species`.
 
 ## What the export changes
-
-From the Jinkō export guide:
 
 - Not supported: algebraic equations, delays, and events. Doses and other
   events of the model are not in the export, so a dosed model cannot match.
@@ -29,8 +27,8 @@ package manager. Then add the packages:
 Rscript -e 'install.packages(c("nlmixr2", "rxode2"))'
 ```
 
-With Nix, build an R that already has the packages, then pass its `bin/Rscript`
-to `run-nlmixr2 --rscript`. The first build compiles the packages and takes a
+With Nix, build an R that has the packages, then pass its `bin/Rscript` to
+`run-nlmixr2 --rscript`. The first build compiles the packages and takes a
 while:
 
 ```bash

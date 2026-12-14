@@ -1,399 +1,202 @@
 {
-  "Distrib": {
-    "example": {
-      "highBound": 10,
-      "lowBound": 0,
-      "tag": "Uniform"
+ "Distrib": {
+  "example": {"highBound": 10, "lowBound": 0, "tag": "Uniform"},
+  "oneOf": [
+   {
+    "properties": {
+     "highBound": {"format": "double", "type": "number", "description": "Physical value."},
+     "lowBound": {"format": "double", "type": "number", "description": "Physical value."},
+     "tag": {"enum": ["Uniform"], "type": "string"}
     },
-    "oneOf": [
-      {
-        "properties": {
-          "highBound": {
-            "format": "double",
-            "type": "number",
-            "description": "Physical value."
-          },
-          "lowBound": {
-            "format": "double",
-            "type": "number",
-            "description": "Physical value."
-          },
-          "tag": {
-            "enum": [
-              "Uniform"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "lowBound",
-          "highBound",
-          "tag"
-        ],
-        "title": "Uniform",
-        "type": "object"
+    "required": ["lowBound", "highBound", "tag"],
+    "title": "Uniform",
+    "type": "object"
+   },
+   {
+    "properties": {
+     "base": {
+      "$ref": "#/components/schemas/PositiveDouble",
+      "description": "Base of the logarithm used by lowBound and highBound, for example 10."
+     },
+     "highBound": {
+      "format": "double",
+      "type": "number",
+      "description": "Log scale: log_base(physical max), not the physical max. Physical 1e-2 with base 10 is -2."
+     },
+     "lowBound": {
+      "format": "double",
+      "type": "number",
+      "description": "Log scale: log_base(physical min), not the physical min. Physical 1e-4 with base 10 is -4."
+     },
+     "tag": {"enum": ["LogUniform"], "type": "string"}
+    },
+    "required": ["lowBound", "highBound", "base", "tag"],
+    "title": "LogUniform",
+    "type": "object"
+   },
+   {
+    "properties": {
+     "mean": {"format": "double", "type": "number"},
+     "stdev": {"$ref": "#/components/schemas/PositiveDouble"},
+     "tag": {"enum": ["Normal"], "type": "string"}
+    },
+    "required": ["mean", "stdev", "tag"],
+    "title": "Normal",
+    "type": "object"
+   },
+   {
+    "properties": {
+     "highBound": {"format": "double", "type": "number", "description": "Physical value."},
+     "lowBound": {"format": "double", "type": "number", "description": "Physical value."},
+     "mean": {"format": "double", "type": "number"},
+     "stdev": {"$ref": "#/components/schemas/PositiveDouble"},
+     "tag": {"enum": ["NormalTruncated"], "type": "string"}
+    },
+    "required": ["mean", "stdev", "lowBound", "highBound", "tag"],
+    "title": "NormalTruncated",
+    "type": "object"
+   },
+   {
+    "properties": {
+     "base": {
+      "$ref": "#/components/schemas/PositiveDouble",
+      "description": "Base of the logarithm used by mean and stdev, for example 10."
+     },
+     "mean": {
+      "format": "double",
+      "type": "number",
+      "description": "Log scale: mean of log_base(value). The median of the value is base**mean."
+     },
+     "stdev": {
+      "$ref": "#/components/schemas/PositiveDouble",
+      "description": "Log scale: standard deviation of log_base(value)."
+     },
+     "tag": {"enum": ["LogNormal"], "type": "string"}
+    },
+    "required": ["mean", "stdev", "base", "tag"],
+    "title": "LogNormal",
+    "type": "object"
+   },
+   {
+    "properties": {
+     "base": {
+      "$ref": "#/components/schemas/PositiveDouble",
+      "description": "Base of the logarithm used by mean and stdev, for example 10."
+     },
+     "mean": {
+      "format": "double",
+      "type": "number",
+      "description": "Log scale: mean of log_base(value) before truncation. The untruncated median is base**mean."
+     },
+     "posHighBound": {
+      "$ref": "#/components/schemas/PositiveDouble",
+      "description": "Physical value, not log scale: highest value kept."
+     },
+     "posLowBound": {
+      "$ref": "#/components/schemas/PositiveDouble",
+      "description": "Physical value, not log scale: lowest value kept."
+     },
+     "stdev": {
+      "$ref": "#/components/schemas/PositiveDouble",
+      "description": "Log scale: standard deviation of log_base(value) before truncation."
+     },
+     "tag": {"enum": ["LogNormalTruncated"], "type": "string"}
+    },
+    "required": ["mean", "stdev", "posLowBound", "posHighBound", "base", "tag"],
+    "title": "LogNormalTruncated",
+    "type": "object"
+   },
+   {
+    "properties": {
+     "biNum": {"maximum": 9223372036854776000, "minimum": -9223372036854776000, "type": "integer"},
+     "biProb": {"$ref": "#/components/schemas/Probability"},
+     "tag": {"enum": ["Binomial"], "type": "string"}
+    },
+    "required": ["biNum", "biProb", "tag"],
+    "title": "BiNomial",
+    "type": "object"
+   },
+   {
+    "properties": {
+     "bernProb": {"$ref": "#/components/schemas/Probability"},
+     "tag": {"enum": ["Bernoulli"], "type": "string"}
+    },
+    "required": ["bernProb", "tag"],
+    "title": "Bernoulli",
+    "type": "object"
+   },
+   {
+    "properties": {
+     "catMapping": {"additionalProperties": {"$ref": "#/components/schemas/NonNegativeDouble"}, "type": "object"},
+     "tag": {"enum": ["Categorical"], "type": "string"}
+    },
+    "required": ["catMapping", "tag"],
+    "title": "Categorical",
+    "type": "object"
+   },
+   {
+    "properties": {
+     "poiLambda": {"$ref": "#/components/schemas/PositiveDouble"},
+     "tag": {"enum": ["Poisson"], "type": "string"}
+    },
+    "required": ["poiLambda", "tag"],
+    "title": "Poisson",
+    "type": "object"
+   },
+   {
+    "properties": {
+     "randDistrib": {"items": {"format": "double", "type": "number"}, "minItems": 1, "type": "array"},
+     "tag": {"enum": ["RandDistrib"], "type": "string"}
+    },
+    "required": ["randDistrib", "tag"],
+    "title": "RandDistrib",
+    "type": "object"
+   },
+   {
+    "properties": {
+     "mixture": {
+      "items": {
+       "items": {
+        "anyOf": [
+         {"$ref": "#/components/schemas/NonNegativeDouble"},
+         {"$ref": "#/components/schemas/Distrib"}
+        ]
+       },
+       "maxItems": 2,
+       "minItems": 2,
+       "type": "array"
       },
-      {
-        "properties": {
-          "base": {
-            "$ref": "#/components/schemas/PositiveDouble",
-            "description": "Base of the logarithm used by lowBound and highBound, for example 10."
-          },
-          "highBound": {
-            "format": "double",
-            "type": "number",
-            "description": "Log scale: log_base(physical max), not the physical max. Physical 1e-2 with base 10 is -2."
-          },
-          "lowBound": {
-            "format": "double",
-            "type": "number",
-            "description": "Log scale: log_base(physical min), not the physical min. Physical 1e-4 with base 10 is -4."
-          },
-          "tag": {
-            "enum": [
-              "LogUniform"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "lowBound",
-          "highBound",
-          "base",
-          "tag"
-        ],
-        "title": "LogUniform",
-        "type": "object"
-      },
-      {
-        "properties": {
-          "mean": {
-            "format": "double",
-            "type": "number"
-          },
-          "stdev": {
-            "$ref": "#/components/schemas/PositiveDouble"
-          },
-          "tag": {
-            "enum": [
-              "Normal"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "mean",
-          "stdev",
-          "tag"
-        ],
-        "title": "Normal",
-        "type": "object"
-      },
-      {
-        "properties": {
-          "highBound": {
-            "format": "double",
-            "type": "number",
-            "description": "Physical value."
-          },
-          "lowBound": {
-            "format": "double",
-            "type": "number",
-            "description": "Physical value."
-          },
-          "mean": {
-            "format": "double",
-            "type": "number"
-          },
-          "stdev": {
-            "$ref": "#/components/schemas/PositiveDouble"
-          },
-          "tag": {
-            "enum": [
-              "NormalTruncated"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "mean",
-          "stdev",
-          "lowBound",
-          "highBound",
-          "tag"
-        ],
-        "title": "NormalTruncated",
-        "type": "object"
-      },
-      {
-        "properties": {
-          "base": {
-            "$ref": "#/components/schemas/PositiveDouble",
-            "description": "Base of the logarithm used by mean and stdev, for example 10."
-          },
-          "mean": {
-            "format": "double",
-            "type": "number",
-            "description": "Log scale: mean of log_base(value). The median of the value is base**mean."
-          },
-          "stdev": {
-            "$ref": "#/components/schemas/PositiveDouble",
-            "description": "Log scale: standard deviation of log_base(value)."
-          },
-          "tag": {
-            "enum": [
-              "LogNormal"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "mean",
-          "stdev",
-          "base",
-          "tag"
-        ],
-        "title": "LogNormal",
-        "type": "object"
-      },
-      {
-        "properties": {
-          "base": {
-            "$ref": "#/components/schemas/PositiveDouble",
-            "description": "Base of the logarithm used by mean and stdev, for example 10."
-          },
-          "mean": {
-            "format": "double",
-            "type": "number",
-            "description": "Log scale: mean of log_base(value) before truncation. The untruncated median is base**mean."
-          },
-          "posHighBound": {
-            "$ref": "#/components/schemas/PositiveDouble",
-            "description": "Physical value, not log scale: highest value kept."
-          },
-          "posLowBound": {
-            "$ref": "#/components/schemas/PositiveDouble",
-            "description": "Physical value, not log scale: lowest value kept."
-          },
-          "stdev": {
-            "$ref": "#/components/schemas/PositiveDouble",
-            "description": "Log scale: standard deviation of log_base(value) before truncation."
-          },
-          "tag": {
-            "enum": [
-              "LogNormalTruncated"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "mean",
-          "stdev",
-          "posLowBound",
-          "posHighBound",
-          "base",
-          "tag"
-        ],
-        "title": "LogNormalTruncated",
-        "type": "object"
-      },
-      {
-        "properties": {
-          "biNum": {
-            "maximum": 9223372036854776000,
-            "minimum": -9223372036854776000,
-            "type": "integer"
-          },
-          "biProb": {
-            "$ref": "#/components/schemas/Probability"
-          },
-          "tag": {
-            "enum": [
-              "Binomial"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "biNum",
-          "biProb",
-          "tag"
-        ],
-        "title": "BiNomial",
-        "type": "object"
-      },
-      {
-        "properties": {
-          "bernProb": {
-            "$ref": "#/components/schemas/Probability"
-          },
-          "tag": {
-            "enum": [
-              "Bernoulli"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "bernProb",
-          "tag"
-        ],
-        "title": "Bernoulli",
-        "type": "object"
-      },
-      {
-        "properties": {
-          "catMapping": {
-            "additionalProperties": {
-              "$ref": "#/components/schemas/NonNegativeDouble"
-            },
-            "type": "object"
-          },
-          "tag": {
-            "enum": [
-              "Categorical"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "catMapping",
-          "tag"
-        ],
-        "title": "Categorical",
-        "type": "object"
-      },
-      {
-        "properties": {
-          "poiLambda": {
-            "$ref": "#/components/schemas/PositiveDouble"
-          },
-          "tag": {
-            "enum": [
-              "Poisson"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "poiLambda",
-          "tag"
-        ],
-        "title": "Poisson",
-        "type": "object"
-      },
-      {
-        "properties": {
-          "randDistrib": {
-            "items": {
-              "format": "double",
-              "type": "number"
-            },
-            "minItems": 1,
-            "type": "array"
-          },
-          "tag": {
-            "enum": [
-              "RandDistrib"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "randDistrib",
-          "tag"
-        ],
-        "title": "RandDistrib",
-        "type": "object"
-      },
-      {
-        "properties": {
-          "mixture": {
-            "items": {
-              "items": {
-                "anyOf": [
-                  {
-                    "$ref": "#/components/schemas/NonNegativeDouble"
-                  },
-                  {
-                    "$ref": "#/components/schemas/Distrib"
-                  }
-                ]
-              },
-              "maxItems": 2,
-              "minItems": 2,
-              "type": "array"
-            },
-            "type": "array",
-            "description": "List of [weight, distribution] pairs. The weight is a relative weight, not a probability: weights do not have to sum to 1 and Jinkō normalizes them. Use positive round integers, for example [[2, {...}], [1, {...}]] for a 2:1 split."
-          },
-          "tag": {
-            "enum": [
-              "Mixture"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "mixture",
-          "tag"
-        ],
-        "title": "Mixture",
-        "type": "object"
-      },
-      {
-        "properties": {
-          "location": {
-            "format": "double",
-            "type": "number"
-          },
-          "scale": {
-            "$ref": "#/components/schemas/PositiveDouble"
-          },
-          "shape": {
-            "format": "double",
-            "type": "number"
-          },
-          "tag": {
-            "enum": [
-              "SkewNormal"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "location",
-          "scale",
-          "shape",
-          "tag"
-        ],
-        "title": "SkewNormal",
-        "type": "object"
-      },
-      {
-        "properties": {
-          "k": {
-            "$ref": "#/components/schemas/PositiveDouble"
-          },
-          "lambda": {
-            "$ref": "#/components/schemas/PositiveDouble"
-          },
-          "tag": {
-            "enum": [
-              "Weibull"
-            ],
-            "type": "string"
-          }
-        },
-        "required": [
-          "lambda",
-          "k",
-          "tag"
-        ],
-        "title": "Weibull",
-        "type": "object"
-      }
-    ],
-    "title": "Distrib"
-  }
+      "type": "array",
+      "description": "List of [weight, distribution] pairs. The weight is a relative weight, not a probability: weights do not have to sum to 1 and Jinkō normalizes them. Use positive round integers, for example [[2, {...}], [1, {...}]] for a 2:1 split."
+     },
+     "tag": {"enum": ["Mixture"], "type": "string"}
+    },
+    "required": ["mixture", "tag"],
+    "title": "Mixture",
+    "type": "object"
+   },
+   {
+    "properties": {
+     "location": {"format": "double", "type": "number"},
+     "scale": {"$ref": "#/components/schemas/PositiveDouble"},
+     "shape": {"format": "double", "type": "number"},
+     "tag": {"enum": ["SkewNormal"], "type": "string"}
+    },
+    "required": ["location", "scale", "shape", "tag"],
+    "title": "SkewNormal",
+    "type": "object"
+   },
+   {
+    "properties": {
+     "k": {"$ref": "#/components/schemas/PositiveDouble"},
+     "lambda": {"$ref": "#/components/schemas/PositiveDouble"},
+     "tag": {"enum": ["Weibull"], "type": "string"}
+    },
+    "required": ["lambda", "k", "tag"],
+    "title": "Weibull",
+    "type": "object"
+   }
+  ],
+  "title": "Distrib"
+ }
 }

@@ -1,15 +1,9 @@
 # Trial Plots
 
-Draw trial results with the Jinkō plot style, so your figures match the Trial
-Visualizations of the Jinkō web app. Get the data with the calls in
-`trial-plot-data.md`, flatten it with `to_dataframe()`, and draw it with
-matplotlib.
+The Jinkō plot style matches the Trial Visualizations of the Jinkō web app. Get the data with the calls of `trial-plot-data.md`, flatten it with `to_dataframe()`, and draw it with matplotlib.
 
-This needs matplotlib and pandas in the active Python environment. These
-dependencies are provided by the SDK's `plot` extra; use the project's existing
-dependency management to add any that are missing.
-This style is the default, not a hard rule. Use another style when the user
-asks for one, or when the figures must match an existing report or template.
+- matplotlib and pandas come with the SDK's `plot` extra. Add a missing one with the project's existing dependency management.
+- This style is the default. Use another style when the user asks for one, or when the figures must match an existing report or template.
 
 ```python
 import matplotlib.pyplot as plt
@@ -26,25 +20,23 @@ from jinko.plotting import (
 )
 ```
 
-`jinko_style()` is a context manager. Draw inside `with jinko_style():`. Call
-`use_jinko_style()` instead to set the style for the whole session.
+Draw inside `with jinko_style():`, a context manager. `use_jinko_style()` sets the style for the whole session instead.
 
 ## Rules for every plot
 
 - One color per group: `PALETTE[i % len(PALETTE)]`. Use `PALETTE[0]` when nothing is grouped. Group by arm with `trial.results.group_by_arm()` to color by arm.
 - Label axes with `axis_label(name, unit)`: it gives "Name (unit)", or the name alone when there is no unit. Read the unit from the `unit` and `time_unit` columns.
-- When the name appears in titles or captions, write "Jinkō" with the macron.
+- In titles and captions, write "Jinkō" with the macron.
 - Save figures for documents as PNG (`fig.savefig("name.png")`). Upload them with `jinko-document`.
-- Give each figure in a document a caption with the data source: a link to the trial, and the quantiles or statistics shown. Readers then find the source data in Jinkō.
+- Give each figure in a document a caption with the data source: a link to the trial, and the quantiles or statistics shown.
 - Look at the saved PNG before you use it. Check labels, legend, and units.
 - Every frame has an `output_id` column and holds every output you requested. Filter to one output with `frame[frame["output_id"] == "..."]` before you draw.
 
 ## Time series
 
-Median as a solid line. Narrow band (25th to 75th percentile) with dashed bounds
-and a fill. Wide band (5th to 95th percentile) with dotted bounds and no fill.
+Median as a solid line. Narrow band (25th to 75th percentile) with dashed bounds and a fill. Wide band (5th to 95th percentile) with dotted bounds and no fill.
 
-```python
+```python continuation
 frame = trial.results.aggregate_timeseries(
     ["Tumor.volume"],
     quantiles=[0.05, 0.25, 0.5, 0.75, 0.95],
@@ -85,7 +77,7 @@ with jinko_style():
 Histogram bars at half opacity, one color per group. Add the group size to the
 legend.
 
-```python
+```python continuation
 frame = trial.results.aggregate_scalars(
     ["Tumor.auc"], group_by=[trial.results.group_by_arm()]
 ).to_dataframe()
@@ -116,7 +108,7 @@ with jinko_style():
 Bars show the change of the output relative to its median. Overlay the low and
 high bars. Put the strongest input on top.
 
-```python
+```python continuation
 frame = trial.results.tornado_sensitivity(["Tumor.auc"], quantile=0.5).to_dataframe()
 d = frame[frame["group"] == frame["group"].iat[0]].copy()
 d["low"] = d["low_sensitivity"] / d["median_value"].abs()
@@ -146,7 +138,7 @@ Draw one figure per group when you group the query.
 Step curves with dashed confidence bounds, filled between them. Draw no censor
 marks.
 
-```python
+```python continuation
 frame = trial.results.survival_analysis(
     ["time_to_progression"], group_by=[trial.results.group_by_arm()]
 ).to_dataframe()
@@ -155,18 +147,10 @@ with jinko_style():
     fig, ax = plt.subplots()
     for i, (group, d) in enumerate(frame.groupby("group", sort=False)):
         color = PALETTE[i % len(PALETTE)]
-        ax.step(
-            d["time"],
-            d["cumulativeSurvivalRates"],
-            where="post",
-            color=color,
-            alpha=LINE_ALPHA,
-            label=group,
-        )
-        low, high = (
-            d["lowerBoundConfidenceIntervals"],
-            d["upperBoundConfidenceIntervals"],
-        )
+        line = {"where": "post", "color": color, "alpha": LINE_ALPHA}
+        ax.step(d["time"], d["cumulativeSurvivalRates"], label=group, **line)
+        low = d["lowerBoundConfidenceIntervals"]
+        high = d["upperBoundConfidenceIntervals"]
         ax.fill_between(
             d["time"],
             low,
@@ -177,14 +161,7 @@ with jinko_style():
             linewidth=0,
         )
         for bound in (low, high):
-            ax.step(
-                d["time"],
-                bound,
-                where="post",
-                color=color,
-                alpha=LINE_ALPHA,
-                linestyle="--",
-            )
+            ax.step(d["time"], bound, linestyle="--", **line)
     ax.set(
         xlabel=axis_label("Time", frame["time_unit"].iat[0]),
         ylabel="Survival probability",
@@ -200,7 +177,7 @@ with jinko_style():
 
 Per-patient values, one point per patient. Color by arm.
 
-```python
+```python continuation
 frame = trial.results.scalars_per_population(
     ["Tumor.auc", "Blood.Drug.cmax"], group_by=[trial.results.group_by_arm()]
 ).to_dataframe(wide=True)

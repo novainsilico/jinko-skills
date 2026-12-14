@@ -3,33 +3,26 @@
 ## Sanity
 
 ```python
-report = calibration.get_sanity()
-report["sanityChecks"]["model"]["sanity"][
-    "errors"
-]  # raw dict, one key per input: model, protocol, outputSet, scorings, dataTables, parameters, options, solvingTimes
+report = calibration.get_sanity()  # raw dict
+report["sanityChecks"]["model"]["sanity"]["errors"]
 ```
 
-Raw dict (same caveat as `references/results-and-inspection.md`). Wraps `GET .../snapshots/{snapshotId}/sanity`.
+`sanityChecks` has one key per input: `model`, `protocol`, `outputSet`, `scorings`, `dataTables`, `parameters`, `options`, `solvingTimes`.
 
-## Run / stop
-
-```python
-calibration.run()  # POST .../run, no body, no return value
-calibration.stop()  # POST .../stop
-```
-
-## Status
+## Run, stop, status
 
 ```python
-calibration.status()  # -> {"status": ..., "stoppingReason": ...}, wraps status_with_metadata
+calibration.run()  # no return value
+calibration.stop()
+calibration.status()  # {"status": ..., "stoppingReason": ...}
 ```
 
 `JobStatus`: `completed` | `running` | `not_launched` | `stopped` | `error`.
 
-`StoppingReason` variants (factual — no interpretation/diagnosis):
+`StoppingReason` variants (factual: no interpretation or diagnosis):
 
 | Variant | Payload |
-| --- | --- |
+|---|---|
 | `MaxNumberOfIterations` | `numIterations` |
 | `WeightedScoreReachedThreshold` | `optimizationWeightedScore` |
 | `WeightedScoreStagnates` | `lowestValue`, `highestValue` |
@@ -40,11 +33,4 @@ calibration.status()  # -> {"status": ..., "stoppingReason": ...}, wraps status_
 
 ## Poll to completion
 
-```python
-final_status = calibration.wait_until_completed(
-    timeout=3600, poll_interval=5.0, raise_on_error=True
-)
-```
-
-Polls until `status` is `completed`/`stopped`/`error` (or `isRunning` flips false); raises `TimeoutError` past `timeout`.
-With `raise_on_error=True`, an `error` status raises `RunError`, and `error.status` holds the final status dict; a `stopped` run returns. Pass it when the next step reads results. Without it, the wait returns the `error` status.
+`calibration.wait_until_completed(timeout=3600, poll_interval=5.0, raise_on_error=True)` polls until `status` is `completed`, `stopped`, or `error` (or `isRunning` flips false), and raises `TimeoutError` past `timeout`. With `raise_on_error=True`, an `error` status raises `RunError`, and `error.status` holds the final status dict; a `stopped` run returns. Pass it when the next step reads results. Without it, the wait returns the `error` status.

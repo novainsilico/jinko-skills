@@ -174,7 +174,7 @@ using the workflow skills. The SDK reference is documented at
 
 ## License
 
-MIT: see [LICENSE](./LICENSE).
+MIT: see [LICENSE.txt](./LICENSE.txt).
 
 ---
 

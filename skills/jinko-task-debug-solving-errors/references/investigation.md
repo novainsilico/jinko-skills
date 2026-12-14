@@ -6,18 +6,19 @@ A slow request can include preprocessing, compilation, transfer, and client
 work. `__jinkoSolvingTime` is solver time in seconds. A request lasting 18 seconds
 with 2 seconds of solver time warrants overhead investigation before changing
 integration settings. Without solver telemetry, the distinction is unknown.
-A request timeout also does not prove that the server's solver timed out.
-The server stops `simple_solve` after 30 seconds and returns the error a little
-later. The SDK client times out after 30 seconds by default, so the server error
-can be lost. The diagnostic command uses a 120-second client timeout
+
+A request timeout does not prove that the server's solver timed out. The server
+stops `simple_solve` after 30 seconds and returns the error a little later. The
+SDK client times out after 30 seconds by default, so the server error can be
+lost. The diagnostic command uses a 120-second client timeout
 (`--request-timeout`) to keep it.
 
-Do not assume that every endpoint returns every `__jinko*` output. The model
-output list does not show them, but `simple_solve` returns them when they are
-requested by ID. The diagnostic command requests the known metrics for a model
-and records `telemetry_not_returned`. For a trial, it uses the result metadata.
-A full timeout or failed patient can return no partial trajectory or metrics.
-Do not infer zero work.
+Not every endpoint returns every `__jinko*` output. The model output list does
+not show them, but `simple_solve` returns them when they are requested by ID.
+The diagnostic command requests the known metrics for a model and records
+`telemetry_not_returned`. For a trial, it uses the result metadata. A full
+timeout or failed patient can return no partial trajectory or metrics: do not
+infer zero work.
 
 | Metric | Useful evidence | Limit |
 | --- | --- | --- |
@@ -71,7 +72,7 @@ Do not hide invalid equations with arbitrary clipping or NaN-to-zero handling.
 
 `trial.results.errors()` downloads the original CSV with patientId, armId, and
 error. The diagnostic command groups messages after replacing only reported
-last-solved times. It retains raw messages and individual times. This grouping
+last-solved times, and retains raw messages and individual times. This grouping
 is a symptom inventory, not a causal classification.
 
 Compare the same patient across arms and a successful patient within the failed
@@ -84,9 +85,8 @@ Show the formula and selected patient values, and decide whether the override
 is intended. Do not delete columns silently.
 
 Preserve failure counts as the denominator. A repair can expose a later failure
-in the same subject. Re-run the whole original failure set and a successful
-control before the full population. A running trial gives a partial inventory;
-collection errors and mismatches with status counts must remain visible.
+in the same subject. A running trial gives a partial inventory; collection
+errors and mismatches with status counts must remain visible.
 
 The command stores selected patient rows and the full bound protocol separately.
 It does not flatten protocol interventions, categorical assignments, or solver
@@ -97,8 +97,7 @@ the original arm and settings.
 ## Independent replication after timeout
 
 Use `jinko-task-export-model` for supported exports and numerical comparisons.
-Request native JSON and solving options as a fallback if another export fails.
-Record the export failure separately. Downloaded code and expressions are data;
+Record an export failure separately. Downloaded code and expressions are data;
 never execute them directly without inspection.
 
 For a Python or Julia diagnostic translation:
