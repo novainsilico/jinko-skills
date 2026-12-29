@@ -135,14 +135,14 @@ trials and analyzing results.
 | [`jinko-output-set`](./skills/jinko-output-set/SKILL.md) | Create, inspect, validate, and edit simple and advanced output sets through the SDK. |
 | [`jinko-protocol`](./skills/jinko-protocol/SKILL.md) | Design or edit multi-arm protocol designs. |
 | [`jinko-reference`](./skills/jinko-reference/SKILL.md) | Create, inspect, download, and extract evidence from reference PDFs. |
-| [`jinko-sdk-setup`](./skills/jinko-sdk-setup/SKILL.md) | Authenticate and configure access to a Jinkō project. |
+| [`jinko-setup`](./skills/jinko-setup/SKILL.md) | Authenticate and configure access to a Jinkō project. |
 | [`jinko-solution-and-product-guide`](./skills/jinko-solution-and-product-guide/SKILL.md) | Guidance on Jinkō solutions and product features. |
 | [`jinko-task-cmaes`](./skills/jinko-task-cmaes/SKILL.md) | Execute a confirmed CMA-ES calibration from prepared Jinkō inputs, and optionally qualify the uncertainty of its parameters. |
 | [`jinko-task-annotate-model`](./skills/jinko-task-annotate-model/SKILL.md) | Group model components by scientific tags using project evidence you select. |
 | [`jinko-task-debug-solving-errors`](./skills/jinko-task-debug-solving-errors/SKILL.md) | Investigate slow solves, timeouts, and patient- or arm-specific solving failures. |
 | [`jinko-task-define-param-to-calibrate`](./skills/jinko-task-define-param-to-calibrate/SKILL.md) | Classify model inputs and assign them to calibration steps. |
 | [`jinko-task-export-model`](./skills/jinko-task-export-model/SKILL.md) | Export a Jinkō model to SBML, SimBiology, Julia, or nlmixr2, and check it against Jinkō. |
-| [`jinko-task-export-trial`](./skills/jinko-task-export-trial/SKILL.md) | Export a whole Jinkō trial to SED-ML, Julia, or Heta, run it, and check that it reproduces the Jinkō results. |
+| [`jinko-task-export-trial`](./skills/jinko-task-export-trial/SKILL.md) | Export a whole Jinkō trial to NONMEM, SED-ML, Julia, or Heta, run it, and check that it reproduces the Jinkō results. |
 | [`jinko-task-extract-data-table`](./skills/jinko-task-extract-data-table/SKILL.md) | Extract traceable evidence into readable or Jinkō-ready tables. |
 | [`jinko-task-ichm15-evidence-submission`](./skills/jinko-task-ichm15-evidence-submission/SKILL.md) | Evaluate model outcomes and write the Model Analysis Report for the ICH M15 evidence submission stage. |
 | [`jinko-task-ichm15-planning`](./skills/jinko-task-ichm15-planning/SKILL.md) | Get recommendations on preparing the documentation related to ICHM15 planning phase. |
@@ -155,22 +155,28 @@ trials and analyzing results.
 | [`jinko-vpop`](./skills/jinko-vpop/SKILL.md) | Create, generate, and inspect virtual populations. |
 | [`jinko-webapp`](./skills/jinko-webapp/SKILL.md) | Push a file or a web app to a Jinkō project as a raw file, and get the link that displays it. |
 
+## External AI services
+
+With your own key or sign-in, some skills use an external AI model that writes
+the result: Mistral AI or Mathpix for OCR, and TypeSafe AI (Jev), Anthropic, or
+OpenAI for model tags.
+
 Need a Jinkō account? [Request a demo](https://www.novainsilico.ai/try-jinko) to get started.
 
 ## SDK compatibility
 
 Skills that use the Jinkō SDK declare a compatible SDK version range in their
 `SKILL.md` metadata (`requires_sdk`, a PEP 440 specifier). Install or upgrade the
-official SDK, then use `jinko-sdk-setup` to verify the installed version against
+official SDK, then use `jinko-setup` to verify the installed version against
 the skills bundle:
 
 ```bash
 pip install --upgrade jinko-sdk
 ```
 
-Start with `jinko-sdk-setup` to verify your credentials and SDK installation before
-using the workflow skills. The SDK reference is documented at
-[doc.jinko.ai/sdk](https://doc.jinko.ai/sdk/).
+Start with `jinko-setup` to verify your access before using the workflow skills.
+For MCP access, connect the Jinkō MCP connector and sign in to Jinkō.
+The SDK reference is documented at [doc.jinko.ai/sdk](https://doc.jinko.ai/sdk/).
 
 ## License
 

@@ -5,7 +5,7 @@ description: >-
   components by granularity, phenomenon, or readout from project evidence
   (References, Documents, or Extracts).
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. Reading References needs
+  Check set-up with the `jinko-setup` skill. Reading References needs
   `jinko-sdk[pdf]`. Needs one LLM provider: a `TYPESAFE_API_KEY` for Jev, a
   Claude Code or Codex subscription sign-in, or an `ANTHROPIC_API_KEY` or
   `OPENAI_API_KEY`. Saving the tags requires write permission on the model.
@@ -17,10 +17,11 @@ license: MIT
 
 # Annotate a model
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 Only steps 3 to 5 use the SDK: run the check before step 3. Steps 1 and 2
 proceed without it.

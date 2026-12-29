@@ -5,16 +5,16 @@
     "name": "Nova In Silico",
     "email": "oss@novainsilico.ai"
   },
-  "description": "Skills for quantitative systems pharmacology using Jinkō platform. Support the full modeling workflow: gathering evidence and observed data, building and calibrating models, estimating uncertainty, running sensitivity analyses, creating virtual populations, simulating clinical  trials, visualizing results, and producing analysis.",
+  "description": "Skills for quantitative systems pharmacology using Jinkō platform. Support the full modeling workflow: gathering evidence and observed data, building and calibrating models, estimating uncertainty, running sensitivity analyses, creating virtual populations, simulating clinical  trials, visualizing results, and producing analysis. With your own key or sign-in, some skills use an external AI model that writes the result: Mistral AI or Mathpix for OCR, and TypeSafe AI (Jev), Anthropic, or OpenAI for model tags.",
   "renames": {
     "jinko-skills": "jinko"
   },
-  "version": "1.27.0",
+  "version": "1.27.1-rc3",
   "plugins": [
     {
       "name": "jinko",
       "source": "./",
-      "description": "Skills for quantitative systems pharmacology using Jinkō platform. Support the full modeling workflow: gathering evidence and observed data, building and calibrating models, estimating uncertainty, running sensitivity analyses, creating virtual populations, simulating clinical  trials, visualizing results, and producing analysis.",
+      "description": "Skills for quantitative systems pharmacology using Jinkō platform. Support the full modeling workflow: gathering evidence and observed data, building and calibrating models, estimating uncertainty, running sensitivity analyses, creating virtual populations, simulating clinical  trials, visualizing results, and producing analysis. With your own key or sign-in, some skills use an external AI model that writes the result: Mistral AI or Mathpix for OCR, and TypeSafe AI (Jev), Anthropic, or OpenAI for model tags.",
       "category": "Healthcare",
       "tags": [
         "ai-assisted-modeling",

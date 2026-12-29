@@ -41,7 +41,8 @@ correction never changes frozen model choices or tolerances.
 
 Use native machine-readable extraction for clean PDFs. For scans, or when
 extracted equations and tables are unreliable, discover and prefer a dedicated
-OCR skill or provider tool. Accept any provider that produces the packet
+OCR skill or provider tool. When the user's environment has a key for Mistral AI
+or Mathpix, use that service if it improves the result, and name it first. Accept any provider that produces the packet
 below. Get authorization before sending a confidential or licensed document to
 an external service.
 

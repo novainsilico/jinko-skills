@@ -6,15 +6,16 @@ description: >-
   independently, check that an exported trial matches Jinkō, or write a
   reproduction report for an exported trial, even from only a trial link or
   short ID. Exports the whole trial (model, virtual population, protocol arms,
-  output set, solving options) to SED-ML (OMEX, run with tellurium), Julia, or
-  Heta (HetaSimulator.jl), runs it, and checks the results. For one model
+  output set, solving options) to NONMEM (NM-TRAN and R replay), SED-ML
+  (OMEX, run with tellurium), Julia, or Heta (HetaSimulator.jl). For one model
   without its trial, use jinko-task-export-model.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. SED-ML needs the SDK extra
+  Check set-up with the `jinko-setup` skill. SED-ML needs the SDK extra
   `sedml` and a pinned tellurium environment. Julia needs the extra
   `jinko2julia`, and Heta needs `jinko2heta`; both run with Julia 1.13.1, and
   the first run installs pinned packages for several minutes. A Heta export
-  also needs the Heta compiler 0.12.1 (Node.js).
+  also needs the Heta compiler 0.12.1 (Node.js). NONMEM needs `jinko2nonmem`
+  and R for the independent check.
 metadata:
   author: Nova In Silico
   requires_sdk: ">=1.27,<2.0"
@@ -23,10 +24,11 @@ license: MIT
 
 # Export a Jinkō trial
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 An export that was not run is not checked: say which one the user has.
 
@@ -34,11 +36,12 @@ An export that was not run is not checked: say which one the user has.
 
 | User asks for | Read before the first command |
 | --- | --- |
-| Julia | `references/julia.md` |
-| Heta, HetaSimulator.jl | `references/heta.md` |
-| SED-ML, OMEX, or COMBINE archive | `references/sed-ml.md`, which replaces the workflow below |
+| Julia | [Julia](references/julia.md) |
+| Heta, HetaSimulator.jl | [Heta](references/heta.md) |
+| SED-ML, OMEX, or COMBINE archive | [SED-ML](references/sed-ml.md), which replaces the workflow below |
+| NONMEM, NM-TRAN control streams, or NONMEM trial replay in R | [NONMEM](references/nonmem.md), which replaces the Julia and Heta workflow |
 
-For another language, list these three and offer `jinko-task-export-model`
+For another language, list these targets and offer `jinko-task-export-model`
 for a model-only export to SBML, SimBiology, or nlmixr2.
 
 ## Unsupported features

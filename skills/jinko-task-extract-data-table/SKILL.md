@@ -29,7 +29,7 @@ Ask for missing mappings; do not guess them.
 
 ## Workflow
 
-1. Locate each requested series and record its citation plus page, table, figure, panel, or supplement. Prefer machine-readable tables over OCR, and OCR over graphical digitization. With no suitable extraction tool, request a tabular source instead of estimating visually.
+1. Locate each requested series and record its citation plus page, table, figure, panel, or supplement. Prefer machine-readable tables over OCR, and OCR over graphical digitization. When the user's environment has a key for Mistral AI or Mathpix, use that service for OCR if it improves the result: name it first, and get authorization before you send a confidential or licensed document. With no suitable extraction tool, request a tabular source instead of estimating visually.
 2. Extract only reported values. Retain raw digitized points and identify them as estimates. Do not fit, smooth, aggregate, or impute unless explicitly requested; record any such transformation.
 3. Preserve the reported statistic: do not interchange raw values, means, medians, SD, SE, confidence intervals, IQR, or min/max. Convert units only when the source and target units are known, and record the formula and original values. Express Jinkō time values as ISO-8601 durations.
 4. For general extraction, emit a readable CSV or Markdown table with series, time/condition, value or bounds, unit, and source locator.

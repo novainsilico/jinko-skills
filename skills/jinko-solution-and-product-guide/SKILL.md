@@ -8,7 +8,7 @@ description: >-
   scientific or modeling objective, and finds candidate models in the Jinkō
   model library.
 compatibility: >-
-  Needs the `jinko-sdk` package, installed as the `jinko-sdk-setup` skill says.
+  Needs the `jinko-sdk` package, installed as the `jinko-setup` skill says.
   Requires network access for the model-library command.
 metadata:
   author: Nova In Silico
@@ -21,7 +21,7 @@ license: MIT
 > **PREREQUISITE:** This skill runs commands of the `jinko-sdk` package, in a
 > version that satisfies its `metadata.requires_sdk` range. It needs no Jinkō
 > credential. If a command is missing, install or upgrade the package as the
-> `jinko-sdk-setup` skill says.
+> `jinko-setup` skill says.
 
 ## Workflow
 

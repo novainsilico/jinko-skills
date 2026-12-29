@@ -29,6 +29,24 @@ viz.scalars.set_selectors(["AUC", "Cmax"])
 viz.scalars.add_selectors(["Cmax"])
 ```
 
+For a median curve with a 5th–95th percentile band, edit the selected time series without replacing its other settings. The bounds are symmetric: `0.95` is the upper percentile, not the fraction of patients inside the band.
+
+```python
+series = viz.timeseries.get()
+series["values"] = "median"
+series["percentilesOptions"] = {
+    "narrowRangeHighBoundPercentile": 0.75,  # 25th–75th
+    "wideRangeHighBoundPercentile": 0.95,  # 5th–95th
+}
+viz = viz.timeseries.replace(series)
+saved = viz.timeseries.get()
+assert (
+    saved["values"] == "median"
+    and saved["percentilesOptions"] == series["percentilesOptions"]
+)
+assert not viz.sanity.has_errors()
+```
+
 ## Scatter Plots
 
 ```python

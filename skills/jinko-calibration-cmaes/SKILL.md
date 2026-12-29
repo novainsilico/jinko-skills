@@ -8,7 +8,7 @@ description: >-
   results payloads. Do not use it to choose calibration settings or to run a
   calibration from a specification; use jinko-task-cmaes.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. Needs the `jinko-context`
+  Check set-up with the `jinko-setup` skill. Needs the `jinko-context`
   skill. Creating and running calibrations requires write and run permissions.
 metadata:
   author: Nova In Silico
@@ -21,10 +21,11 @@ license: MIT
 The `Calibration` API is CMA-ES only: no type or method discriminator exists. "Subsampling" is an unrelated VPop-generator feature, not a calibration type.
 This skill is pure SDK mechanics: no defaults, no diagnostics, no when-to-calibrate guidance.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 ## Minimum Calibration
 

@@ -9,7 +9,7 @@ description: >-
   and polls trials through the jinko-sdk, and computes plot data. To configure a
   stored TrialVisualization, use jinko-trial-viz.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. Needs the `jinko-context` skill. Creating/running trials requires write and run permissions in the Jinkō project. Result DataFrame conversion requires pandas; raw ZIP/CSV download works without pandas. Drawing plots requires matplotlib and pandas in the active Python environment.
+  Check set-up with the `jinko-setup` skill. Needs the `jinko-context` skill. Creating/running trials requires write and run permissions in the Jinkō project. Result DataFrame conversion requires pandas; raw ZIP/CSV download works without pandas. Drawing plots requires matplotlib and pandas in the active Python environment.
 metadata:
   author: Nova In Silico
   requires_sdk: ">=1.27,<2.0"
@@ -20,10 +20,11 @@ license: MIT
 
 Create upstream assets with their own skills: `jinko-model`, `jinko-vpop`, `jinko-protocol`, `jinko-data-table`, and `jinko-output-set` (simple and advanced output sets).
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 ## Minimum Trial
 

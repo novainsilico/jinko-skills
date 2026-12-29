@@ -7,7 +7,7 @@ description: >-
   evidence, compares controlled numerical experiments, and checks candidate
   repairs.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. A model probe needs run
+  Check set-up with the `jinko-setup` skill. A model probe needs run
   access to the Jinkō project, and an experiment on a copy needs write access.
 metadata:
   author: Nova In Silico
@@ -20,10 +20,11 @@ license: MIT
 Use `jinko-model` for model edits and `jinko-trial` for trial mechanics. Preserve
 source revisions, and experiment on copies within the authorized scope.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 Also check that `python -m jinko.cli.debug_solving --help` works. If the
 command is missing, upgrade `jinko-sdk`. Do not replace the command with

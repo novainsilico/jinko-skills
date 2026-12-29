@@ -8,7 +8,7 @@ description: >-
   to explicit calibration steps. Do not use for choosing datasets, estimating
   priors, drafting calibration plans, or running calibrations.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. Needs the `jinko-model`
+  Check set-up with the `jinko-setup` skill. Needs the `jinko-model`
   skill. Applying labels requires model write access.
 metadata:
   author: Nova In Silico
@@ -18,10 +18,11 @@ license: MIT
 
 # Define Parameters To Calibrate
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 Classify model inputs from supplied evidence; do not infer unsupported provenance
 or invent calibration steps.

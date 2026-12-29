@@ -9,7 +9,7 @@ description: >-
   (SBML, SimBiology code or XLSX, Julia DifferentialEquations.jl,
   nlmixr2/rxode2) and checks it numerically against Jinkō simple_solve.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. Needs pint for the comparison
+  Check set-up with the `jinko-setup` skill. Needs pint for the comparison
   (`pip install pint`). Each check needs the runtime of its target: libroadrunner for
   SBML, MATLAB with SimBiology (an MCP server or a local install) for
   SimBiology, Julia with DifferentialEquations.jl, or R with rxode2 and
@@ -23,10 +23,11 @@ license: MIT
 
 # Export a Jinkō model
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 An export that was not run is not a checked export: say which one the user
 has.

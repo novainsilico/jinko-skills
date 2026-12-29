@@ -35,6 +35,12 @@ reference = client.create_reference_from_pdf(
 
 `client.create_reference_from_doi("10.1000/example")` needs no PDF: the API fetches the bibliography from Crossref.
 
+Attach the PDF later to a Reference that has none. A Reference that already has a PDF raises `ConflictError`: Jinkō cannot replace it.
+
+```python
+reference.attach_pdf(file_path="papers/nova-2021.pdf")
+```
+
 Either method takes `auto_extract_from_ocr=True`: Jinkō then creates figure and table extracts from the PDF, as rectangular extracts. List them with `reference.list_extracts(kind="Rectangular")` before you create a manual one, and reuse a match.
 
 ## Textual Extracts

@@ -9,7 +9,7 @@ description: >-
   quantitative extraction, curve digitization, calibration, or model
   implementation.
 compatibility: >-
-  Needs the `jinko-sdk` package, installed as the `jinko-sdk-setup` skill says.
+  Needs the `jinko-sdk` package, installed as the `jinko-setup` skill says.
   Requires network access, and USER_EMAIL for NCBI and Unpaywall
   identity. NCBI_API_KEY is optional.
   Hands PDFs to the `jinko-reference` skill, and runs the
@@ -25,7 +25,7 @@ license: MIT
 > **PREREQUISITE:** This skill runs commands of the `jinko-sdk` package, in a
 > version that satisfies its `metadata.requires_sdk` range. It needs no Jinkō
 > credential. If a command is missing, install or upgrade the package as the
-> `jinko-sdk-setup` skill says.
+> `jinko-setup` skill says.
 
 Produce a citation-grounded candidate shortlist, not extracted evidence or a
 systematic-review claim.

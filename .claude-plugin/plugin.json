@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "jinko",
-  "description": "Skills for quantitative systems pharmacology using Jinkō platform. Support the full modeling workflow: gathering evidence and observed data, building and calibrating models, estimating uncertainty, running sensitivity analyses, creating virtual populations, simulating clinical  trials, visualizing results, and producing analysis.",
+  "description": "Skills for quantitative systems pharmacology using Jinkō platform. Support the full modeling workflow: gathering evidence and observed data, building and calibrating models, estimating uncertainty, running sensitivity analyses, creating virtual populations, simulating clinical  trials, visualizing results, and producing analysis. With your own key or sign-in, some skills use an external AI model that writes the result: Mistral AI or Mathpix for OCR, and TypeSafe AI (Jev), Anthropic, or OpenAI for model tags.",
   "author": {
     "name": "Nova In Silico",
     "email": "oss@novainsilico.ai",
@@ -20,7 +20,7 @@
     "MIDD",
     "in-silico trials"
   ],
-  "version": "1.27.0",
+  "version": "1.27.1-rc3",
   "displayName": "Jinkō",
   "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://doc.jinko.ai/docs/agentic/sdk-and-skills/",

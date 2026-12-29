@@ -9,7 +9,7 @@ description: >-
   document. Do not use it to choose a calibration strategy, infer priors, design
   objectives, or judge whether results are acceptable.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. Needs the
+  Check set-up with the `jinko-setup` skill. Needs the
   `jinko-calibration-cmaes` skill. Creating and running calibrations requires
   write and run permissions. The optional uncertainty qualification needs
   numpy, scipy, pandas, and matplotlib.
@@ -23,10 +23,11 @@ license: MIT
 
 Execute a confirmed calibration specification. Do not invent objectives, constraints, parameter priors, optimizer options, or acceptance criteria.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 ## Inputs
 

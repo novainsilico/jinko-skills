@@ -8,7 +8,7 @@ description: >-
   reproduction report. When the source is a model file or a NONMEM run, use
   jinko-task-import-model.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. Requires Jinkō project write
+  Check set-up with the `jinko-setup` skill. Requires Jinkō project write
   access. Needs the `jinko-model`, `jinko-protocol`, `jinko-vpop`,
   `jinko-trial`, `jinko-reference`, `jinko-document`, and
   `jinko-task-extract-data-table` skills. Scanned documents require an
@@ -22,10 +22,11 @@ license: MIT
 
 # Paper to Jinkō model
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 ## Rules
 

@@ -6,7 +6,7 @@ description: >-
   from a model, generate a vpop from a vpop design, inspect vpop content or
   statistics, or edit an existing vpop design.
 compatibility: >-
-   Check set-up with the `jinko-sdk-setup` skill. Needs the `jinko-context` skill. Creating vpops or vpop designs requires write access to the Jinkō project. DataFrame creation requires pandas.
+   Check set-up with the `jinko-setup` skill. Needs the `jinko-context` skill. Creating vpops or vpop designs requires write access to the Jinkō project. DataFrame creation requires pandas.
 metadata:
   author: Nova In Silico
   requires_sdk: ">=1.27,<2.0"
@@ -17,15 +17,16 @@ license: MIT
 
 Read `assets/distrib.json` before adding or changing marginal distribution shapes. Defer deeper distribution design to a dedicated distribution skill when one is available.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 ## Core Rules
 
 - `model.create_vpop_design_from_model()` (or `client.create_vpop_design_from_model(model)`) pre-fills a design from the `i::vpop` inputs of a model. Its marginals are placeholders, not evidence: replace each one with a distribution from the source data before generating.
-- Check `design.diagnostics` (or `design.get_sanity()`) and fix its errors before `design.generate_vpop()`.
+- Check `design.diagnostics` and fix its errors before `design.generate_vpop()`.
 - A generated or uploaded Vpop is not edited in place: edit the vpop design, then generate a new Vpop.
 - Edit a design through `design.descriptors` (`create*`/`set_distribution*`) and `design.correlations`, not by replacing the raw payload.
 - Require explicit confirmation or script `--apply` before creating or updating project items.

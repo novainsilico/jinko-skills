@@ -10,7 +10,7 @@ description: >-
   solves the model. For a published paper with no import format, use
   jinko-task-paper2model.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. The optional comparison needs
+  Check set-up with the `jinko-setup` skill. The optional comparison needs
   pint and the source runtime: tellurium for SED-ML (SDK extra `sedml`),
   libroadrunner for SBML, MATLAB for SimBiology, or else a CSV of results.
   NONMEM needs the SDK extra `nonmem2jinko`, and R with `nonmem2rx` and
@@ -25,10 +25,11 @@ license: MIT
 
 # Import a model into Jinkō
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 ## Every route
 

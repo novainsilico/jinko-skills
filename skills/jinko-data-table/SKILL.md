@@ -7,7 +7,7 @@ description: >-
   metadata.public.validForFitnessFunction. Do not use it for output sets; use
   jinko-output-set.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. Needs the `jinko-context` skill. Creating data tables requires write access to the Jinkō project. DataFrame creation requires pandas.
+  Check set-up with the `jinko-setup` skill. Needs the `jinko-context` skill. Creating data tables requires write access to the Jinkō project. DataFrame creation requires pandas.
 metadata:
   author: Nova In Silico
   requires_sdk: ">=1.27,<2.0"
@@ -18,10 +18,11 @@ license: MIT
 
 Trial overlays and calibration objectives use the same row schema.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 ## Scope
 

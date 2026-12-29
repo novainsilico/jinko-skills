@@ -10,7 +10,7 @@ description: >-
   navigation, version management, and domain language, and manages project
   folders.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. Folder creation requires write access to the Jinkō project.
+  Check set-up with the `jinko-setup` skill. Folder creation requires write access to the Jinkō project.
 metadata:
   author: Nova In Silico
   requires_sdk: ">=1.27,<2.0"
@@ -21,10 +21,11 @@ license: MIT
 
 Keep answers practical: help the user or agent navigate Jinkō artifacts without confusing project organization, scientific content, and immutable versions.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 Only the folder management of
 [references/folder-management.md](references/folder-management.md) uses the
@@ -128,4 +129,4 @@ Avoid: extraction catalog, model input bundle.
 - Keep the Git analogy for orientation, but do not imply that Jinkō is literally Git.
 - Distinguish stable SID identity from immutable snapshot identity where the resource exposes snapshots.
 - To inspect, create, or change folders, read `references/folder-management.md` and use its script or the SDK calls it names; do not improvise API calls.
-- Route implementation tasks to the relevant skill: `jinko-reference`, `jinko-model`, `jinko-protocol`, `jinko-trial`, `jinko-vpop`, `jinko-data-table`, or `jinko-sdk-setup`.
+- Route implementation tasks to the relevant skill: `jinko-reference`, `jinko-model`, `jinko-protocol`, `jinko-trial`, `jinko-vpop`, `jinko-data-table`, or `jinko-setup`.

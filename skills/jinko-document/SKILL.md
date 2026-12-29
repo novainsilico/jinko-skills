@@ -7,7 +7,7 @@ description: >-
   updates the document through the jinko-sdk, with headings, tables, code
   blocks, links to project items, uploaded images, and links to References.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. Document creation requires write
+  Check set-up with the `jinko-setup` skill. Document creation requires write
   access to the target Jinkō project.
 metadata:
   author: Nova In Silico
@@ -19,10 +19,11 @@ license: MIT
 
 Stay on the typed SDK surface whenever possible.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 ## Core Rules
 

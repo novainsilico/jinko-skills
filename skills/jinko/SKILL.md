@@ -18,7 +18,7 @@ orchestration; resource skills own reusable Jinkō SDK/API mechanics.
 
 ## Routing Map
 
-- Connection and credentials: `jinko-sdk-setup`.
+- Connection and credentials: `jinko-setup`.
 - Terminology and navigation: `jinko-context`.
 - Product capabilities and model-library discovery: `jinko-solution-and-product-guide`.
 - Publication discovery: `jinko-task-literature-search`.
@@ -26,7 +26,7 @@ orchestration; resource skills own reusable Jinkō SDK/API mechanics.
 - Reference PDFs and source extracts: `jinko-reference`.
 - Evidence-to-table extraction: `jinko-task-extract-data-table`.
 - Model export to SBML, SimBiology, Julia, or nlmixr2, with a numerical check: `jinko-task-export-model`.
-- Whole-trial export to SED-ML (run with tellurium), Julia, or Heta, with a check against the Jinkō results: `jinko-task-export-trial`.
+- Whole-trial export to NONMEM, SED-ML (run with tellurium), Julia, or Heta, with a check against the Jinkō results: `jinko-task-export-trial`.
 - Model import from SED-ML, SBML, SimBiology, Monolix, NONMEM, or Heta, with its checks: `jinko-task-import-model`.
 - Reproduction of a published model from a paper: `jinko-task-paper2model`.
 - Data-table mechanics: `jinko-data-table`.

@@ -8,7 +8,7 @@ description: >-
   the file to a Jinkō project as a raw file through the jinko-sdk, and returns
   the Jinkō link that displays it.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. A push and a settings change
+  Check set-up with the `jinko-setup` skill. A push and a settings change
   require write access to the target Jinkō project. The bundling script needs
   Python 3.11 or later and no other package.
 metadata:
@@ -23,10 +23,11 @@ A raw file is a project item that holds one file as it is. An embedded
 application is a zip raw file that Jinkō runs in place. To find, read, rename,
 move, or delete a raw file, use the `jinko-context` skill.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 ## Rules
 

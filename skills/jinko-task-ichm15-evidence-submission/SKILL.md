@@ -10,7 +10,7 @@ description: >-
   Jinkō. Do not use before model outcomes exist; use jinko-task-ichm15-planning
   for the planning stage.
 compatibility: >-
-  Needs the `jinko-sdk` package, installed as the `jinko-sdk-setup` skill says.
+  Needs the `jinko-sdk` package, installed as the `jinko-setup` skill says.
   Needs the `jinko-task-ichm15-planning` skill (shared terms and MAP
   template). The optional Jinkō upload needs the `jinko-document`
   skill and write access to the project.
@@ -25,7 +25,7 @@ license: MIT
 > **PREREQUISITE:** This skill runs commands of the `jinko-sdk` package, in a
 > version that satisfies its `metadata.requires_sdk` range. It needs no Jinkō
 > credential. If a command is missing, install or upgrade the package as the
-> `jinko-sdk-setup` skill says.
+> `jinko-setup` skill says.
 
 The `§` numbers refer to sections of the ICH M15 guideline. This skill uses
 two files of the `jinko-task-ichm15-planning` skill: `references/terms.md`

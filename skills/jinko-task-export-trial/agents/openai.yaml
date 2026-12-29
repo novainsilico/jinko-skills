@@ -1,6 +1,6 @@
 interface:
   display_name: "Jinkō trial export"
-  short_description: "Export and check a whole trial in SED-ML, Julia, or Heta"
+  short_description: "Export and check a trial in NONMEM, SED-ML, Julia, or Heta"
   brand_color: "#232349"
   default_prompt: "Use $jinko-task-export-trial to export my Jinkō trial to Julia and check it against Jinkō."
 policy:

@@ -9,7 +9,7 @@ description: >-
   choose the scientific targets, filters, or algorithm settings, or to create or
   run the source Trial.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. Needs the `jinko-context`
+  Check set-up with the `jinko-setup` skill. Needs the `jinko-context`
   skill. Creating designs or generated Vpops requires write and run permissions in the Jinkō project.
 metadata:
   author: Nova In Silico
@@ -24,10 +24,11 @@ In the API, a subsampling design is a `SubsamplingDesign` project item (`client.
 Use `jinko-trial` to create, sanity-check, and run the source Trial, and `jinko-vpop` to inspect the generated Vpop.
 Scientific choices belong to a workflow or domain expert, not this skill.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 ## Canonical Flow
 

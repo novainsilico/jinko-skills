@@ -6,7 +6,7 @@ description: >-
   result plots, scatter plots, contribution analysis, survival analysis, data
   overlays, or the current visualization JSON.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. Creating or patching trial visualizations requires write access to the Jinkō project.
+  Check set-up with the `jinko-setup` skill. Creating or patching trial visualizations requires write access to the Jinkō project.
 metadata:
   author: Nova In Silico
   requires_sdk: ">=1.27,<2.0"
@@ -17,10 +17,11 @@ license: MIT
 
 `jinko-trial` owns trial execution, result downloads, and calculated plot data (`trial.results.aggregate_*`): do not create a visualization only to read data.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 ## Core Workflow
 

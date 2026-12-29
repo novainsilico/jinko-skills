@@ -10,7 +10,7 @@ description: >-
   model from another tool, use jinko-task-import-model; to run trials, use
   jinko-trial.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. Model creation/editing requires write access to the Jinkō project.
+  Check set-up with the `jinko-setup` skill. Model creation/editing requires write access to the Jinkō project.
 metadata:
   author: Nova In Silico
   requires_sdk: ">=1.27,<2.0"
@@ -21,10 +21,11 @@ license: MIT
 
 Scope: SDK mechanics and model validity, not biological plausibility.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 ## Required Workflow
 

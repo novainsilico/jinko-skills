@@ -8,7 +8,7 @@ description: >-
   assessment elements with their ratings, Technical Criteria, Appropriateness of
   Proposed MIDD, and the MAP, optionally uploaded to Jinkō.
 compatibility: >-
-  Needs the `jinko-sdk` package, installed as the `jinko-sdk-setup` skill says.
+  Needs the `jinko-sdk` package, installed as the `jinko-setup` skill says.
   The optional Jinkō upload needs the `jinko-document` skill and write access
   to the project.
 metadata:
@@ -22,7 +22,7 @@ license: MIT
 > **PREREQUISITE:** This skill runs commands of the `jinko-sdk` package, in a
 > version that satisfies its `metadata.requires_sdk` range. It needs no Jinkō
 > credential. If a command is missing, install or upgrade the package as the
-> `jinko-sdk-setup` skill says.
+> `jinko-setup` skill says.
 
 Read `references/terms.md` first: it defines each ICH M15 term used here and
 holds the default Model Risk matrix. The submission stage, once model outcomes

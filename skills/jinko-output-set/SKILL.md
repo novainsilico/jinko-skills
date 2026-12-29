@@ -8,7 +8,7 @@ description: >-
   scalars, and weighted objectives. Do not use it to attach an output set to a
   trial or a calibration; use jinko-trial or jinko-calibration-cmaes.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. Creating output sets requires
+  Check set-up with the `jinko-setup` skill. Creating output sets requires
   write access to the Jinkō project; simple output sets also require an
   existing model. Advanced output sets can be created standalone. Objective
   preview rendering benefits from IPython and matplotlib but degrades to
@@ -21,10 +21,11 @@ license: MIT
 
 # Jinkō Output Set SDK Workflows
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 ## Core Concepts
 

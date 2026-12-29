@@ -1,15 +1,16 @@
 ---
-name: jinko-sdk-setup
+name: jinko-setup
 description: >-
   Use when the user wants to connect to Jinkō, install the SDK, set up
   credentials or a .env file, check that a JINKO_API_KEY works, choose the
   JINKO_PROJECT_ID, tell a project key from an organization key, choose
-  between JinkoClient and JinkoOrgClient, or debug ConfigurationError,
-  AuthenticationError, or AuthorizationError. Authenticates and configures
-  access to a Jinkō project through the jinko-sdk. Do not use it to create
+  between JinkoClient and JinkoOrgClient, connect through Jinkō MCP, or debug
+  ConfigurationError, AuthenticationError, or AuthorizationError. Authenticates
+  and configures access to a Jinkō project. Do not use it to create
   models, vpops, protocols, output sets, or trials.
 compatibility: >-
-  Requires Python 3.11+ and network access. The validation script diagnoses
+  The MCP path requires a connected Jinkō MCP server. The SDK path
+  requires Python 3.11+ and network access. The validation script diagnoses
   missing or outdated SDK installations, credentials, and optional
   python-dotenv support.
 metadata:
@@ -18,12 +19,26 @@ metadata:
 license: MIT
 ---
 
-# Jinkō SDK Setup
+# Jinkō setup
 
-Prove that Python authenticates against Jinkō and reads one project item list
-before any model, vpop, protocol, output-set, or trial work.
+## Choose how to connect
 
-**SDK VERSION PREREQUISITE:** Before any credential or connection check, read `metadata.requires_sdk` from
+1. **SDK.** If you can run Python, check the SDK version. For tasks that need
+   Jinkō access, run the API key and access checks below. Once access is
+   verified, use the SDK and diagnose later errors there.
+2. **MCP.** If Python is unavailable or SDK setup stays blocked, follow
+   [the MCP steps](references/mcp.md) only if the session exposes Jinkō MCP
+   tools. Otherwise, explain the SDK blocker. If SDK setup stops because
+   the key is missing, follow [Load the API key](#load-the-api-key) first.
+   Most skills show SDK examples. Read the requested skill to identify the
+   operations you need, then use the matching MCP tools when available.
+
+Mention MCP to the user only when the session exposes Jinkō MCP tools or the
+user asks about MCP.
+
+## Check the SDK version
+
+**SDK VERSION PREREQUISITE:** Before checking SDK credentials or access, read `metadata.requires_sdk` from
 the skill that sent you here, or from this skill when called directly. Set
 `REQUIRES_SDK` to that exact range and run this in the task's Python environment:
 
@@ -31,11 +46,10 @@ the skill that sent you here, or from this skill when called directly. Set
 python -c 'import sys; from importlib.metadata import version; from packaging.specifiers import SpecifierSet; sys.exit(version("jinko-sdk") not in SpecifierSet(sys.argv[1]))' "${REQUIRES_SDK:?Set the range from skill metadata}"
 ```
 
-On failure, stop and offer `pip install "jinko-sdk${REQUIRES_SDK}"` in the same environment,
-then repeat the check. For a skill that needs only the package, stop here
-on success. It needs no Jinkō credentials.
+On failure, offer `pip install "jinko-sdk${REQUIRES_SDK}"` in the same environment,
+then repeat the check.
 
-## Credentials
+## Load the API key
 
 Do this before the connection check. `JinkoClient()` reads credentials from
 the environment only. The `python -m jinko.cli.*` commands, except
@@ -45,13 +59,12 @@ own script, export the variables of `.env` first
 (`set -a; source .env; set +a`), or install `python-dotenv` and call
 `from dotenv import load_dotenv; load_dotenv()` before `JinkoClient()`.
 
-### Choose the credential
-
-1. If `JINKO_API_KEY` is set in the environment or `.env`, use it: a key
-   serves every SDK process of the session.
-2. Otherwise, ask the user to add `JINKO_API_KEY` to `.env`, as in this
-   sample, and to keep `.env` out of version control. Never ask for a key in
-   chat.
+1. Use `JINKO_API_KEY` from the environment or `.env`.
+2. If the key is missing, ask the user to add it to `.env` and wait for their
+   reply. Keep `.env` out of version control and keep the key out of chat.
+   If they cannot add it, explain that the SDK needs the key to proceed.
+   Offer MCP only if the session exposes Jinkō MCP tools. Wait for their
+   agreement before using the connector.
 
    ```dotenv
    JINKO_API_KEY=YOUR_API_KEY
@@ -60,41 +73,28 @@ own script, export the variables of `.env` first
    JINKO_URL=https://jinko.ai
    ```
 
-   `JINKO_PROJECT_ID` can stay empty with an organization key: see "Choose the project".
+## Verify SDK access
 
-### Choose the project
-
-An organization key reaches several projects, so `JINKO_PROJECT_ID` is not
-always set.
-
-1. If `JINKO_PROJECT_ID` is set, or the user named a project, use it.
-2. Otherwise, run `python -m jinko.cli.check_jinko_connection` without
-   `JINKO_PROJECT_ID`: it lists the projects the key can see. Show the list
-   and ask the user which project to use. Do not guess a project.
-3. Export the chosen id as `JINKO_PROJECT_ID` for the SDK processes of the
-   task. For work across several projects, use `JinkoOrgClient` and
-   `org.project(project_id)` instead (see "Choosing a client").
-
-## Workflow
-
-After the version check, run the connection check and follow its diagnostic:
+Use the connection check in the task's Python environment.
 
 ```bash
 python -m jinko.cli.check_jinko_connection
 ```
 
-The command:
+1. For a task in one project, use the project ID the user selected. If they
+   gave no project, use `JINKO_PROJECT_ID` when it is set.
+2. To find a project ID, prefix the command with `JINKO_PROJECT_ID=`.
+   It lists visible projects. Use an unambiguous match for the user's project
+   name, or show the choices and ask which project to use. A listed project
+   can be outside the key scope.
+3. Export the chosen ID as `JINKO_PROJECT_ID` and run the check. It verifies
+   the key and reads project items. On success, it reports the key type.
+   If it fails, follow its diagnostic before proceeding. Use `--show-config`
+   to inspect redacted settings when debugging.
 
-- Without `JINKO_PROJECT_ID`, lists the projects visible to the key with
-  `JinkoOrgClient().list_projects()`. This list does not show the key scope,
-  so the command does not report the key type.
-- With `JINKO_PROJECT_ID`, constructs `JinkoClient()`, calls
-  `client.auth_check()`, then
-  `client.search(limit=1, show_table=False, show_table_hint=False)` to prove
-  minimal read-only project-item access. On success, it prints minimal
-  output, with the key type.
-- With `--show-config`, prints presence and redacted values, never the full
-  API key. Use it only to debug local setup.
+For work at the organization level or across projects, see
+[Choosing a client](#choosing-a-client). To check project discovery without
+selecting a project, run the command with `JINKO_PROJECT_ID=`.
 
 ## After Validation
 
@@ -129,7 +129,8 @@ package source for signatures.
 
 ## Choosing a client
 
-Both clients accept a project key and an organization key: choose by task.
+`JinkoClient` accepts a project key and an organization key. `JinkoOrgClient`
+needs an organization key: the organization routes reject a project key.
 Use `JinkoClient()` for work in the project that `JINKO_PROJECT_ID` names.
 Use `JinkoOrgClient` when `JINKO_PROJECT_ID` is unset or the task spans
 several projects. It reads `JINKO_API_KEY` and `JINKO_BASE_URL` only:

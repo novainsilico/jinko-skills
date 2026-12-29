@@ -10,7 +10,7 @@ description: >-
   jinko-sdk. Do not use it for literature search, model authoring, or data-table
   creation.
 compatibility: >-
-  Check set-up with the `jinko-sdk-setup` skill. Creating references or extracts
+  Check set-up with the `jinko-setup` skill. Creating references or extracts
   requires write access to the target Jinkō project. Quote-based extracts require
   `jinko-sdk[pdf]` and a PDF with a searchable native text layer.
 metadata:
@@ -23,10 +23,11 @@ license: MIT
 
 References are Jinkō `Source` project items: preserve their SID so evidence stays traceable from a model or report to its source.
 
-> **PREREQUISITE:** This skill needs an initialized `jinko-sdk` connection
+> **PREREQUISITE:** For the SDK path, use an initialized `jinko-sdk` connection
 > and an SDK that satisfies its `metadata.requires_sdk` range. Run the
-> `jinko-sdk-setup` skill, and proceed only once its check passes. If that
+> `jinko-setup` skill, and proceed only once its check passes. If that
 > skill is not found, install it from `novainsilico/jinko-skills`.
+> If setup selects MCP, follow its MCP guidance.
 
 ## Core Rules
 
@@ -40,7 +41,7 @@ References are Jinkō `Source` project items: preserve their SID so evidence sta
 ## Default Workflow
 
 1. Resolve the Reference by the reuse rule, then inspect its bibliography and existing extracts.
-2. When the DOI is known, call `client.find_references_by_doi(doi)` before you create a Reference. One match: reuse it. Several: ask the user which SID to use. None: upload the PDF with `client.create_reference_from_pdf`, with exactly one of `pdf_file_path` or `pdf_content`, or create a DOI-only Reference with `client.create_reference_from_doi(doi)` for a verified DOI. When the user wants figure or table extracts, pass `auto_extract_from_ocr=True` at creation. Jinkō sometimes detects no DOI or a wrong DOI in an uploaded PDF: compare `reference.doi` with the expected DOI, and on a mismatch give the user the Reference `.url` and the DOI to set in its properties.
+2. When the DOI is known, call `client.find_references_by_doi(doi)` before you create a Reference. One match: reuse it, and add a missing PDF with `reference.attach_pdf(file_path=...)`. Several: ask the user which SID to use. None: upload the PDF with `client.create_reference_from_pdf`, with exactly one of `pdf_file_path` or `pdf_content`, or create a DOI-only Reference with `client.create_reference_from_doi(doi)` for a verified DOI. When the user wants figure or table extracts, pass `auto_extract_from_ocr=True` at creation. Jinkō sometimes detects no DOI or a wrong DOI in an uploaded PDF: compare `reference.doi` with the expected DOI, and on a mismatch give the user the Reference `.url` and the DOI to set in its properties.
 3. Use `create_extract_from_pdf_quote` for textual passages: it finds the anchors. Give one-based `page_hints` when known. It needs `jinko-sdk[pdf]` and a searchable native text layer, and does no OCR.
 4. Use manually validated anchors only for a rectangular selection, a scanned PDF, or when quote matching cannot identify one location. Never invent coordinates. List the existing rectangular extracts first: do not duplicate an extract that Jinkō created automatically.
 
